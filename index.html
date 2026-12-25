@@ -251,7 +251,7 @@ header .wrap{position:relative}
 <a class="logo" href="#home">Ri<b>G</b> Investors</a>
 <button class="menubtn" type="button" aria-expanded="false" aria-controls="sitenav" onclick="const o=document.body.classList.toggle('menu-open');this.setAttribute('aria-expanded',o)">☰ Menu</button>
 <nav class="scroll" id="sitenav" aria-label="Sections">
-<a href="#chartogram">Chartogram</a><a href="#markets">Markets</a><a href="#education">Education</a><a href="#journal">Journal</a><a href="#tools">Calculator</a><a href="#glossary">Glossary</a><a href="#about">About</a><a href="#signup" class="navcta">Sign up</a>
+<a href="#chartogram">Chartogram</a><a href="#markets">Markets</a><a href="#news">News</a><a href="#education">Education</a><a href="#journal">Journal</a><a href="#tools">Calculator</a><a href="#glossary">Glossary</a><a href="#about">About</a><a href="#signup" class="navcta">Sign up</a>
 </nav>
 </div></header>
 
@@ -311,6 +311,7 @@ header .wrap{position:relative}
 <a href="#edu-course/rtt" class="tile"><span>Course 6 · core course</span><b>Read, Test, Trade</b><em>Read, test, control risk, go live</em></a>
 <a href="#edu-course/tri" class="tile tri"><span>Course 7 · specialist</span><b>Triangle Theory</b><em>A-B-C-D-E triangles, three conditions, reversal zones</em></a>
 <a href="#markets" class="tile"><span>80 real markets</span><b>Markets dashboard</b><em>RSI heatmap, daily vs weekly, charts</em></a>
+<a href="#news" class="tile"><span>Live headlines and dates</span><b>News &amp; Calendar</b><em>USA, Sweden and India news, quarterly reports, Fed and Riksbank decisions</em></a>
 <a href="#journal" class="tile"><span>Your private notebook</span><b>Trading Journal</b><em>Log trades, daily pages, weekly reviews and stats</em></a>
 <a href="#tools" class="tile"><span>Tool</span><b>Risk calculator</b><em>Position size and risk:reward</em></a>
 <a href="#glossary" class="tile"><span>Reference</span><b>Glossary and books</b><em>Terms, formulas, reading list</em></a>
@@ -356,6 +357,14 @@ header .wrap{position:relative}
 <p class="note" style="margin:0">Seven courses in order, from how markets work to a tested trading method. <a href="chartogram/edu.html">Open on its own page</a></p>
 </div>
 <iframe id="edufr" data-src="chartogram/edu.html" title="RiG Education: Trading and Investing Program" style="display:block;width:100%;height:calc(100vh - 90px);min-height:640px;border:0;border-radius:14px;background:#fff"></iframe>
+</section>
+
+<section class="band black" id="news" style="padding:12px max(1.5vw,8px) 24px">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin:4px 4px 12px">
+<h2 style="font-size:clamp(24px,3vw,34px);margin:0">News &amp; Calendar</h2>
+<p class="note" style="margin:0">Market headlines with a plain-language reading, quarterly report dates and central-bank decisions. <a href="chartogram/news.html">Open on its own page</a></p>
+</div>
+<iframe id="newsfr" data-src="chartogram/news.html" title="RiG Investors market news and calendar" style="display:block;width:100%;height:calc(100vh - 90px);min-height:640px;border:0;border-radius:14px;background:#faf6ec"></iframe>
 </section>
 
 <section class="band black" id="journal" style="padding:12px max(1.5vw,8px) 24px">
@@ -647,8 +656,8 @@ fetch('markets.json').then(r=>r.json()).then(j=>{D=j;all()}).catch(()=>{$('mk-le
 </script>
 <script>
 {
-const order=['home','chartogram','markets','education','journal','tools','glossary','about','signup'];
-const names={home:'Home',chartogram:'Chartogram',markets:'Markets',education:'Education',journal:'Trading Journal',tools:'Risk calculator',glossary:'Glossary and books',about:'About',signup:'Sign up'};
+const order=['home','chartogram','markets','news','education','journal','tools','glossary','about','signup'];
+const names={home:'Home',chartogram:'Chartogram',markets:'Markets',news:'News & Calendar',education:'Education',journal:'Trading Journal',tools:'Risk calculator',glossary:'Glossary and books',about:'About',signup:'Sign up'};
 const secs=order.map(id=>document.getElementById(id));
 for(const s of secs.slice(1)){const i=order.indexOf(s.id),p=order[i-1],n=order[i+1];const d=document.createElement('div');d.className='wrap';d.innerHTML=`<div class="pager"><a href="#${p}">← ${names[p]}</a>${n?`<a href="#${n}">${names[n]} →</a>`:''}</div>`;s.appendChild(d)}
 const eduHash=id=>{let m;

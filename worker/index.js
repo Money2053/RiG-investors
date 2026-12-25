@@ -3,6 +3,8 @@
 //   POST /api/signup   save a sign-up (JSON: name, email, country, level, interests, heard, message, consent)
 //   GET  /api/signups  list sign-ups for the site owner; needs the ADMIN_KEY secret
 //                      (Authorization: Bearer <key>, or ?key=<key>; add &format=csv for a spreadsheet)
+//   GET  /api/news     latest market headlines from free RSS feeds (Google News USA / Sweden / India,
+//                      Federal Reserve, Riksbank, Reserve Bank of India), cached for 10 minutes
 //
 // Sign-ups live in a SQLite-backed Durable Object, so no database needs to be created by hand.
 // Set the ADMIN_KEY secret in the Cloudflare dashboard: Workers & Pages → rig-investors →
@@ -16,12 +18,59 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
+    if (url.pathname === '/api/news') return news(request)
     if (url.pathname.startsWith('/api/')) {
       const stub = env.SIGNUPS.get(env.SIGNUPS.idFromName('all'))
       return stub.fetch(request)
     }
     return env.ASSETS.fetch(request)
   }
+}
+
+// ---------- news ----------
+const GN = (q, hl = 'en-US', gl = 'US', ceid = 'US:en') => `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=${hl}&gl=${gl}&ceid=${ceid}`
+const FEEDS = [
+  ['us', 'USA markets', GN('stock market OR "S&P 500" OR Nasdaq OR "Dow Jones" when:2d')],
+  ['se', 'Sweden markets', GN('Stockholmsbörsen OR OMXS30 OR börsen when:2d', 'sv', 'SE', 'SE:sv')],
+  ['in', 'India markets', GN('Sensex OR Nifty OR "stock market" when:2d', 'en-IN', 'IN', 'IN:en')],
+  ['earn', 'Earnings', GN('earnings results quarter stock when:3d')],
+  ['fed', 'Federal Reserve', 'https://www.federalreserve.gov/feeds/press_all.xml'],
+  ['rb', 'Riksbank', 'https://www.riksbank.se/en-gb/rss/press-releases/'],
+  ['rbi', 'Reserve Bank of India', 'https://www.rbi.org.in/pressreleases_rss.xml'],
+  ['macro', 'Economy and rates', GN('inflation OR "interest rates" OR "central bank" economy when:3d')],
+]
+const decode = t => String(t ?? '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, ' ')
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
+  .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+const tag = (x, n) => { const m = x.match(new RegExp(`<${n}[^>]*>([\\s\\S]*?)</${n}>`, 'i')); return m ? decode(m[1]) : '' }
+
+async function feedItems(url, max) {
+  const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 RiG-Investors-news' }, cf: { cacheTtl: 600 } })
+  if (!r.ok) return []
+  const xml = await r.text()
+  return [...xml.matchAll(/<item[\s>][\s\S]*?<\/item>/gi)].slice(0, max).map(m => {
+    const x = m[0]
+    return [tag(x, 'title'), tag(x, 'link'), tag(x, 'pubDate') || tag(x, 'dc:date'), tag(x, 'description').slice(0, 400)]
+  })
+}
+
+async function news(request) {
+  const cache = caches.default
+  const key = new Request(new URL('/api/news', request.url).toString())
+  const hit = await cache.match(key)
+  if (hit) return hit
+  const lists = await Promise.all(FEEDS.map(([k, , u]) => feedItems(u, ['fed', 'rb', 'rbi'].includes(k) ? 10 : 15).catch(() => [])))
+  // same grid as the Google Sheet "News" tab: 6 columns per feed, row 1 key|label, row 2 url, rows 3+ items
+  const rows = [[], []]
+  FEEDS.forEach(([k, l, u], i) => {
+    rows[0].push(`${k}|${l}`, '', '', '', '', ''); rows[1].push(u, '', '', '', '', '')
+    lists[i].forEach((it, j) => { const r = (rows[j + 2] ??= []); while (r.length < i * 6) r.push(''); r.push(it[0], it[1], it[2], it[3], '', '') })
+  })
+  const res = new Response(JSON.stringify({ asof: new Date().toISOString(), values: rows }), {
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=600' }
+  })
+  await cache.put(key, res.clone())
+  return res
 }
 
 const clip = (v, n) => String(v ?? '').trim().slice(0, n)
