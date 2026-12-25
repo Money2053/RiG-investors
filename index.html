@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -206,7 +205,7 @@ nav a[aria-current=page]{color:#fff!important;font-weight:650}
 <header><div class="wrap">
 <a class="logo" href="#home">Ri<b>G</b> Investors</a>
 <nav class="scroll" aria-label="Sections">
-<a href="#chartogram">Chartogram</a><a href="#markets">Markets</a><a href="#education">Education</a><a href="#tools">Calculator</a><a href="#glossary">Glossary</a>
+<a href="#chartogram">Chartogram</a><a href="#markets">Markets</a><a href="#education">Education</a><a href="#journal">Journal</a><a href="#tools">Calculator</a><a href="#glossary">Glossary</a>
 </nav>
 </div></header>
 
@@ -250,7 +249,7 @@ nav a[aria-current=page]{color:#fff!important;font-weight:650}
 </div>
 <div class="facts">
 <div><b>7</b><span>courses in one program</span></div>
-<div><b>68</b><span>lessons with graded quizzes</span></div>
+<div><b>68</b><span>lessons and 65 graded quizzes</span></div>
 <div><b>Beginner</b><span>to advanced, in order</span></div>
 <div><b>80</b><span>real markets to practise on</span></div>
 </div>
@@ -266,6 +265,7 @@ nav a[aria-current=page]{color:#fff!important;font-weight:650}
 <a href="#edu-course/rtt" class="tile"><span>Course 6 · core course</span><b>Read, Test, Trade</b><em>Read, test, control risk, go live</em></a>
 <a href="#edu-course/tri" class="tile tri"><span>Course 7 · specialist</span><b>Triangle Theory</b><em>A-B-C-D-E triangles, three conditions, reversal zones</em></a>
 <a href="#markets" class="tile"><span>80 real markets</span><b>Markets dashboard</b><em>RSI heatmap, daily vs weekly, charts</em></a>
+<a href="#journal" class="tile"><span>Your private notebook</span><b>Trading Journal</b><em>Log trades, daily pages, weekly reviews and stats</em></a>
 <a href="#tools" class="tile"><span>Tool</span><b>Risk calculator</b><em>Position size and risk:reward</em></a>
 <a href="#glossary" class="tile"><span>Reference</span><b>Glossary and books</b><em>Terms, formulas, reading list</em></a>
 </div>
@@ -282,6 +282,7 @@ nav a[aria-current=page]{color:#fff!important;font-weight:650}
 <section class="band alt" id="markets"><div class="wrap">
 <h2>Where 80 markets stand: daily vs weekly RSI</h2>
 <p class="lead" id="mk-lead">Loading market data…</p>
+<p class="note" id="mk-live" style="margin-top:-8px">Connecting live prices…</p>
 <div class="kpis" id="mk-kpis"></div>
 <div class="controls">
 <div class="seg" role="group" aria-label="Market" id="f-mkt"><button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="US" aria-pressed="false">US</button><button type="button" data-v="Sweden" aria-pressed="false">Sweden</button><button type="button" data-v="India" aria-pressed="false">India</button><button type="button" data-v="Forex" aria-pressed="false">Forex</button><button type="button" data-v="Metals" aria-pressed="false">Metals</button><button type="button" data-v="Indices" aria-pressed="false">Indices</button><button type="button" data-v="Crypto" aria-pressed="false">Crypto</button></div>
@@ -311,6 +312,13 @@ nav a[aria-current=page]{color:#fff!important;font-weight:650}
 <iframe id="edufr" data-src="chartogram/edu.html" title="RiG Education: Trading and Investing Program" style="display:block;width:100%;height:calc(100vh - 90px);min-height:640px;border:0;border-radius:14px;background:#fff"></iframe>
 </section>
 
+<section class="band black" id="journal" style="padding:12px max(1.5vw,8px) 24px">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin:4px 4px 12px">
+<h2 style="font-size:clamp(24px,3vw,34px);margin:0">Trading Journal</h2>
+<p class="note" style="margin:0">Your private trading notebook: every trade, daily pages, weekly reviews and statistics. <a href="chartogram/journal.html">Open on its own page</a></p>
+</div>
+<iframe id="journalfr" data-src="chartogram/journal.html" title="RiG Investors Trading Journal" style="display:block;width:100%;height:calc(100vh - 90px);min-height:640px;border:0;border-radius:14px;background:#f7f3ea"></iframe>
+</section>
 <section class="band black" id="tools"><div class="wrap">
 <h2>Position size and risk-reward calculator</h2>
 <p>Size every trade from your stop, then copy a summary to send with your chart for review.</p>
@@ -413,6 +421,28 @@ const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const st={mkt:'all',tf:'d',trend:'all',zone:'all',sort:'up',vol:false,sel:null};
 let D=null;
+let LIVE={};
+// Live prices: the page can't call outside websites, so it reads the Google Sheet's Live tab
+// (GOOGLEFINANCE prices, up to 20 minutes delayed) through the viewer's Google Sheets connector.
+(async()=>{
+ const note=t=>{$('mk-live').textContent=t};
+ let c=null;for(let i=0;i<40&&!(c=window.claude);i++)await new Promise(r=>setTimeout(r,250));
+ const take=res=>{const pl=res&&(res.payload||res);const v=pl&&pl.values;if(!Array.isArray(v))return;const m={};
+  const n=x=>{const f=parseFloat(String(x??'').replace(/,/g,''));return isFinite(f)&&f>0?f:null};
+  for(const r of v.slice(1)){const p=n(r[2]);if(r[0]&&p)m[String(r[0]).toUpperCase()]={price:p,prev:n(r[3]),time:String(r[9]||'')}}
+  if(!Object.keys(m).length)return;
+  LIVE=m;note(`Live prices on for ${Object.keys(m).length} instruments (Google Finance, can be up to 20 minutes delayed), checked every 30 seconds. Last check ${new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}. RSI and the heatmap use daily closes.`);if(D)detail()};
+ if(!c||!c.use){
+  // Outside claude.ai: read the Live tab straight from Google (the sheet must be shared "Anyone with the link: Viewer").
+  const csv=t=>{const o=[];let r=[],cur='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}else if(ch==='"')q=true;else if(ch===','){r.push(cur);cur=''}else if(ch==='\n'){r.push(cur);o.push(r);r=[];cur=''}else if(ch!=='\r')cur+=ch}if(cur||r.length){r.push(cur);o.push(r)}return o};
+  const poll=async()=>{if(document.hidden)return;try{const res=await fetch('https://docs.google.com/spreadsheets/d/1qBuLK8sypYKXPhQ5HOQnHhxlTVLA5OZdkbBOhLMttoA/gviz/tq?tqx=out:csv&headers=1&sheet=Live&range=A1:K82&t='+Date.now());if(!res.ok)throw 0;take({values:csv(await res.text())})}catch(e){note('Daily data. Live prices are off until the Google Sheet is shared as "Anyone with the link: Viewer".')}};
+  poll();setInterval(poll,30000);return}
+ let mcp=null;try{mcp=await c.use('mcp')}catch(e){}
+ if(!mcp){note('Daily data. Live prices need the Google Sheets connector, which this viewer has not allowed.');return}
+
+ try{mcp.watchTool('Google Sheets','get_values',{spreadsheetId:'1qBuLK8sypYKXPhQ5HOQnHhxlTVLA5OZdkbBOhLMttoA',range:'Live!A1:K82'},ev=>{if(ev&&ev.type==='data')take(ev.result);else if(ev&&ev.type==='error')note('Live prices: the Google Sheet could not be read just now. Showing daily data.')},{refetchInterval:30000})}
+ catch(e){note('Live prices could not start. Showing daily data.')}
+})();
 const col=r=>r==null?'var(--line)':`hsl(${r<50?0:140} ${Math.min(1,Math.abs(r-50)/22)*75}% ${r<50?50:42}%)`;
 const last=(a,i)=>a[a.length-1][i];
 const rsiNow=(x,tf)=>tf==='d'?last(x.d,2):last(x.w,2);
@@ -472,6 +502,8 @@ function detail(){
  const d=st.tf==='d',rows=d?x.d.slice(-180):x.w;
  $('dt-title').textContent=`${x.t} · ${x.n}`;
  $('dt-sub').textContent=`${d?'Daily, last 180 sessions':'Weekly, all available weeks'} · close ${last(x.d,1).toLocaleString('en-US')} ${x.cur||''} · RSI D ${last(x.d,2).toFixed(1)} / W ${last(x.w,2).toFixed(1)}${x.trend?' · '+x.trend+' SMA 200':''}`;
+ const L=LIVE[x.t.toUpperCase()];
+ if(L){const ch=L.prev?(L.price/L.prev-1)*100:null;$('dt-sub').textContent+=` · live ${L.price.toLocaleString('en-US')}${ch==null?'':` (${ch>=0?'+':''}${ch.toFixed(2)}% today)`} at ${L.time}`}
  const pc=$('pc'),W=pc.clientWidth||500,H=250,m={l:8,r:62,t:10,b:22};
  const series=d?[[1,'var(--ink)','Price',2],[3,'var(--blue)','SMA 21',1.5],[4,'#ff9f0a','SMA 100',1.5],[5,'var(--mute)','SMA 200',1.5]]:[[1,'var(--ink)','Price',2],[3,'var(--blue)','SMA 21w',1.5]];
  const vals=rows.flatMap(r=>series.map(s=>r[s[0]]).filter(v=>v!=null));
@@ -505,8 +537,8 @@ fetch('markets.json').then(r=>r.json()).then(j=>{D=j;all()}).catch(()=>{$('mk-le
 </script>
 <script>
 {
-const order=['home','chartogram','markets','education','tools','glossary'];
-const names={home:'Home',chartogram:'Chartogram',markets:'Markets',education:'Education',tools:'Risk calculator',glossary:'Glossary and books'};
+const order=['home','chartogram','markets','education','journal','tools','glossary'];
+const names={home:'Home',chartogram:'Chartogram',markets:'Markets',education:'Education',journal:'Trading Journal',tools:'Risk calculator',glossary:'Glossary and books'};
 const secs=order.map(id=>document.getElementById(id));
 for(const s of secs.slice(1)){const i=order.indexOf(s.id),p=order[i-1],n=order[i+1];const d=document.createElement('div');d.className='wrap';d.innerHTML=`<div class="pager"><a href="#${p}">← ${names[p]}</a>${n?`<a href="#${n}">${names[n]} →</a>`:''}</div>`;s.appendChild(d)}
 const eduHash=id=>{let m;
@@ -530,5 +562,3 @@ addEventListener('hashchange',show);show();
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#calc input,#calc textarea').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
-
-</body></html>
