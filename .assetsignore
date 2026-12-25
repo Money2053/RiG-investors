@@ -9,3 +9,4 @@ wrangler.jsonc
 .nojekyll
 README.md
 HOW-TO-GO-LIVE.md
+package.json
