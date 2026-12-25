@@ -53,7 +53,7 @@ export default function TopBar(p: Props) {
         )}
       </div>
       <div className="flex flex-wrap gap-0.5" role="group" aria-label="Timeframe">
-        {TIMEFRAMES.map(t => { const ok = p.allowedTf.includes(t); return <Btn key={t} active={p.tf === t} onClick={() => ok && p.setTf(t)} title={ok ? t : 'Only daily and weekly history is available'} className={ok ? '' : 'cursor-not-allowed opacity-30'}>{t}</Btn> })}
+        {TIMEFRAMES.map(t => { const ok = p.allowedTf.includes(t); return <Btn key={t} active={p.tf === t} onClick={() => ok && p.setTf(t)} title={ok ? t : 'Only daily and weekly history is available'} className={ok ? '' : 'cursor-not-allowed opacity-30 max-md:hidden'}>{t}</Btn> })}
       </div>
       <div className="flex gap-0.5 border-l border-line pl-3" role="group" aria-label="Chart type">
         <Btn active={p.chartType === 'candles'} onClick={() => p.setChartType('candles')} title="Candlesticks">Candles</Btn>
@@ -62,10 +62,10 @@ export default function TopBar(p: Props) {
       </div>
       <div className="ml-auto flex items-center gap-0.5" role="group" aria-label="Panels">
         <LiveBadge symbol={p.symbol} />
-        <span className={`mr-2 flex max-w-[360px] items-center gap-1.5 text-[12px] ${p.real ? 'text-up' : 'text-warn'}`} title={p.source}><span className={`inline-block h-2 w-2 shrink-0 rounded-full ${p.real ? 'bg-up' : 'bg-warn'}`} /><span className="truncate">{p.source}</span></span>
-        <Btn active={L.left} onClick={() => p.setLayout({ ...L, left: !L.left })} title="Toggle left sidebar">Left</Btn>
-        <Btn active={L.bottom} onClick={() => p.setLayout({ ...L, bottom: !L.bottom })} title="Toggle bottom panel">Bottom</Btn>
-        <Btn active={L.right} onClick={() => p.setLayout({ ...L, right: !L.right })} title="Toggle right sidebar">Right</Btn>
+        <span className={`mr-2 flex max-w-[360px] items-center gap-1.5 text-[12px] max-md:hidden ${p.real ? 'text-up' : 'text-warn'}`} title={p.source}><span className={`inline-block h-2 w-2 shrink-0 rounded-full ${p.real ? 'bg-up' : 'bg-warn'}`} /><span className="truncate">{p.source}</span></span>
+        <Btn active={L.left} onClick={() => p.setLayout({ ...L, left: !L.left })} title="Toggle left sidebar" className="max-md:hidden">Left</Btn>
+        <Btn active={L.bottom} onClick={() => p.setLayout({ ...L, bottom: !L.bottom })} title="Toggle bottom panel" className="max-md:hidden">Bottom</Btn>
+        <Btn active={L.right} onClick={() => p.setLayout({ ...L, right: !L.right })} title="Toggle right sidebar" className="max-md:hidden">Right</Btn>
       </div>
     </header>
   )
