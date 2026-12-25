@@ -1,0 +1,9 @@
+{
+  "name": "rig-investors-site",
+  "private": true,
+  "description": "RiG Investors website: static files at the repository root. The app's source is in source/app.",
+  "scripts": {
+    "build": "echo \"Static site: nothing to build (rebuild the pages from source/app when the source changes)\"",
+    "deploy": "wrangler deploy"
+  }
+}

@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html,body,#root{height:100%;margin:0}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:13px;-webkit-font-smoothing:antialiased;color-scheme:dark}
+*{min-width:0}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#232a36;border-radius:8px}::-webkit-scrollbar-track{background:transparent}
+input,select,textarea{background:#0b0e14;border:1px solid #232a36;border-radius:6px;padding:5px 8px;color:#d1d4dc;font-size:13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#2962ff}
+input[type=checkbox]{accent-color:#2962ff;width:15px;height:15px;padding:0}
+button:focus-visible{outline:2px solid #2962ff;outline-offset:1px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

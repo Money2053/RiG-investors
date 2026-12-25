@@ -1,0 +1,9 @@
+// Cloudflare Workers: serve the website as static files from the repository root.
+{
+  "name": "rig-investors",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page"
+  }
+}
