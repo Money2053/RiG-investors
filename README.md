@@ -55,6 +55,10 @@ Each input is a range of the sheet saved as JSON (the script's header lists whic
 
 Live prices: the sheet's `Live` tab holds the current Google Finance price of every instrument (up to 20 minutes delayed) and `GoldLive` holds spot gold. Inside claude.ai the pages read them through the viewer's Google Sheets connector. On any other host they read the sheet directly, which only works if the sheet is shared as "Anyone with the link: Viewer".
 
+## Hosting on Cloudflare
+
+`wrangler.jsonc` tells Cloudflare Workers to serve the repository root as static files; `.assetsignore` keeps `source/` and the docs out of the website. Every push to `main` redeploys.
+
 ## Notes
 
 - This repository is public, so everything in it, including the Google Sheet's ID in the code, can be seen by anyone.
