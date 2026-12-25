@@ -2,3 +2,5 @@ node_modules/
 source/app/dist/
 .DS_Store
 *.log
+.wrangler/
+.dev.vars
