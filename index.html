@@ -1,0 +1,534 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RiG Investors</title>
+<meta name="claude:search" content="RiG Investors is a trading education website. Its Education section is a seven-course Trading and Investing Program laid out like an online course platform: a program page with the courses in order (How Markets Work, Investing Fundamentals, Macro and the Economy, Technical Analysis: Top 5 Concepts, Price Action Trading, Read, Test, Trade and Triangle Theory), a page for each course with what you will learn, skills, and numbered modules listing timed lessons and graded quizzes, a course player with a progress sidebar and next-item buttons, a grades page and printable certificates of completion. Lessons use real stock charts, exercises and quizzes. The site also has Chartogram, a dark trading dashboard with candlestick charts, indicators, drawing tools and a live gold price, a markets dashboard with an RSI heatmap, a risk calculator and a glossary. It looks like a crisp white Swiss-style site with black type and a red accent. Also known as a trading course, trading academy or investing school.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--alt:light-dark(#f5f5f7,#161617);--card:light-dark(#fff,#1d1d1f);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#424245);--blue:light-dark(#0071e3,#2997ff);--bull:var(--bg)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 .45em}
+h1{font-size:clamp(42px,6.5vw,76px);line-height:1.04;font-weight:700}
+h2{font-size:clamp(32px,4.6vw,52px);line-height:1.06;font-weight:700}
+h3{font-size:clamp(21px,2.2vw,26px);line-height:1.15;font-weight:650;margin-top:1.6em}
+h4{font-size:18px;font-weight:650;margin:1.1em 0 .3em}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+p,li{max-width:70ch}.lead{font-size:clamp(19px,2vw,23px);line-height:1.4;color:var(--mute);max-width:46ch}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);--panel:var(--alt)}
+.alt{background:var(--alt);--panel:var(--card)}
+.black{--bg:#000;--alt:#161617;--card:#1d1d1f;--ink:#f5f5f7;--mute:#a1a1a6;--line:#424245;--blue:#2997ff;--panel:#1d1d1f;background:#000;color:#f5f5f7;color-scheme:dark}
+.wrap{max-width:1180px;margin:0 auto}
+pre,.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:650;color:var(--mute)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;overflow-wrap:anywhere}
+button,input,textarea{font:inherit}
+.note{font-size:14px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:980px;font-weight:600;font-size:17px;border:1px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer;text-decoration:none!important}
+.btn.main{background:var(--blue);color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:650;color:var(--mute)}.stack td:empty{display:none}}
+
+header{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.8);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:#f5f5f7}
+header .wrap{display:flex;align-items:center;gap:20px;padding:6px max(5vw,16px);max-width:none}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.02em;color:#f5f5f7!important;white-space:nowrap}
+.logo b{color:#2997ff}
+nav.scroll{display:flex;gap:2px;flex:1;justify-content:flex-end}
+nav a{flex:none;color:#d2d2d7!important;padding:12px 10px;font-size:14px}
+nav a:hover{color:#fff!important;text-decoration:none}
+
+.hero{text-align:center}
+.hero h1{max-width:14ch;margin-inline:auto}
+.hero .lead{margin:0 auto}
+.cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px}
+.chart{margin:clamp(32px,5vw,56px) auto 0;max-width:1000px}
+.chart svg{display:block;width:100%;height:auto}
+.c-bull{fill:#000;stroke:#f5f5f7;stroke-width:2}.c-bear{fill:#f5f5f7;stroke:#f5f5f7;stroke-width:2}.wick{stroke:#f5f5f7;stroke-width:2}
+.lab{font:650 15px -apple-system,Inter,sans-serif;fill:#2997ff}.lab2{font:500 13px -apple-system,Inter,sans-serif;fill:#a1a1a6}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(32px,5vw,56px);text-align:center}
+.facts b{display:block;font-size:clamp(36px,5vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.facts span{color:var(--mute);font-size:15px}
+
+.plan{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin:28px 0 8px}
+.plan a{display:block;padding:14px 12px;font-weight:650;font-size:15px;min-height:72px;border-radius:14px;text-decoration:none}
+.p1{background:#f5f5f7;color:#1d1d1f!important}.p2{background:#2997ff;color:#fff!important}.p3{background:#86868b;color:#fff!important}.p4{background:#424245;color:#fff!important}
+.weeks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;font-size:14px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin-top:32px}
+.track{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px}
+.track label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-size:15px}
+.track input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.bar{height:8px;border-radius:8px;background:var(--line);margin:8px 0 6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:8px}
+
+.tl{margin-top:28px}
+.tl div{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr) minmax(0,160px);gap:6px 28px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tl b{font-weight:700;font-size:22px;letter-spacing:-.02em;color:var(--blue);line-height:1.2}
+.tl p{margin:0}.tl strong{display:block;font-weight:650}
+.tl a{font-size:14px}
+blockquote{margin:0;padding:20px 22px;background:var(--card);border-radius:18px}
+.alt blockquote{background:var(--alt)}
+blockquote p{font-size:19px;font-weight:600;line-height:1.38;letter-spacing:-.01em;margin:0 0 10px}
+blockquote cite{font-size:14px;color:var(--mute);font-style:normal}
+.origin{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px clamp(20px,4vw,48px);background:var(--panel);border-radius:28px;padding:clamp(22px,3vw,40px);margin:28px 0}
+.origin h3{margin-top:0}.quotes{display:grid;gap:14px;align-content:start}
+.ex{border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:18px 0}
+.ex h4{margin-top:0}
+
+.mhead{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:24px;align-items:start}
+.mnum{font-weight:700;font-size:clamp(72px,11vw,140px);line-height:.85;letter-spacing:-.05em;color:var(--blue)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,56px)}
+.box{background:var(--panel);border-radius:28px;padding:clamp(22px,3vw,36px);margin:28px 0}
+.box h3{margin-top:0}
+.week{border-top:1px solid var(--line);padding-top:24px;margin-top:44px}
+.week h3{margin-top:0}
+.check{background:color-mix(in srgb,var(--blue) 12%,transparent);border-radius:14px;padding:12px 16px;margin:16px 0;font-weight:600}
+.sess{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sess div{background:var(--panel);border-radius:22px;padding:20px 24px}
+.sess h4{margin-top:0}
+.sess em{font-style:normal;color:var(--blue);font-weight:600;font-size:15px}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.next div{background:var(--panel);border-radius:18px;padding:18px 20px;font-size:15px;color:var(--mute)}
+.next b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:28px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fields label{display:grid;gap:6px;font-weight:600;font-size:15px;color:var(--mute)}
+.fields .wide{grid-column:1/-1}
+input,textarea{font-size:17px;min-height:46px;padding:10px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;width:100%}
+textarea{min-height:100px;resize:vertical}
+.out{background:var(--blue);color:#fff;padding:28px;border-radius:28px}
+.out dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:0}
+.out dt{font-size:15px;opacity:.85}.out dd{margin:0;font-weight:700;letter-spacing:-.02em;font-size:clamp(28px,4vw,40px);line-height:1.1}
+.out .btn{margin-top:22px;border-color:#fff;background:#fff;color:#1d1d1f}
+#msg{min-height:1.5em;margin:10px 0 0}
+
+.gl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.formula{background:var(--panel);border-radius:18px;padding:16px 20px;margin-bottom:14px}
+.formula h4{margin-top:0}.formula p{margin:.3em 0}.formula code{font-size:16px;font-weight:600}
+footer{background:var(--alt);color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:baseline}
+footer p{margin:0;font-size:14px}
+footer .logo{color:var(--ink)!important}footer .logo b{color:var(--blue)}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0}
+.kpis div{background:var(--card);border-radius:22px;padding:20px}
+.kpis b{display:block;font-size:clamp(34px,4.5vw,52px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.kpis span{font-size:15px;color:var(--mute)}
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:8px 0 16px}
+.seg{display:inline-flex;background:light-dark(#e8e8ed,#2c2c2e);border-radius:12px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--ink);min-height:40px;padding:0 14px;border-radius:9px;font-size:15px;font-weight:500;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.15);font-weight:650}
+.chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}.chk input{width:20px;height:20px;min-height:0;accent-color:var(--blue)}
+.card{background:var(--card);border-radius:28px;padding:clamp(18px,2.5vw,28px)}
+.card h3{margin-top:0}
+.hm{display:grid;gap:3px;align-items:center;min-width:680px;font-size:14px}
+.hm .c{height:24px;border-radius:5px;cursor:pointer}
+.hm .t{font-weight:650;cursor:pointer;padding-right:6px}
+.hm .h{font-size:13px;color:var(--mute);white-space:nowrap;overflow:visible}
+.hm .v{text-align:right;font-variant-numeric:tabular-nums}
+.hm .sel{outline:2px solid var(--blue);outline-offset:1px}
+.legend{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.legend i{display:block;width:220px;max-width:50vw;height:10px;border-radius:10px;background:linear-gradient(90deg,hsl(0 75% 50%),hsl(0 0% 50%) 50%,hsl(140 75% 42%))}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.duo svg{display:block;width:100%}
+svg text{font-family:-apple-system,Inter,sans-serif}
+@media(max-width:820px){.facts,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.track,.tl div,.origin,.mhead,.cols,.sess,.next,.tool,.gl,.duo{grid-template-columns:minmax(0,1fr)}.plan a{font-size:13px;padding:10px 6px}.mnum{font-size:72px}}
+
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0 8px}
+.fig{margin:0;background:var(--panel);border-radius:22px;padding:18px 18px 16px}
+.fig.wide{grid-column:1/-1}
+.fig .scroll svg{display:block;width:100%;height:auto;min-width:460px}
+.fig.wide .scroll svg{min-width:0;width:calc(50% - 4px);display:inline-block;vertical-align:top}
+.fig.wide .scroll svg:only-child{width:100%}
+.figs .fig.wide:has(svg:nth-child(3)) .scroll svg{width:calc(33.3% - 6px);min-width:220px}
+.fig figcaption{font-size:15px;color:var(--mute);margin-top:10px;line-height:1.45}
+.fig figcaption b{color:var(--ink)}
+.cu{fill:#34c759;stroke:#34c759}.cd{fill:#ff3b30;stroke:#ff3b30}.nb{fill:#ff9f0a}
+.wk{stroke:var(--mute);stroke-width:1.5}
+.an{fill:var(--blue);font-weight:650}.rdt{fill:#ff3b30;font-weight:650}.tx{fill:var(--ink);font-weight:500}.mu{fill:var(--mute)}
+.ln{stroke:var(--blue);stroke-width:2}.rd{stroke:#ff3b30;stroke-width:2}.gr{stroke:var(--line)}.gl{stroke:var(--mute);stroke-width:1.5}
+.zz{fill:none;stroke:var(--blue);stroke-width:1.5;opacity:.6}
+.zone{fill:var(--blue);opacity:.1}.ddz{fill:#ff3b30;opacity:.1}.tpz{fill:#34c759;opacity:.15}.slz{fill:#ff3b30;opacity:.15}
+.vp{fill:var(--mute);opacity:.45}.vp.poc{fill:var(--blue);opacity:.9}
+.pl{fill:none;stroke:var(--blue);stroke-width:2.5}.pl2{fill:none;stroke:#ff3b30;stroke-width:2;stroke-dasharray:5 4}.pl3{fill:none;stroke:#ff3b30;stroke-width:2.5}
+.mc{fill:none;stroke:var(--mute);stroke-width:1;opacity:.35}
+.win{fill:#34c759;opacity:.12}.dotr{fill:#ff3b30}.dotb{fill:var(--blue)}
+.trn{fill:var(--line)}.tst{fill:var(--blue)}
+.sess-bar{display:grid;gap:8px;padding:8px 4px}
+.sess-bar .hrs{position:relative;height:20px;margin-left:90px;font-size:13px;color:var(--mute)}
+.sess-bar .hrs span{position:absolute;transform:translateX(-50%)}
+.sess-bar .row{display:grid;grid-template-columns:82px minmax(0,1fr);gap:8px;align-items:center;font-size:15px}
+.sess-bar .trk{position:relative;height:22px;background:var(--line);border-radius:6px;opacity:.9}
+.sess-bar .trk i{position:absolute;top:0;bottom:0;background:var(--blue);border-radius:6px}
+.sess-bar .trk i.hot{background:#ff9f0a}
+.quiz{margin-top:36px}
+.quiz details{background:var(--panel);border-radius:16px;padding:4px 18px;margin:8px 0}
+.quiz summary{cursor:pointer;font-weight:600;min-height:44px;padding:11px 0;list-style-position:outside}
+.quiz details p{margin:0 0 14px;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.steps div{background:#1d1d1f;border-radius:16px;padding:16px}
+.steps b{display:block;font-size:19px}.steps span{font-size:14px;color:#a1a1a6}
+.pick{margin-top:clamp(48px,7vw,88px);text-align:center}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:left}
+.tile{display:block;background:#1d1d1f;border-radius:22px;padding:22px;color:#f5f5f7!important;text-decoration:none!important;transition:transform .2s}
+.tile:hover{transform:scale(1.015)}
+.tile span{font-size:14px;color:#a1a1a6}.tile b{display:block;font-size:22px;letter-spacing:-.02em;margin:4px 0}.tile em{font-style:normal;color:#a1a1a6;font-size:15px}
+.tile.big{grid-column:span 1;background:#2997ff}.tile.big span,.tile.big em{color:#e8f2ff}
+.tiles .tile.big:first-child{grid-column:span 1}
+.chapnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.chapnav a{display:block;background:#1d1d1f;border-radius:18px;padding:18px 20px;color:#f5f5f7!important;text-decoration:none!important}
+.chapnav a:hover{background:#2c2c2e}
+.chapnav span{font-size:14px;color:#a1a1a6}.chapnav b{display:block;font-size:20px;letter-spacing:-.02em;margin:2px 0}.chapnav em{font-style:normal;font-size:15px;color:#a1a1a6}
+.introcard{display:block;margin-top:20px;background:#0071e3;border-radius:18px;padding:18px 22px;color:#fff!important;text-decoration:none!important}.introcard:hover{background:#0077ed}.introcard span{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;opacity:.85}.introcard b{display:block;font-size:22px;letter-spacing:-.02em;margin:2px 0}.introcard em{font-style:normal;font-size:15px;opacity:.9}
+.chapnav.five{grid-template-columns:repeat(5,minmax(0,1fr))}.chapnav.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.courses{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));align-items:stretch;gap:12px;margin-bottom:40px}.courses a{display:block;border:1px solid #424245;border-radius:18px;padding:16px 20px;color:#f5f5f7!important;text-decoration:none!important}.courses a.on{background:#f5f5f7;color:#1d1d1f!important;border-color:#f5f5f7}.courses a:not(.on):hover{background:#1d1d1f}.courses a.back{display:flex;align-items:center;border:0;padding:0 8px 0 0;color:#2997ff!important;font-weight:600;font-size:15px}.courses a.back:hover{background:none;text-decoration:underline!important}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}.ec{display:block;background:#1d1d1f;border-radius:22px;padding:22px;border-top:4px solid var(--c);color:#f5f5f7!important;text-decoration:none!important;transition:transform .2s}.ec:hover{transform:scale(1.015)}.ec span{font-size:13px;color:var(--c);font-weight:600}.ec b{display:block;font-size:23px;letter-spacing:-.02em;margin:4px 0}.ec em{font-style:normal;color:#a1a1a6;font-size:15px}.ec i{display:table;margin-top:10px;font-style:normal;font-size:13px;font-weight:600;background:var(--c);color:#000;border-radius:99px;padding:3px 10px}.edu .ec.wide{grid-column:span 1}
+.path{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;counter-reset:p}.path li{counter-increment:p;background:#1d1d1f;border-radius:16px;padding:14px 16px;max-width:none}.path li::before{content:counter(p);display:block;font-weight:700;color:#2997ff;font-size:20px}.path b{display:block;font-size:16px}.path span{font-size:14px;color:#a1a1a6}
+.courses span{font-size:13px;opacity:.7}.courses b{display:block;font-size:21px;letter-spacing:-.02em}.courses em{font-style:normal;font-size:15px;opacity:.75}
+.tile.tri{background:#5b21b6}.tile.tri span,.tile.tri em{color:#ede9fe}.chapnav.five b{font-size:17px}.chapnav.five em{font-size:14px}
+@media(max-width:1100px){.chapnav.four,.chapnav.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.edu,.path,.courses,.chapnav.four,.chapnav,.chapnav.five{grid-template-columns:minmax(0,1fr)}}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.pager a{font-weight:600;font-size:17px;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{color:#fff!important;font-weight:650}
+@media(max-width:820px){.figs,.steps{grid-template-columns:minmax(0,1fr)}.fig.wide .scroll svg,.figs .fig.wide:has(svg:nth-child(3)) .scroll svg{width:100%;min-width:0;display:block}.tiles{grid-template-columns:minmax(0,1fr)}.tiles .tile.big:first-child{grid-column:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header><div class="wrap">
+<a class="logo" href="#home">Ri<b>G</b> Investors</a>
+<nav class="scroll" aria-label="Sections">
+<a href="#chartogram">Chartogram</a><a href="#markets">Markets</a><a href="#education">Education</a><a href="#tools">Calculator</a><a href="#glossary">Glossary</a>
+</nav>
+</div></header>
+
+<section class="band black" id="home"><div class="wrap">
+<div class="hero">
+<div>
+<h1>Trade with a plan.</h1>
+<p class="lead">Read the market, prove your edge and trade with discipline. A seven-course Education program, taken in order from how markets work to <em>Read, Test, Trade</em> and <em>Triangle Theory</em>, with real daily charts for 69 stocks, forex, gold, indices and crypto, and the Chartogram trading dashboard.</p>
+<div class="cta"><a class="btn main" href="#education">Explore Education</a><a class="btn" href="#chartogram">Open Chartogram</a></div>
+</div>
+<figure class="chart">
+<svg viewBox="0 0 600 340" role="img" aria-label="Candlestick chart of an uptrend with higher highs, higher lows and a break of structure marked">
+<line x1="20" y1="188" x2="430" y2="188" stroke="#2997ff" stroke-width="2" stroke-dasharray="6 6"/>
+<text class="lab" x="300" y="182">BOS</text>
+<line x1="470" y1="190" x2="590" y2="190" stroke="#a1a1a6" stroke-width="1.5" stroke-dasharray="3 5"/>
+<text class="lab2" x="490" y="208">invalidation</text>
+<g>
+<line class="wick" x1="40" y1="262" x2="40" y2="308"/><rect class="c-bull" x="31" y="270" width="18" height="30"/>
+<line class="wick" x1="74" y1="240" x2="74" y2="278"/><rect class="c-bull" x="65" y="250" width="18" height="20"/>
+<line class="wick" x1="108" y1="245" x2="108" y2="270"/><rect class="c-bear" x="99" y="250" width="18" height="12"/>
+<line class="wick" x1="142" y1="258" x2="142" y2="288"/><rect class="c-bear" x="133" y="262" width="18" height="18"/>
+<line class="wick" x1="176" y1="240" x2="176" y2="284"/><rect class="c-bull" x="167" y="245" width="18" height="35"/>
+<line class="wick" x1="210" y1="205" x2="210" y2="250"/><rect class="c-bull" x="201" y="215" width="18" height="30"/>
+<line class="wick" x1="244" y1="188" x2="244" y2="222"/><rect class="c-bull" x="235" y="200" width="18" height="15"/>
+<line class="wick" x1="278" y1="196" x2="278" y2="226"/><rect class="c-bear" x="269" y="200" width="18" height="18"/>
+<line class="wick" x1="312" y1="212" x2="312" y2="240"/><rect class="c-bear" x="303" y="218" width="18" height="14"/>
+<line class="wick" x1="346" y1="200" x2="346" y2="236"/><rect class="c-bull" x="337" y="205" width="18" height="27"/>
+<line class="wick" x1="380" y1="168" x2="380" y2="210"/><rect class="c-bull" x="371" y="175" width="18" height="30"/>
+<line class="wick" x1="414" y1="140" x2="414" y2="180"/><rect class="c-bull" x="405" y="150" width="18" height="25"/>
+<line class="wick" x1="448" y1="146" x2="448" y2="174"/><rect class="c-bear" x="439" y="150" width="18" height="18"/>
+<line class="wick" x1="482" y1="162" x2="482" y2="190"/><rect class="c-bear" x="473" y="168" width="18" height="14"/>
+<line class="wick" x1="516" y1="144" x2="516" y2="186"/><rect class="c-bull" x="507" y="150" width="18" height="32"/>
+<line class="wick" x1="550" y1="108" x2="550" y2="154"/><rect class="c-bull" x="541" y="118" width="18" height="32"/>
+</g>
+<text class="lab" x="130" y="308">HL</text><text class="lab" x="230" y="178">HH</text>
+<text class="lab" x="300" y="258">HL</text><text class="lab" x="400" y="132">HH</text>
+<text class="lab" x="470" y="226">HL</text><text class="lab" x="535" y="100">HH</text>
+<text class="lab2" x="20" y="332">Uptrend · illustration</text>
+</svg>
+</figure>
+</div>
+<div class="facts">
+<div><b>7</b><span>courses in one program</span></div>
+<div><b>68</b><span>lessons with graded quizzes</span></div>
+<div><b>Beginner</b><span>to advanced, in order</span></div>
+<div><b>80</b><span>real markets to practise on</span></div>
+</div>
+<h2 class="pick">Where do you want to start?</h2>
+<div class="tiles">
+<a href="#edu-course/mk" class="tile big"><span>Start here · Course 1</span><b>How Markets Work</b><em>Exchanges, orders, costs, instruments and trading hours</em></a>
+<a href="#education" class="tile big"><span>7-course program</span><b>Education</b><em>Every course in order, with modules, quizzes and certificates</em></a>
+<a href="#chartogram" class="tile big"><span>Trading dashboard</span><b>Chartogram</b><em>Charts, indicators, structure tools, live gold</em></a>
+<a href="#edu-course/iv" class="tile"><span>Course 2</span><b>Investing Fundamentals</b><em>Compounding, fees, diversification, valuation</em></a>
+<a href="#edu-course/mc" class="tile"><span>Course 3</span><b>Macro and the Economy</b><em>Rates, inflation, bonds, currencies, the cycle</em></a>
+<a href="#edu-course/ta" class="tile"><span>Course 4</span><b>Technical Analysis</b><em>Trend, levels, patterns, indicators</em></a>
+<a href="#edu-course/pa" class="tile"><span>Course 5</span><b>Price Action Trading</b><em>Bars, 30 patterns, strategy, records</em></a>
+<a href="#edu-course/rtt" class="tile"><span>Course 6 · core course</span><b>Read, Test, Trade</b><em>Read, test, control risk, go live</em></a>
+<a href="#edu-course/tri" class="tile tri"><span>Course 7 · specialist</span><b>Triangle Theory</b><em>A-B-C-D-E triangles, three conditions, reversal zones</em></a>
+<a href="#markets" class="tile"><span>80 real markets</span><b>Markets dashboard</b><em>RSI heatmap, daily vs weekly, charts</em></a>
+<a href="#tools" class="tile"><span>Tool</span><b>Risk calculator</b><em>Position size and risk:reward</em></a>
+<a href="#glossary" class="tile"><span>Reference</span><b>Glossary and books</b><em>Terms, formulas, reading list</em></a>
+</div>
+</div></section>
+
+<section class="band black" id="chartogram" style="padding:12px max(1.5vw,8px) 24px">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin:4px 4px 12px">
+<h2 style="font-size:clamp(24px,3vw,34px);margin:0">Chartogram</h2>
+<p class="note" style="margin:0">Trading dashboard with real daily prices for stocks, forex, gold, indices and crypto. <a href="chartogram/index.html">Open it on its own page</a> for the most room.</p>
+</div>
+<iframe data-src="chartogram/index.html" title="Chartogram trading dashboard" style="display:block;width:100%;height:calc(100vh - 150px);min-height:640px;border:1px solid #232a36;border-radius:14px;background:#0b0e14"></iframe>
+</section>
+
+<section class="band alt" id="markets"><div class="wrap">
+<h2>Where 80 markets stand: daily vs weekly RSI</h2>
+<p class="lead" id="mk-lead">Loading market data…</p>
+<div class="kpis" id="mk-kpis"></div>
+<div class="controls">
+<div class="seg" role="group" aria-label="Market" id="f-mkt"><button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="US" aria-pressed="false">US</button><button type="button" data-v="Sweden" aria-pressed="false">Sweden</button><button type="button" data-v="India" aria-pressed="false">India</button><button type="button" data-v="Forex" aria-pressed="false">Forex</button><button type="button" data-v="Metals" aria-pressed="false">Metals</button><button type="button" data-v="Indices" aria-pressed="false">Indices</button><button type="button" data-v="Crypto" aria-pressed="false">Crypto</button></div>
+<div class="seg" role="group" aria-label="Timeframe" id="f-tf"><button type="button" data-v="d" aria-pressed="true">Daily</button><button type="button" data-v="w" aria-pressed="false">Weekly</button></div>
+<div class="seg" role="group" aria-label="Trend" id="f-trend"><button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="Above" aria-pressed="false">Above SMA 200</button><button type="button" data-v="Below" aria-pressed="false">Below</button></div>
+<div class="seg" role="group" aria-label="RSI zone" id="f-zone"><button type="button" data-v="all" aria-pressed="true">Any RSI</button><button type="button" data-v="lo" aria-pressed="false">Below 40</button><button type="button" data-v="mid" aria-pressed="false">40–60</button><button type="button" data-v="hi" aria-pressed="false">Above 60</button></div>
+<div class="seg" role="group" aria-label="Sort" id="f-sort"><button type="button" data-v="up" aria-pressed="true">Lowest RSI first</button><button type="button" data-v="dn" aria-pressed="false">Highest first</button><button type="button" data-v="az" aria-pressed="false">A–Z</button></div>
+<label class="chk"><input type="checkbox" id="f-vol"> Volume 1.2× average or more</label>
+</div>
+<div class="card">
+<div class="legend"><span id="hm-cap">RSI (14), last 30 trading days</span><span>30</span><i></i><span>70</span><span>Click a stock to chart it</span></div>
+<div class="scroll" style="margin-top:14px"><div class="hm" id="hm"></div></div>
+<p class="note" id="hm-empty" hidden>No stocks match these filters.</p>
+</div>
+<div class="duo">
+<div class="card"><h3>Daily vs weekly RSI</h3><p class="note" style="margin-top:-6px">Top left is the classic pullback in an uptrend: short-term weak, long-term strong. Blue dots are above their 200-day average, grey dots below. Only the market you select is shown; faded dots are outside your other filters.</p><svg id="sc" height="380" role="img" aria-label="Scatter chart of daily RSI against weekly RSI for each stock"></svg></div>
+<div class="card"><h3 id="dt-title">&nbsp;</h3><p class="note" id="dt-sub" style="margin-top:-6px">&nbsp;</p><svg id="pc" height="250" role="img" aria-label="Price chart with moving averages"></svg><svg id="rc" height="120" role="img" aria-label="RSI chart"></svg></div>
+</div>
+<p class="note" style="margin-top:18px" id="mk-src">Source: the "Top 20 S&amp;P 500 Signals (live)" Google Sheet (Data, HistOHLCV and Markets tabs), daily prices from Google Finance. Forex, crypto and indices have daily closes only. Google Finance has no spot gold or silver, so the gold and silver ETFs GLD and SLV stand in for them. RSI is 14-period (Wilder). Weekly RSI uses each week's last close, so the current week is still forming. SMA 200 is the 200-day simple average of closes. Volume ratio is the last session's volume over the average of the 20 before it, and is available for all stocks and the metal ETFs; forex, crypto and indices have no volume data. A technical screen, not financial advice.</p>
+</div></section>
+
+<section class="band black" id="education" style="padding:12px max(1.5vw,8px) 24px">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin:4px 4px 12px">
+<h2 style="font-size:clamp(24px,3vw,34px);margin:0">Education</h2>
+<p class="note" style="margin:0">Seven courses in order, from how markets work to a tested trading method. <a href="chartogram/edu.html">Open on its own page</a></p>
+</div>
+<iframe id="edufr" data-src="chartogram/edu.html" title="RiG Education: Trading and Investing Program" style="display:block;width:100%;height:calc(100vh - 90px);min-height:640px;border:0;border-radius:14px;background:#fff"></iframe>
+</section>
+
+<section class="band black" id="tools"><div class="wrap">
+<h2>Position size and risk-reward calculator</h2>
+<p>Size every trade from your stop, then copy a summary to send with your chart for review.</p>
+<div class="tool">
+<form class="fields" id="calc" onsubmit="return false">
+<label>Account balance<input id="acct" type="number" inputmode="decimal" value="10000" step="any"></label>
+<label>Risk per trade (%)<input id="risk" type="number" inputmode="decimal" value="1" step="0.05"></label>
+<label>Entry price<input id="entry" type="number" inputmode="decimal" value="2915" step="any"></label>
+<label>Stop loss<input id="stop" type="number" inputmode="decimal" value="2905" step="any"></label>
+<label>Target<input id="target" type="number" inputmode="decimal" value="2935" step="any"></label>
+<label>Contract size (oz per lot)<input id="size" type="number" inputmode="decimal" value="100" step="any"></label>
+<label class="wide">Strategy and reasoning<textarea id="why">SMA 21 pullback. D1 and H4 uptrend, price held the previous day low and the H4 higher low.</textarea></label>
+</form>
+<div>
+<div class="out" aria-live="polite">
+<dl>
+<div><dt>Money at risk</dt><dd id="o-risk"></dd></div>
+<div><dt>Position size</dt><dd id="o-lots"></dd></div>
+<div><dt>Stop distance</dt><dd id="o-dist"></dd></div>
+<div><dt>Risk : reward</dt><dd id="o-rr"></dd></div>
+</dl>
+<button class="btn" id="copy" type="button">Copy review summary</button>
+<p id="msg"></p>
+</div>
+<p style="font-size:14px;color:var(--mute)">Pre-filled values are an example. Check your broker's contract size and minimum lot step before trading.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="glossary"><div class="wrap">
+<h2>Glossary and formulas</h2>
+<div class="gl">
+<div class="scroll"><table>
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>R</td><td>The amount risked on one trade. Results are measured in multiples of R.</td></tr>
+<tr><td>BOS</td><td>Break of structure: a close beyond the last swing in the trend's direction.</td></tr>
+<tr><td>CHoCH</td><td>Change of character: the first close beyond the last swing against the trend.</td></tr>
+<tr><td>IS / OOS</td><td>In-sample (data used to build) and out-of-sample (unseen data used to test).</td></tr>
+<tr><td>Walk-forward</td><td>Repeated tune-then-test on rolling windows.</td></tr>
+<tr><td>Drawdown</td><td>Fall from an equity peak to a later low.</td></tr>
+<tr><td>Monte Carlo</td><td>Shuffling trade order many times to see the range of possible drawdowns.</td></tr>
+<tr><td>Slippage</td><td>Difference between the expected price and the price you got.</td></tr>
+<tr><td>Kill switch</td><td>A pre-set loss level at which you stop a strategy and review it.</td></tr>
+</tbody></table></div>
+<div>
+<div class="formula"><h4>Expectancy</h4><p><code>E = W × avg win − (1 − W) × avg loss</code></p><p>Example: 0.40 × 2.5 − 0.60 × 1 = +0.40R per trade.</p></div>
+<div class="formula"><h4>Position size</h4><p><code>Size = (Account × Risk %) ÷ (|Entry − Stop| × Value per point)</code></p></div>
+<div class="formula"><h4>Profit factor</h4><p><code>PF = Gross profit ÷ Gross loss</code></p></div>
+</div>
+</div>
+<h3>Reading list from the people in this course</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Book</th><th>Author</th><th>Year</th><th>Read with</th></tr></thead>
+<tbody>
+<tr><td><em>Reminiscences of a Stock Operator</em></td><td>Edwin Lefèvre (about Jesse Livermore)</td><td>1923</td><td>Chapters 1 and 4</td></tr>
+<tr><td><em>The Stock Market Barometer</em></td><td>William Hamilton (Dow Theory)</td><td>1922</td><td>Lesson 1.2</td></tr>
+<tr><td><em>The Intelligent Investor</em></td><td>Benjamin Graham</td><td>1949</td><td>Lesson 2.6</td></tr>
+<tr><td><em>Japanese Candlestick Charting Techniques</em></td><td>Steve Nison</td><td>1991</td><td>Lesson 1.4</td></tr>
+<tr><td><em>Market Wizards</em></td><td>Jack Schwager</td><td>1989</td><td>Chapters 3 and 4</td></tr>
+<tr><td><em>The Complete TurtleTrader</em></td><td>Michael Covel</td><td>2007</td><td>Lesson 3.5</td></tr>
+<tr><td><em>Design, Testing and Optimization of Trading Systems</em></td><td>Robert Pardo</td><td>1992</td><td>Lesson 3.3</td></tr>
+<tr><td><em>Trade Your Way to Financial Freedom</em></td><td>Van K. Tharp</td><td>Late 1990s</td><td>Lesson 3.2</td></tr>
+<tr><td><em>Thinking, Fast and Slow</em></td><td>Daniel Kahneman</td><td>2011</td><td>Lesson 4.2</td></tr>
+<tr><td><em>Trading in the Zone</em></td><td>Mark Douglas</td><td>2000</td><td>Lesson 4.2</td></tr>
+</tbody></table></div>
+<p class="note">Quotes and dates are reproduced from widely published sources. Check them against the original books before sharing this site publicly.</p>
+</div>
+</div></section>
+
+<footer class="band" style="padding-block:40px"><div class="wrap">
+<a class="logo" href="#home">Ri<b>G</b> Investors</a>
+<p>Education only, not financial advice. Trading carries a high risk of loss. Past or backtested results do not guarantee future results.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const num=id=>parseFloat($(id).value);
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}):'–';
+let summary='';
+const calc=()=>{
+const a=num('acct'),r=num('risk'),en=num('entry'),st=num('stop'),tg=num('target'),cs=num('size');
+const money=a*r/100,dist=Math.abs(en-st),lots=money/(dist*cs),rr=Math.abs(tg-en)/dist;
+const dir=tg>en?'Long':'Short';
+$('o-risk').textContent=fmt(money);
+$('o-lots').textContent=Number.isFinite(lots)&&dist>0?fmt(lots)+' lots':'–';
+$('o-dist').textContent=dist>0?fmt(dist):'–';
+$('o-rr').textContent=dist>0?'1 : '+fmt(rr,1):'–';
+summary=`Chart review request\nDirection: ${dir}\nEntry: ${en}  Stop: ${st}  Target: ${tg}\nRisk: ${r}% (${fmt(money)})  Size: ${fmt(lots)} lots  R:R 1:${fmt(rr,1)}\nReasoning: ${$('why').value}`;
+};
+$('calc').addEventListener('input',calc);
+calc();
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary);$('msg').textContent='Copied. Paste it with your chart screenshots.'}catch(e){$('msg').textContent='Copy was blocked here. Select the fields and copy them by hand.'}});
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st={mkt:'all',tf:'d',trend:'all',zone:'all',sort:'up',vol:false,sel:null};
+let D=null;
+const col=r=>r==null?'var(--line)':`hsl(${r<50?0:140} ${Math.min(1,Math.abs(r-50)/22)*75}% ${r<50?50:42}%)`;
+const last=(a,i)=>a[a.length-1][i];
+const rsiNow=(x,tf)=>tf==='d'?last(x.d,2):last(x.w,2);
+const fmtDate=s=>new Date(s+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+function list(){
+ let a=D.stocks.filter(x=>{
+  if(st.mkt!=='all'&&x.m!==st.mkt)return false;
+  if(st.trend!=='all'&&x.trend!==st.trend)return false;
+  const r=rsiNow(x,st.tf);
+  if(st.zone==='lo'&&!(r<40))return false;
+  if(st.zone==='mid'&&!(r>=40&&r<=60))return false;
+  if(st.zone==='hi'&&!(r>60))return false;
+  if(st.vol&&!(x.vr>=1.2))return false;
+  return true});
+ a.sort((p,q)=>st.sort==='az'?p.t.localeCompare(q.t):st.sort==='up'?rsiNow(p,st.tf)-rsiNow(q,st.tf):rsiNow(q,st.tf)-rsiNow(p,st.tf));
+ return a;
+}
+function kpis(){
+ const S=D.stocks.filter(x=>st.mkt==='all'||x.m===st.mkt),n=S.length;
+ const where=st.mkt==='all'?'instruments (stocks in the US, Sweden and India, plus forex, metals, indices and crypto)':{US:'US stocks',Sweden:'Swedish stocks',India:'Indian stocks',Forex:'forex pairs',Metals:'metal ETFs',Indices:'indices',Crypto:'cryptocurrencies'}[st.mkt];
+ const pb=S.filter(x=>last(x.d,2)<45&&last(x.w,2)>50&&x.trend==='Above');
+ $('mk-lead').textContent=`${pb.length} of ${n} ${where} are pulling back in an uptrend (daily RSI under 45, weekly RSI over 50, price above the 200-day average): ${pb.map(x=>x.t).join(', ')||'none'}. Data to ${new Date(D.asof+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}.`;
+ const k=[[pb.length,'Pullbacks in an uptrend'],[S.filter(x=>last(x.d,2)<40).length,'Daily RSI below 40'],[S.filter(x=>last(x.w,2)>50).length,'Weekly RSI above 50'],[S.filter(x=>x.trend==='Above').length,'Above the 200-day average']];
+ $('mk-kpis').innerHTML=k.map(([v,l])=>`<div><b>${v}</b><span>${esc(l)} (of ${n})</span></div>`).join('');
+}
+function heat(){
+ const a=list(),N=st.tf==='d'?30:26,key=st.tf;
+ $('hm-cap').textContent=st.tf==='d'?'Daily RSI (14), last 30 trading days':'Weekly RSI (14), last 26 weeks';
+ $('hm-empty').hidden=a.length>0;
+ const hm=$('hm');hm.style.gridTemplateColumns=`92px repeat(${N},minmax(9px,1fr)) 58px 58px 74px 56px`;
+ if(!a.length){hm.innerHTML='';return}
+ const dates=a[0][key].slice(-N).map(r=>r[0]);
+ let h='<span></span>'+dates.map((d,i)=>`<span class="h">${i%(st.tf==='d'?6:5)===0?esc(fmtDate(d)):''}</span>`).join('')+'<span class="h v">RSI D</span><span class="h v">RSI W</span><span class="h v">SMA 200</span><span class="h v">Vol</span>';
+ for(const x of a){
+  const rows=x[key].slice(-N),sel=x.t===st.sel?' sel':'';
+  h+=`<span class="t${sel}" data-t="${esc(x.t)}" title="${esc(x.n)}">${esc(x.t.replace(/\.(ST|NS)$/,''))}</span>`+rows.map(r=>`<span class="c" data-t="${esc(x.t)}" style="background:${col(r[2])}" title="${esc(x.t)} ${esc(r[0])}: RSI ${r[2]==null?'n/a':r[2].toFixed(1)}"></span>`).join('')+
+  `<span class="v" style="color:${col(last(x.d,2))};font-weight:650">${last(x.d,2).toFixed(1)}</span><span class="v" style="color:${col(last(x.w,2))};font-weight:650">${last(x.w,2).toFixed(1)}</span><span class="v">${esc(x.trend??'–')}</span><span class="v">${x.vr==null?'–':x.vr.toFixed(2)+'×'}</span>`;
+ }
+ hm.innerHTML=h;
+ if(!a.some(x=>x.t===st.sel)){st.sel=a[0].t;heat();return}
+}
+function scatter(){
+ const svg=$('sc'),W=svg.clientWidth||500,H=380,m={l:40,r:14,t:14,b:36};
+ const a=new Set(list().map(x=>x.t));
+ const lo=20,hi=80,X=v=>m.l+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(W-m.l-m.r),Y=v=>H-m.b-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(H-m.t-m.b);
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ let g=`<rect x="${m.l}" y="${m.t}" width="${X(50)-m.l}" height="${Y(50)-m.t}" fill="var(--blue)" opacity=".08"/>`;
+ for(const v of [30,50,70]){g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--line)" ${v===50?'':'stroke-dasharray="4 4"'}/><line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" ${v===50?'':'stroke-dasharray="4 4"'}/><text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle" font-size="13" fill="var(--mute)">${v}</text><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="13" fill="var(--mute)">${v}</text>`}
+ g+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle" font-size="13" fill="var(--mute)">Daily RSI</text><text transform="translate(12 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle" font-size="13" fill="var(--mute)">Weekly RSI</text>`;
+ g+=`<text x="${m.l+8}" y="${m.t+18}" font-size="13" font-weight="650" fill="var(--blue)">Pullback in uptrend</text><text x="${W-m.r-8}" y="${m.t+18}" text-anchor="end" font-size="13" fill="var(--mute)">Strong on both</text><text x="${m.l+8}" y="${H-m.b-8}" font-size="13" fill="var(--mute)">Weak on both</text><text x="${W-m.r-8}" y="${H-m.b-8}" text-anchor="end" font-size="13" fill="var(--mute)">Bounce in downtrend</text>`;
+ for(const x of D.stocks.filter(x=>st.mkt==='all'||x.m===st.mkt)){const cx=X(last(x.d,2)),cy=Y(last(x.w,2)),on=a.has(x.t),s=x.t===st.sel;
+  g+=`<g data-t="${esc(x.t)}" style="cursor:pointer" opacity="${on?1:.2}"><circle cx="${cx}" cy="${cy}" r="${s?8:6}" fill="${x.trend==='Above'?'var(--blue)':'var(--mute)'}" stroke="${s?'var(--ink)':'none'}" stroke-width="2"/>${on&&(a.size<=25||s)?`<text x="${cx+9}" y="${cy+4}" font-size="12.5" font-weight="${s?700:500}" fill="var(--ink)">${esc(x.t.replace(/\.(ST|NS)$/,''))}</text>`:''}</g>`}
+ svg.innerHTML=g;
+}
+function detail(){
+ const x=D.stocks.find(s=>s.t===st.sel);if(!x)return;
+ const d=st.tf==='d',rows=d?x.d.slice(-180):x.w;
+ $('dt-title').textContent=`${x.t} · ${x.n}`;
+ $('dt-sub').textContent=`${d?'Daily, last 180 sessions':'Weekly, all available weeks'} · close ${last(x.d,1).toLocaleString('en-US')} ${x.cur||''} · RSI D ${last(x.d,2).toFixed(1)} / W ${last(x.w,2).toFixed(1)}${x.trend?' · '+x.trend+' SMA 200':''}`;
+ const pc=$('pc'),W=pc.clientWidth||500,H=250,m={l:8,r:62,t:10,b:22};
+ const series=d?[[1,'var(--ink)','Price',2],[3,'var(--blue)','SMA 21',1.5],[4,'#ff9f0a','SMA 100',1.5],[5,'var(--mute)','SMA 200',1.5]]:[[1,'var(--ink)','Price',2],[3,'var(--blue)','SMA 21w',1.5]];
+ const vals=rows.flatMap(r=>series.map(s=>r[s[0]]).filter(v=>v!=null));
+ const mn=Math.min(...vals),mx=Math.max(...vals),pad=(mx-mn)*.05||1;
+ const X=i=>m.l+i/(rows.length-1)*(W-m.l-m.r),Y=v=>m.t+(mx+pad-v)/(mx-mn+2*pad)*(H-m.t-m.b);
+ pc.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ let g='';const lab=[];
+ for(const [k,c,n,w] of series){let p='';rows.forEach((r,i)=>{if(r[k]!=null)p+=(p?'L':'M')+X(i).toFixed(1)+' '+Y(r[k]).toFixed(1)});if(!p)continue;g+=`<path d="${p}" fill="none" stroke="${c}" stroke-width="${w}"/>`;const lr=[...rows].reverse().find(r=>r[k]!=null);lab.push([Y(lr[k]),n,c])}
+ lab.sort((p,q)=>p[0]-q[0]);for(let i=1;i<lab.length;i++)if(lab[i][0]-lab[i-1][0]<14)lab[i][0]=lab[i-1][0]+14;
+ for(const [y,n,c] of lab)g+=`<text x="${W-m.r+6}" y="${y+4}" font-size="12.5" font-weight="600" fill="${c}">${esc(n)}</text>`;
+ [0,Math.floor(rows.length/2),rows.length-1].forEach((i,j)=>g+=`<text x="${X(i)}" y="${H-4}" font-size="12.5" fill="var(--mute)" text-anchor="${['start','middle','end'][j]}">${esc(fmtDate(rows[i][0]))}${d?'':' '+rows[i][0].slice(2,4)}</text>`);
+ g+=`<text x="${m.l}" y="${m.t+12}" font-size="12.5" fill="var(--mute)">${mx.toLocaleString('en-US',{maximumFractionDigits:mx<10?4:mx<1000?2:0})}</text><text x="${m.l}" y="${H-m.b-4}" font-size="12.5" fill="var(--mute)">${mn.toLocaleString('en-US',{maximumFractionDigits:mn<10?4:mn<1000?2:0})}</text>`;
+ pc.innerHTML=g;
+ const rc=$('rc'),RH=120,rm={t:8,b:8};const RY=v=>rm.t+(100-v)/100*(RH-rm.t-rm.b);
+ rc.setAttribute('viewBox',`0 0 ${W} ${RH}`);
+ let rg=`<rect x="${m.l}" y="${RY(70)}" width="${W-m.l-m.r}" height="${RY(30)-RY(70)}" fill="var(--blue)" opacity=".07"/>`;
+ for(const v of [30,50,70])rg+=`<line x1="${m.l}" x2="${W-m.r}" y1="${RY(v)}" y2="${RY(v)}" stroke="var(--line)" ${v===50?'':'stroke-dasharray="4 4"'}/><text x="${W-m.r+6}" y="${RY(v)+4}" font-size="12.5" fill="var(--mute)">${v}</text>`;
+ let p='';rows.forEach((r,i)=>{if(r[2]!=null)p+=(p?'L':'M')+X(i).toFixed(1)+' '+RY(r[2]).toFixed(1)});
+ rg+=`<path d="${p}" fill="none" stroke="var(--blue)" stroke-width="1.8"/><text x="${m.l+4}" y="${rm.t+12}" font-size="12.5" font-weight="600" fill="var(--blue)">RSI ${d?'daily':'weekly'}</text>`;
+ rc.innerHTML=rg;
+}
+function all(){kpis();heat();scatter();detail()}
+for(const [id,k] of [['f-mkt','mkt'],['f-tf','tf'],['f-trend','trend'],['f-zone','zone'],['f-sort','sort']]){
+ $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset.v;for(const o of $(id).children)o.setAttribute('aria-pressed',o===b);all()});
+}
+$('f-vol').addEventListener('change',e=>{st.vol=e.target.checked;all()});
+for(const id of ['hm','sc'])$(id).addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(!t)return;st.sel=t.dataset.t;all()});
+const ro=new ResizeObserver(()=>{if(D){scatter();detail()}});ro.observe($('sc'));ro.observe($('pc'));
+fetch('markets.json').then(r=>r.json()).then(j=>{D=j;all()}).catch(()=>{$('mk-lead').textContent='Market data could not be loaded. Refresh the page to try again.'});
+}
+</script>
+<script>
+{
+const order=['home','chartogram','markets','education','tools','glossary'];
+const names={home:'Home',chartogram:'Chartogram',markets:'Markets',education:'Education',tools:'Risk calculator',glossary:'Glossary and books'};
+const secs=order.map(id=>document.getElementById(id));
+for(const s of secs.slice(1)){const i=order.indexOf(s.id),p=order[i-1],n=order[i+1];const d=document.createElement('div');d.className='wrap';d.innerHTML=`<div class="pager"><a href="#${p}">← ${names[p]}</a>${n?`<a href="#${n}">${names[n]} →</a>`:''}</div>`;s.appendChild(d)}
+const eduHash=id=>{let m;
+ if(m=id.match(/^edu-(.+)$/))return m[1];
+ if(id==='course')return 'course/rtt';if(id==='triangle')return 'course/tri';if(id==='learn')return '';
+ if(m=id.match(/^course-(intro|ch[1-5])(-l\d+)?$/))return m[1]==='intro'?'intro':m[1]+(m[2]||'-l1');
+ if(m=id.match(/^triangle-(t\d-\d)$/))return m[1];
+ if(m=id.match(/^learn-(mk|mc|ta|pa|iv)$/))return 'course/'+m[1];
+ if(m=id.match(/^learn-((mk|mc|ta|pa|iv)-\d+)$/))return m[1];
+ return null};
+const show=()=>{const id=location.hash.slice(1)||'home';const eh=eduHash(id);const t=eh!==null?document.getElementById('education'):document.getElementById(id);const sec=(t&&t.closest('section.band[id]'))||secs[0];
+ for(const s of secs)s.hidden=s!==sec;
+ for(const a of document.querySelectorAll('nav a'))a.removeAttribute('aria-current');
+ for(const a of document.querySelectorAll('nav a'))if(a.getAttribute('href')==='#'+sec.id)a.setAttribute('aria-current','page');
+ const fr=sec.querySelector('iframe[data-src]');
+ if(fr&&(eh!==null||!fr.src))fr.src=fr.dataset.src+(eh?'#'+eh:'');
+ if(t&&t!==sec)t.scrollIntoView();else window.scrollTo(0,0)};
+addEventListener('hashchange',show);show();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#calc input,#calc textarea').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
+
+</body></html>

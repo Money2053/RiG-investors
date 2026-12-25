@@ -1,0 +1,1 @@
+import{c as t,j as r,r as e}from"./BackToSite-Dca7-Ip1.js";import{A as o}from"./Academy-BnTeBurw.js";import"./academy-B28velsl.js";t(document.getElementById("root")).render(r.jsx(e.StrictMode,{children:r.jsx(o,{})}));
