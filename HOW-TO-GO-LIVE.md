@@ -30,6 +30,12 @@ Without sharing, the site still works with the daily data and shows "Live prices
 ## Daily market data
 The Markets dashboard and the Chartogram charts use the daily data in `markets.json` and `data/stocks.json` (data to 24 December 2026 in this version). A scheduled Claude task refreshes these on claude.ai each weekday morning. To update the public site too, ask Claude to refresh the data and push it to this repository, and Netlify will redeploy by itself.
 
+## Read your sign-ups
+The Sign up page stores each sign-up on Cloudflare. To read them:
+1. In Cloudflare: **Workers & Pages → rig-investors → Settings → Variables and Secrets → Add**, type **Secret**, name `ADMIN_KEY`, and a long password of your own as the value. Save and deploy.
+2. Open `https://<your-site-address>/api/signups?key=<your ADMIN_KEY>&format=csv`. Your browser downloads a spreadsheet of every sign-up.
+Keep that address private: anyone with the key can read the list. Under GDPR, delete someone's details when they ask (ask Claude to add a delete option if you need one).
+
 ## The Trading Journal on the public site
 On claude.ai, journals are saved privately in each person's claude.ai account. On the public site they are saved in the visitor's own browser, so tell students to use **Book & backup → Download backup** regularly.
 

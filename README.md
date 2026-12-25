@@ -13,6 +13,7 @@ The site is plain static files. Open `index.html` through any web host (Netlify,
 | Markets | RSI heatmap (daily vs weekly), trend scatter and charts for every instrument. |
 | Journal | A private trading journal: trade log with risk and R calculations, pre-trade checklist, emotions and mistakes, daily pages, weekly reviews, statistics with an equity curve, backup, CSV export and a printable journal book. |
 | Calculator, Glossary | Position size and risk:reward calculator; terms, formulas and a reading list. |
+| About, Sign up | What RiG Investors is and who it's for; a free sign-up form (name, email, interests, consent). |
 
 The courses, in order: 1. How Markets Work · 2. Investing Fundamentals · 3. Macro and the Economy · 4. Technical Analysis: Top 5 Concepts · 5. Price Action Trading · 6. Read, Test, Trade · 7. Triangle Theory.
 
@@ -25,6 +26,7 @@ chartogram/           built pages: index.html (Chartogram), edu.html (Education)
 data/stocks.json      daily price history for every instrument
 markets.json          RSI heatmap data for the Markets page
 source/app/           source code for the chartogram/ pages (React, TypeScript, Tailwind, Vite)
+worker/index.js       Cloudflare worker: serves the site and stores sign-ups (/api/signup, /api/signups)
 source/data-scripts/  Python scripts that build data/stocks.json and markets.json from the Google Sheet
 ```
 
@@ -57,7 +59,13 @@ Live prices: the sheet's `Live` tab holds the current Google Finance price of ev
 
 ## Hosting on Cloudflare
 
-`wrangler.jsonc` tells Cloudflare Workers to serve the repository root as static files; `.assetsignore` keeps `source/` and the docs out of the website. Every push to `main` redeploys.
+`wrangler.jsonc` tells Cloudflare Workers to serve the repository root as static files and to run `worker/index.js` for `/api/*`. `.assetsignore` keeps `source/`, `worker/` and the docs out of the website. Every push to `main` redeploys.
+
+### Sign-ups
+
+- On Cloudflare, the form posts to `/api/signup`. The worker checks the fields, limits each connection to 10 sign-ups an hour, and stores one row per email address in a SQLite Durable Object (no database to create by hand).
+- To read them, add a secret in Cloudflare: **Workers & Pages → rig-investors → Settings → Variables and Secrets → Add → Secret**, name `ADMIN_KEY`, any long password as the value. Then open `https://<your-site>/api/signups?key=<ADMIN_KEY>&format=csv` to download them as a spreadsheet (leave out `&format=csv` for JSON). Keep the key private.
+- On claude.ai, sign-ups are saved in the artifact's database under `signups/`, readable only by the owner, and listed at the bottom of the Sign up page for the owner.
 
 ## Notes
 

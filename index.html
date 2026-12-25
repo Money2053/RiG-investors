@@ -197,6 +197,30 @@ svg text{font-family:-apple-system,Inter,sans-serif}
 .pager a{font-weight:600;font-size:17px;min-height:44px;display:inline-flex;align-items:center}
 nav a[aria-current=page]{color:#fff!important;font-weight:650}
 @media(max-width:820px){.figs,.steps{grid-template-columns:minmax(0,1fr)}.fig.wide .scroll svg,.figs .fig.wide:has(svg:nth-child(3)) .scroll svg{width:100%;min-width:0;display:block}.tiles{grid-template-columns:minmax(0,1fr)}.tiles .tile.big:first-child{grid-column:auto}}
+
+.navcta{background:#2997ff;color:#fff!important;border-radius:980px;padding:7px 16px!important;margin-left:8px;font-weight:600}
+.navcta:hover{background:#0077ed}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.values .card h3{margin-top:0}
+.offer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;margin:20px 0 0;padding:0;list-style:none}
+.offer li{padding:14px 0;border-top:1px solid var(--line)}
+.offer b{display:block;font-size:19px}
+.warn{border-left:4px solid #ff9f0a;padding:16px 20px;background:var(--alt);border-radius:0 16px 16px 0;margin-top:32px}
+.signup{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px;align-items:start}
+.sform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sform label{display:grid;gap:6px;font-weight:600;font-size:15px;color:var(--mute)}
+.sform .wide{grid-column:1/-1}
+.sform select{font:inherit;font-size:17px;min-height:46px;padding:10px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;width:100%}
+.sform fieldset{grid-column:1/-1;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:0}
+.sform legend{font-weight:600;font-size:15px;color:var(--mute);padding:0 6px}
+.chk{display:flex!important;gap:10px;align-items:flex-start;font-weight:500!important;color:var(--ink)!important;min-height:36px;font-size:16px!important}
+.chk input{width:20px;min-height:20px;height:20px;margin-top:3px;flex:none}
+.interests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#su-msg{min-height:24px;font-weight:600}
+#su-msg.ok{color:#30d158}#su-msg.err{color:#ff6961}
+.admin{margin-top:40px}
+@media(max-width:820px){.values,.offer,.signup,.sform,.interests{grid-template-columns:1fr}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -205,7 +229,7 @@ nav a[aria-current=page]{color:#fff!important;font-weight:650}
 <header><div class="wrap">
 <a class="logo" href="#home">Ri<b>G</b> Investors</a>
 <nav class="scroll" aria-label="Sections">
-<a href="#chartogram">Chartogram</a><a href="#markets">Markets</a><a href="#education">Education</a><a href="#journal">Journal</a><a href="#tools">Calculator</a><a href="#glossary">Glossary</a>
+<a href="#chartogram">Chartogram</a><a href="#markets">Markets</a><a href="#education">Education</a><a href="#journal">Journal</a><a href="#tools">Calculator</a><a href="#glossary">Glossary</a><a href="#about">About</a><a href="#signup" class="navcta">Sign up</a>
 </nav>
 </div></header>
 
@@ -319,6 +343,70 @@ nav a[aria-current=page]{color:#fff!important;font-weight:650}
 </div>
 <iframe id="journalfr" data-src="chartogram/journal.html" title="RiG Investors Trading Journal" style="display:block;width:100%;height:calc(100vh - 90px);min-height:640px;border:0;border-radius:14px;background:#f7f3ea"></iframe>
 </section>
+<section class="band" id="about"><div class="wrap">
+<h2>About RiG Investors</h2>
+<p class="lead">RiG Investors teaches trading and investing as a skill you build step by step: read the market, test your ideas on real data, and trade with a written plan.</p>
+<div class="values">
+<div class="card"><h3>Process before profit</h3><p>Good trades come from a repeatable process, not from tips. Every course turns one part of that process into rules you can follow and check.</p></div>
+<div class="card"><h3>Evidence over opinion</h3><p>Ideas are tested on real market data before any money is at risk. If a rule doesn't hold up in testing, it doesn't get traded.</p></div>
+<div class="card"><h3>Risk comes first</h3><p>Every position is sized from its stop, losses are capped, and every trade goes in the journal so you learn from it.</p></div>
+</div>
+<h3>What you get</h3>
+<ul class="offer">
+<li><b>A seven-course program</b>From how markets work to a complete tested trading method, taken in order, with quizzes and certificates.</li>
+<li><b>Chartogram</b>A trading dashboard with real charts for 81 markets, indicators, drawing tools, a scanner and live prices.</li>
+<li><b>Markets dashboard</b>RSI heatmaps and trend views for US, Swedish and Indian stocks, forex, metals, indices and crypto.</li>
+<li><b>Trading Journal</b>A private notebook for every trade, with daily pages, weekly reviews and your statistics.</li>
+<li><b>Calculator and glossary</b>Position sizing and risk:reward in seconds, plus the terms and books behind the courses.</li>
+<li><b>Classes</b>Triangle Theory and parts of the program are also taught in class by the RiG Investors instructor.</li>
+</ul>
+<h3>Who it's for</h3>
+<p>Beginners who want to learn the market properly from the start, and traders who already trade but want structure: clear rules, honest testing and a journal. All you need to start is Course 1, How Markets Work.</p>
+<div class="warn"><b>Important.</b> RiG Investors is education, not financial advice. Trading and investing carry a real risk of loss, and past results don't guarantee future ones. Practise on a demo account first and never risk money you can't afford to lose.</div>
+<div class="cta" style="justify-content:flex-start"><a class="btn main" href="#signup">Sign up</a><a class="btn" href="#edu-course/mk">Start Course 1</a></div>
+</div></section>
+
+<section class="band alt" id="signup"><div class="wrap">
+<h2>Sign up</h2>
+<p class="lead">Join RiG Investors to hear about new courses, classes and updates. It's free.</p>
+<div class="signup">
+<form class="sform" id="su" novalidate>
+<label>Full name<input id="su-name" name="name" autocomplete="name" maxlength="100" required></label>
+<label>Email<input id="su-email" name="email" type="email" autocomplete="email" maxlength="200" required></label>
+<label>Country<input id="su-country" name="country" autocomplete="country-name" maxlength="60"></label>
+<label>Trading experience<select id="su-level" name="level"><option value="">Choose one</option><option>New to trading</option><option>Less than 1 year</option><option>1 to 3 years</option><option>More than 3 years</option></select></label>
+<fieldset><legend>I'm interested in</legend><div class="interests">
+<label class="chk"><input type="checkbox" name="interests" value="Education program">The Education program</label>
+<label class="chk"><input type="checkbox" name="interests" value="Triangle Theory classes">Triangle Theory classes</label>
+<label class="chk"><input type="checkbox" name="interests" value="Chartogram and live markets">Chartogram and live markets</label>
+<label class="chk"><input type="checkbox" name="interests" value="Trading Journal">The Trading Journal</label>
+<label class="chk"><input type="checkbox" name="interests" value="Long-term investing">Long-term investing</label>
+<label class="chk"><input type="checkbox" name="interests" value="Gold and forex">Gold and forex</label>
+</div></fieldset>
+<label class="wide">How did you hear about us? (optional)<input id="su-heard" name="heard" maxlength="120"></label>
+<label class="wide">Anything you'd like us to know? (optional)<textarea id="su-msg-in" name="message" maxlength="1000" rows="3"></textarea></label>
+<label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<label class="chk wide"><input type="checkbox" id="su-consent" required>I agree that RiG Investors may store my name and email and contact me about courses and updates.</label>
+<div class="wide"><button class="btn main" type="submit" id="su-btn">Sign up</button></div>
+<p id="su-msg" class="wide" role="status" aria-live="polite"></p>
+</form>
+<div class="card">
+<h3>What happens to your details</h3>
+<ul>
+<li>We store only what you type here, plus the date you signed up.</li>
+<li>We use it to tell you about RiG Investors courses, classes and updates. We never sell it or share it with advertisers.</li>
+<li>You can ask RiG Investors to change or delete your details at any time.</li>
+<li>Signing up again with the same email updates your details instead of creating a second entry.</li>
+</ul>
+<p class="note" id="su-where"></p>
+</div>
+</div>
+<div class="admin" id="su-admin" hidden>
+<h3>Sign-ups received <span class="note" id="su-count"></span></h3>
+<p class="note">Only you, the site owner, can see this list.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Country</th><th>Experience</th><th>Interests</th><th>Heard</th><th>Message</th></tr></thead><tbody id="su-rows"></tbody></table></div>
+</div>
+</div></section>
 <section class="band black" id="tools"><div class="wrap">
 <h2>Position size and risk-reward calculator</h2>
 <p>Size every trade from your stop, then copy a summary to send with your chart for review.</p>
@@ -537,8 +625,8 @@ fetch('markets.json').then(r=>r.json()).then(j=>{D=j;all()}).catch(()=>{$('mk-le
 </script>
 <script>
 {
-const order=['home','chartogram','markets','education','journal','tools','glossary'];
-const names={home:'Home',chartogram:'Chartogram',markets:'Markets',education:'Education',journal:'Trading Journal',tools:'Risk calculator',glossary:'Glossary and books'};
+const order=['home','chartogram','markets','education','journal','tools','glossary','about','signup'];
+const names={home:'Home',chartogram:'Chartogram',markets:'Markets',education:'Education',journal:'Trading Journal',tools:'Risk calculator',glossary:'Glossary and books',about:'About',signup:'Sign up'};
 const secs=order.map(id=>document.getElementById(id));
 for(const s of secs.slice(1)){const i=order.indexOf(s.id),p=order[i-1],n=order[i+1];const d=document.createElement('div');d.className='wrap';d.innerHTML=`<div class="pager"><a href="#${p}">← ${names[p]}</a>${n?`<a href="#${n}">${names[n]} →</a>`:''}</div>`;s.appendChild(d)}
 const eduHash=id=>{let m;
@@ -560,5 +648,60 @@ addEventListener('hashchange',show);show();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#calc input,#calc textarea').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+// ---------- Sign up ----------
+// On claude.ai: saved in the site's database (one entry per person, readable only by the owner).
+// Elsewhere (Cloudflare): sent to /api/signup, a Cloudflare worker that stores sign-ups.
+(()=>{
+ const $=id=>document.getElementById(id);
+ const form=$('su'),msg=$('su-msg'),btn=$('su-btn');
+ const say=(t,cls)=>{msg.textContent=t;msg.className='wide '+(cls||'')};
+ const getClaude=async()=>{for(let i=0;i<12;i++){if(window.claude&&window.claude.use)return window.claude;await new Promise(r=>setTimeout(r,250))}return null};
+ let api=null; // {mode:'db', db, uid} | {mode:'http'}
+ const ready=(async()=>{
+  const c=await getClaude();
+  if(c){try{const [db,user]=await Promise.all([c.use('db'),c.use('user')]);const uid=db&&user?String(await user.id()):'';
+   if(db&&uid){api={mode:'db',db,uid};$('su-where').textContent='Your sign-up is saved privately for RiG Investors.';showAdmin();return}}catch(e){}
+   $('su-where').textContent='To sign up here you need to be signed in to claude.ai.';api={mode:'none'};return}
+  api={mode:'http'};$('su-where').textContent='Your sign-up is sent securely to RiG Investors.';
+ })();
+ const val=()=>{
+  const f=new FormData(form);const v={name:String(f.get('name')||'').trim(),email:String(f.get('email')||'').trim().toLowerCase(),country:String(f.get('country')||'').trim(),level:String(f.get('level')||''),interests:f.getAll('interests').map(String),heard:String(f.get('heard')||'').trim(),message:String(f.get('message')||'').trim(),website:String(f.get('website')||'')};
+  if(v.name.length<2)return [null,'Please enter your name.','su-name'];
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email))return [null,'Please enter a valid email address.','su-email'];
+  if(!$('su-consent').checked)return [null,'Please tick the box to agree that we can store your details.','su-consent'];
+  return [v];
+ };
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const [v,err,field]=val();if(!v){say(err,'err');$(field).focus();return}
+  if(v.website){say('Thank you, you are signed up.','ok');form.reset();return} // bot trap
+  btn.disabled=true;say('Sending…');
+  try{
+   await ready;
+   const entry={name:v.name,email:v.email,country:v.country,level:v.level,interests:v.interests,heard:v.heard,message:v.message,consent:true,created:new Date().toISOString()};
+   if(api.mode==='db'){try{await api.db.doc('signups/'+api.uid).set(entry)}catch(_){throw new Error("Your account can't sign up from this copy of the site. Please use the public RiG Investors website.")}}
+   else if(api.mode==='http'){const r=await fetch('/api/signup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...entry,website:v.website})});
+    let j={};try{j=await r.json()}catch(_){}
+    if(!r.ok)throw new Error(j.error||(r.status===404?'Sign-up is not available on this copy of the site.':'The server could not save your sign-up ('+r.status+').'))}
+   else throw new Error('Sign in to claude.ai to sign up here.');
+   say(`Thank you, ${v.name.split(' ')[0]}. You're signed up.`,'ok');form.reset();
+  }catch(ex){say((ex&&ex.message)||'Something went wrong. Please try again.','err')}
+  finally{btn.disabled=false}
+ });
+ // Owner view: the database only lets the site owner read every sign-up.
+ async function showAdmin(){
+  try{api.db.collection('signups').onSnapshot(snap=>{
+   const docs=snap.docs||[];if(!docs.some(d=>!String(d.id).endsWith(api.uid))){$('su-admin').hidden=true;return}
+   const rows=docs.map(d=>d.data()).filter(Boolean).sort((a,b)=>String(b.created).localeCompare(String(a.created)));
+   const tb=$('su-rows');tb.replaceChildren();
+   for(const r of rows){const tr=document.createElement('tr');
+    for(const x of [String(r.created||'').slice(0,10),r.name,r.email,r.country,r.level,(r.interests||[]).join(', '),r.heard,r.message]){const td=document.createElement('td');td.textContent=x||'–';tr.appendChild(td)}
+    tb.appendChild(tr)}
+   $('su-count').textContent='('+rows.length+')';$('su-admin').hidden=false;
+  },()=>{$('su-admin').hidden=true})}catch(e){}
+ }
+})();
+</script>
 </body>
 </html>
