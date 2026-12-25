@@ -117,11 +117,36 @@ export default function App() {
     return () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up) }
   }, [setLayout])
 
+  // phones: chart on top, then one panel at a time chosen with tabs
+  const [narrow, setNarrow] = useState(() => typeof matchMedia !== 'undefined' && matchMedia('(max-width: 767px)').matches)
+  useEffect(() => { const m = matchMedia('(max-width: 767px)'); const f = () => setNarrow(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f) }, [])
+  const [mtab, setMtab] = useState<'watch' | 'info' | 'trade'>('watch')
   const cols = `${layout.left ? 'minmax(220px,260px) ' : ''}minmax(0,1fr)${layout.right ? ' minmax(220px,270px)' : ''}`
   return (
     <div className="flex h-full flex-col bg-bg">
       <TopBar symbol={symbol} onSymbol={pick} tf={tf} setTf={setTf} chartType={chartType} setChartType={setChartType}
         layout={layout} setLayout={setLayout} real={ready && provider.isReal(symbol)} source={ready ? provider.sourceOf(symbol) : 'Loading data…'} allowedTf={allowedTf} />
+      {narrow ? (
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <div className="relative h-[56vh] min-h-[300px] border-b border-line">
+            {candles.length && ready ? (
+              <Chart candles={candles} info={info} tf={tf} chartType={chartType} ind={ind} st={st} settings={settings} structure={structure}
+                drawings={drawings} tool={tool} onAddDrawing={d => setDrawings(l => [...l, d])} onErase={id => setDrawings(l => l.filter(x => x.id !== id))}
+                onToolDone={() => setTool('none')} plan={plan} />
+            ) : <div className="p-4 text-mute">{ready ? 'Loading chart…' : 'Loading real price data…'}</div>}
+          </div>
+          <div className="sticky top-0 z-10 flex border-b border-line bg-panel" role="tablist" aria-label="Panels">
+            {([['watch', 'Watchlist & tools'], ['info', 'Market info'], ['trade', 'Trade & scanner']] as const).map(([k, l]) => (
+              <button key={k} role="tab" aria-selected={mtab === k} onClick={() => setMtab(k)} className={`min-h-[44px] flex-1 border-b-2 px-2 text-[13px] font-semibold ${mtab === k ? 'border-accent text-ink' : 'border-transparent text-mute'}`}>{l}</button>
+            ))}
+          </div>
+          {mtab === 'watch' && <div className="h-[70vh]"><LeftSidebar watch={watch} setWatch={setWatch} quotes={quotes} symbol={symbol} onPick={s => { pick(s); scrollTo(0, 0) }}
+            tool={tool} setTool={setTool} nDrawings={drawings.length} onUndo={() => setDrawings(d => d.slice(0, -1))} onClear={() => setDrawings(() => [])}
+            ind={ind} setInd={setInd} st={st} setSt={setSt} settings={settings} setSettings={setSettings} /></div>}
+          {mtab === 'info' && <div className="h-[70vh]"><RightSidebar info={info} quote={quotes[symbol]} candles={candles} tf={tf} a={market} s={structure} source={ready ? provider.sourceOf(symbol) : ''} real={ready && provider.isReal(symbol)} /></div>}
+          {mtab === 'trade' && <div className="h-[75vh]"><BottomPanel info={info} price={price} atr={lastAtr} trades={trades} setTrades={setTrades} plan={plan} setPlan={setPlan} onPick={pick} ready={ready} /></div>}
+        </div>
+      ) : (
       <div className="grid min-h-0 flex-1" style={{ gridTemplateColumns: cols }}>
         {layout.left && (
           <LeftSidebar watch={watch} setWatch={setWatch} quotes={quotes} symbol={symbol} onPick={pick}
@@ -146,6 +171,7 @@ export default function App() {
         </main>
         {layout.right && <RightSidebar info={info} quote={quotes[symbol]} candles={candles} tf={tf} a={market} s={structure} source={ready ? provider.sourceOf(symbol) : ''} real={ready && provider.isReal(symbol)} />}
       </div>
+      )}
     </div>
   )
 }

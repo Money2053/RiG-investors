@@ -358,7 +358,14 @@ export default function JournalApp() {
   const parse = () => { const [t, id] = location.hash.replace(/^#/, '').split('/'); return { tab: (TABS.some(x => x[0] === t) ? t : 'overview') as Tab, id: id ? decodeURIComponent(id) : undefined } }
   const [r, setR] = useState(parse)
   useEffect(() => { const f = () => setR(parse()); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
-  const go = (tab: Tab, id?: string) => { location.hash = tab + (id ? '/' + encodeURIComponent(id) : ''); scrollTo(0, 0) }
+  const go = (tab: Tab, id?: string) => {
+    const h = tab + (id ? '/' + encodeURIComponent(id) : '')
+    // inside the site, change the site's address (#jr-...) so the browser's Back button steps back through the journal
+    let site: Window | null = null
+    try { const w = window.parent; if (w !== window && w.document.getElementById('journal')) site = w } catch { /* not embedded */ }
+    if (site) site.location.hash = 'jr-' + h; else location.hash = h
+    scrollTo(0, 0)
+  }
   return (
     <div className="min-h-full bg-[#f7f3ea] text-[#2b2418]">
       <header className="sticky top-0 z-20 border-b border-[#e6dfcf] bg-[#f7f3ea]/95 backdrop-blur print:hidden">
@@ -368,7 +375,7 @@ export default function JournalApp() {
           <span className={cls('rounded-full px-3 py-0.5 text-[12px] font-semibold', info.mode === 'account' ? 'bg-emerald-100 text-emerald-800' : info.mode === 'browser' ? 'bg-amber-100 text-amber-900' : 'bg-white text-[#8a7f6a]')} title={info.note}>{info.mode === 'account' ? 'Saved to your account · private' : info.mode === 'browser' ? 'Saved in this browser only' : 'Opening your journal…'}</span>
         </div>
         <nav className="mx-auto flex max-w-[1180px] gap-1 overflow-x-auto px-4 sm:px-6" aria-label="Journal sections">
-          {TABS.map(([k, l]) => <button key={k} onClick={() => go(k)} aria-current={r.tab === k ? 'page' : undefined} className={cls('min-h-[44px] whitespace-nowrap border-b-[3px] px-3 text-[15px] font-semibold', r.tab === k ? 'border-[#0056d2] text-[#2b2418]' : 'border-transparent text-[#8a7f6a] hover:text-[#2b2418]')}>{l}</button>)}
+          {TABS.map(([k, l]) => <button key={k} onClick={() => go(k)} aria-current={r.tab === k ? 'page' : undefined} className={cls('min-h-[44px] shrink-0 whitespace-nowrap border-b-[3px] px-3 text-[15px] font-semibold', r.tab === k ? 'border-[#0056d2] text-[#2b2418]' : 'border-transparent text-[#8a7f6a] hover:text-[#2b2418]')}>{l}</button>)}
         </nav>
       </header>
       <main className="mx-auto max-w-[1180px] px-4 py-6 sm:px-6">

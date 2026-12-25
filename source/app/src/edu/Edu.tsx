@@ -21,10 +21,11 @@ const doneDate = (c: Course) => { try { return localStorage.getItem('rig-edu:don
 
 // ---------- routing ----------
 const OLD: Record<string, string> = { ch1: 'ch1-l1', ch2: 'ch2-l1', ch3: 'ch3-l1', ch4: 'ch4-l1', ch5: 'ch5-l1', 'ch2-p1': 'ch3-l1', 'ch2-p2': 'ch3-l2', 'ch2-p3': 'ch3-l4', 'ch2-p4': 'ch3-l5', 'ch2-p5': 'ch5-l3' }
-type Route = { page: 'program' } | { page: 'course'; c: Course } | { page: 'grades'; c: Course } | { page: 'cert'; c: Course } | { page: 'item'; c: Course; it: Item }
+type Route = { page: 'program' } | { page: 'mdone'; c: Course; m: number } | { page: 'course'; c: Course } | { page: 'grades'; c: Course } | { page: 'cert'; c: Course } | { page: 'item'; c: Course; it: Item }
 function parse(h: string): Route {
   h = decodeURIComponent(h.replace(/^#\/?/, '')); h = OLD[h] ?? h
   const [a, b] = h.split('/')
+  if (a === 'done') { const [, cid, mi] = h.split('/'); const c = COURSES.find(x => x.id === cid); if (c && c.modules[+mi]) return { page: 'mdone', c, m: +mi } }
   const byId = (id: string) => COURSES.find(c => c.id === id) ?? (id === 'course' || id === 'academy' ? COURSES.find(c => c.id === 'rtt') : id === 'triangle' ? COURSES.find(c => c.id === 'tri') : undefined)
   if (a === 'course' && b && byId(b)) return { page: 'course', c: byId(b)! }
   if (a === 'grades' && b && byId(b)) return { page: 'grades', c: byId(b)! }
@@ -34,8 +35,37 @@ function parse(h: string): Route {
   if (c) { const items = itemsOf(c); const it = items.find(i => i.key === (b === 'q' ? a + '/q' : a)) ?? items.find(i => i.lesson === a)!; return { page: 'item', c, it } }
   return { page: 'program' }
 }
-const go = (h: string) => { location.hash = h }
+/** The site page that holds this app in an iframe, if any (same origin). */
+const site = (() => { try { const w = window.parent; return w !== window && w.document.getElementById('education') ? w : null } catch { return null } })()
+/** Go to a page. Inside the site the parent's address changes (#edu-...), so the browser's Back button returns here step by step. */
+const go = (h: string) => {
+  const cur = location.hash.replace(/^#\/?/, '')
+  if (h === cur) return
+  if (site) site.location.hash = 'edu-' + h
+  else location.hash = h
+}
+/** Back: the previous page you were on, or the program page if you arrived here directly. */
+const back = () => {
+  let st: string[] = []; try { st = JSON.parse(sessionStorage.getItem('rig-edu:trail') || '[]') } catch { /* unavailable */ }
+  if (st.length > 1) history.back(); else go('')
+}
+/** Records each page visited in this tab, so Back knows whether there is somewhere to go back to. */
+function trail(h: string) {
+  try {
+    const st: string[] = JSON.parse(sessionStorage.getItem('rig-edu:trail') || '[]')
+    if (st[st.length - 2] === h) st.pop(); else if (st[st.length - 1] !== h) st.push(h)
+    sessionStorage.setItem('rig-edu:trail', JSON.stringify(st.slice(-100)))
+  } catch { /* unavailable */ }
+}
+const setLast = (c: Course, key: string) => { try { localStorage.setItem('rig-edu:last:' + c.id, key); localStorage.setItem('rig-edu:lastcourse', c.id) } catch { /* unavailable */ } }
+const getLast = (c: Course) => { try { return localStorage.getItem('rig-edu:last:' + c.id) } catch { return null } }
 const courseNo = (c: Course) => COURSES.indexOf(c) + 1
+
+/** Where Resume should go: the item you were last on (if not finished), else the first unfinished one. */
+function resumeKey(c: Course, p: Prog) {
+  const items = itemsOf(c); const last = getLast(c); const li = items.find(i => i.key === last)
+  return li && !isDone(li, p) ? li.key : (items.find(i => !isDone(i, p)) ?? items[0]).key
+}
 
 // ---------- small pieces ----------
 const Bar = ({ pct, color = '#0056d2', h = 8 }: { pct: number; color?: string; h?: number }) => (
@@ -70,7 +100,7 @@ function ProgramPage() {
           <p className="mt-3 max-w-[64ch] text-[18px] leading-relaxed text-gray-700">{PROGRAM.sub}</p>
           <div className="mt-2 text-[15px] text-gray-600">Instructor: <b className="text-gray-900">RiG Investors</b></div>
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            {cur ? <Btn onClick={() => go(cur.s.next!.key)}>{done ? 'Continue learning' : 'Start course 1'}</Btn> : <Btn onClick={() => go('cert/' + COURSES[COURSES.length - 1].id)}>View your certificates</Btn>}
+            {cur ? <Btn onClick={() => { let lc: string | null = null; try { lc = localStorage.getItem('rig-edu:lastcourse') } catch { /* */ } const c2 = all.find(x => x.c.id === lc && !x.s.complete && x.s.started) ?? cur; go(resumeKey(c2.c, p)) }}>{done ? 'Continue learning' : 'Start course 1'}</Btn> : <Btn onClick={() => go('cert/' + COURSES[COURSES.length - 1].id)}>View your certificates</Btn>}
             {done > 0 && cur && <span className="text-[15px] text-gray-700">Next: <b>Course {courseNo(cur.c)}, {cur.c.name}</b> · {cur.s.next!.title}</span>}
           </div>
           {done > 0 && <div className="mt-5 max-w-[520px]"><div className="mb-1 flex justify-between text-[14px] text-gray-700"><span>Program progress</span><span>{done} of {items} items · {Math.round(done / items * 100)}%</span></div><Bar pct={Math.round(done / items * 100)} /></div>}
@@ -109,7 +139,7 @@ function ProgramPage() {
                 </div>
                 <div className="flex flex-wrap gap-2 md:justify-end">
                   <Btn outline color={c.color} onClick={() => go('course/' + c.id)}>View course</Btn>
-                  {s.started && !s.complete && <Btn color={c.color} onClick={() => go(s.next!.key)}>Resume</Btn>}
+                  {s.started && !s.complete && <Btn color={c.color} onClick={() => go(resumeKey(c, p))}>Resume</Btn>}
                   {s.complete && <Btn color="#047857" onClick={() => go('cert/' + c.id)}>Certificate</Btn>}
                 </div>
               </div>
@@ -145,7 +175,7 @@ function CoursePage({ c }: { c: Course }) {
           <p className="mt-2 max-w-[60ch] text-[18px] text-gray-700">{c.tagline}.</p>
           <div className="mt-2 text-[15px] text-gray-600">Instructor: <b className="text-gray-900">RiG Investors</b></div>
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            {s.complete ? <Btn color="#047857" onClick={() => go('cert/' + c.id)}>View certificate</Btn> : <Btn color={c.color} onClick={() => go(s.next!.key)}>{s.started ? 'Resume course' : 'Start course'}</Btn>}
+            {s.complete ? <Btn color="#047857" onClick={() => go('cert/' + c.id)}>View certificate</Btn> : <Btn color={c.color} onClick={() => go(resumeKey(c, p))}>{s.started ? 'Resume course' : 'Start course'}</Btn>}
             {s.started && <button className="text-[15px] font-semibold hover:underline" style={{ color: c.color }} onClick={() => go('grades/' + c.id)}>Grades</button>}
           </div>
           {s.started && <div className="mt-5 max-w-[520px]"><div className="mb-1 flex justify-between text-[14px] text-gray-700"><span>Your progress</span><span>{s.done} of {s.total} items · {s.pct}%</span></div><Bar pct={s.pct} color={s.complete ? '#047857' : c.color} /></div>}
@@ -240,35 +270,59 @@ function Player({ c, it }: { c: Course; it: Item }) {
   const L = lesson(it.lesson)!
   const [menu, setMenu] = useState(false)
   const mi = c.modules.findIndex(m => m.items.includes(it))
+  const mod = c.modules[mi]; const mIdx = mod.items.indexOf(it)
+  const mDone = mod.items.filter(x => isDone(x, p)).length
+  const [openMods, setOpenMods] = useState<Set<number>>(() => new Set([mi]))
+  useEffect(() => { setOpenMods(o => o.has(mi) ? o : new Set([...o, mi])) }, [mi])
+  const [toc, setToc] = useState<{ id: string; text: string }[]>([])
   useEffect(() => {
-    setMenu(false)
-    if (it.kind === 'quiz') { const t = setTimeout(() => document.getElementById(it.quiz!)?.scrollIntoView({ block: 'start' }), 250); return () => clearTimeout(t) }
-    window.scrollTo(0, 0)
+    setMenu(false); setLast(c, it.key)
+    const t1 = setTimeout(() => {
+      const hs = [...document.querySelectorAll('#lesson-body h2')] as HTMLElement[]
+      setToc(hs.map((h, i) => { if (!h.id) h.id = 'sec-' + i; h.style.scrollMarginTop = '120px'; return { id: h.id, text: h.textContent || '' } }))
+      if (it.kind === 'quiz') document.getElementById(it.quiz!)?.scrollIntoView({ block: 'start' })
+    }, 250)
+    if (it.kind !== 'quiz') window.scrollTo(0, 0)
+    return () => clearTimeout(t1)
   }, [it.key])
   const next = items[idx + 1], prev = items[idx - 1]
   const lessonItem = items.find(x => x.kind === 'lesson' && x.lesson === it.lesson)!
   const done = isDone(lessonItem, p)
   const quizItem = items.find(x => x.kind === 'quiz' && x.lesson === it.lesson)
   const finishCourse = () => { if (stats(c, p).complete) { try { if (!localStorage.getItem('rig-edu:done:' + c.id)) localStorage.setItem('rig-edu:done:' + c.id, new Date().toISOString().slice(0, 10)) } catch { /* unavailable */ } } go('grades/' + c.id) }
-  const goNext = () => { markDone(it.lesson); if (next) go(next.key); else finishCourse() }
+  const goNext = () => {
+    if (it.kind === 'lesson') markDone(it.lesson)
+    if (!next) return finishCourse()
+    const nm = c.modules.findIndex(m => m.items.includes(next))
+    if (nm !== mi) go(`done/${c.id}/${mi}`)    // a short "module complete" stop before the next module
+    else go(next.key)
+  }
+  const toggleMod = (k: number) => setOpenMods(o => { const n = new Set(o); n.has(k) ? n.delete(k) : n.add(k); return n })
 
   const side = (
     <nav aria-label={`${c.name} contents`} className="text-[14px]">
       <button onClick={() => go('course/' + c.id)} className="text-left text-[13px] font-semibold text-gray-600 hover:underline">← Course {courseNo(c)} overview</button>
       <div className="mt-2 text-[17px] font-bold leading-snug text-gray-900">{c.name}</div>
       <div className="mt-2"><Bar pct={s.pct} color={c.color} h={6} /><div className="mt-1 text-[12px] text-gray-600">{s.done} of {s.total} items complete</div></div>
-      <div className="mt-4 grid gap-4">
-        {c.modules.map((m, k) => (
-          <div key={k}>
-            <div className="mb-1 text-[12px] font-bold uppercase tracking-wide text-gray-500">Module {k + 1}: {m.title}</div>
-            <ul>{m.items.map(x => (
-              <li key={x.key}><button onClick={() => go(x.key)} aria-current={x.key === it.key ? 'page' : undefined} className={`flex w-full items-start gap-2 rounded-md px-2 py-2 text-left ${x.key === it.key ? 'bg-blue-50' : 'hover:bg-gray-50'}`}>
-                <Check on={isDone(x, p)} />
-                <span className="flex-1"><span className={`block leading-snug ${x.key === it.key ? 'font-semibold text-gray-900' : 'text-gray-800'}`}>{x.title}</span><span className="block text-[12px] text-gray-500">{x.kind === 'quiz' ? `Graded quiz · ${fmtMin(x.min)}${p.quiz[x.quiz!] != null ? ` · best ${p.quiz[x.quiz!]}%` : ''}` : `Lesson · ${fmtMin(x.min)}`}</span></span>
-              </button></li>
-            ))}</ul>
-          </div>
-        ))}
+      <div className="mt-4 grid gap-1">
+        {c.modules.map((m, k) => {
+          const md = m.items.filter(x => isDone(x, p)).length, open = openMods.has(k)
+          return (
+            <div key={k} className="rounded-lg">
+              <button onClick={() => toggleMod(k)} aria-expanded={open} className={`flex w-full items-start gap-2 rounded-md px-2 py-2 text-left hover:bg-gray-50 ${k === mi ? 'bg-gray-50' : ''}`}>
+                <span className="mt-0.5 w-3 text-gray-500">{open ? '▾' : '▸'}</span>
+                <span className="flex-1"><span className="block text-[12px] font-bold uppercase tracking-wide text-gray-500">Module {k + 1} · {md}/{m.items.length}</span><span className="block font-semibold leading-snug text-gray-900">{m.title}</span></span>
+                {md === m.items.length && <Check on />}
+              </button>
+              {open && <ul className="mb-2 ml-3 border-l border-gray-200 pl-2">{m.items.map(x => (
+                <li key={x.key}><button onClick={() => go(x.key)} aria-current={x.key === it.key ? 'page' : undefined} className={`flex w-full items-start gap-2 rounded-md px-2 py-2 text-left ${x.key === it.key ? 'bg-blue-50' : 'hover:bg-gray-50'}`}>
+                  <Check on={isDone(x, p)} />
+                  <span className="flex-1"><span className={`block leading-snug ${x.key === it.key ? 'font-semibold text-gray-900' : 'text-gray-800'}`}>{x.title}</span><span className="block text-[12px] text-gray-500">{x.kind === 'quiz' ? `Graded quiz · ${fmtMin(x.min)}${p.quiz[x.quiz!] != null ? ` · best ${p.quiz[x.quiz!]}%` : ''}` : `Lesson · ${fmtMin(x.min)}`}</span></span>
+                </button></li>
+              ))}</ul>}
+            </div>
+          )
+        })}
       </div>
       <div className="mt-5 grid gap-1 border-t border-gray-200 pt-4"><button onClick={() => go('grades/' + c.id)} className="rounded px-2 py-2 text-left font-semibold hover:bg-gray-50">Grades</button><button onClick={() => go('cert/' + c.id)} className="rounded px-2 py-2 text-left font-semibold hover:bg-gray-50">Certificate</button></div>
     </nav>
@@ -276,26 +330,82 @@ function Player({ c, it }: { c: Course; it: Item }) {
   return (
     <div className="mx-auto flex max-w-[1400px]">
       <aside className="sticky top-[57px] hidden h-[calc(100vh-57px)] w-[300px] shrink-0 overflow-y-auto border-r border-gray-200 p-5 lg:block">{side}</aside>
-      {menu && <div className="fixed inset-0 z-30 bg-black/30 lg:hidden" onClick={() => setMenu(false)}><div className="h-full w-[310px] overflow-y-auto bg-white p-5" onClick={e => e.stopPropagation()}>{side}</div></div>}
+      {menu && <div className="fixed inset-0 z-30 bg-black/30 lg:hidden" onClick={() => setMenu(false)}><div className="h-full w-[min(330px,88vw)] overflow-y-auto bg-white p-5" onClick={e => e.stopPropagation()}><button onClick={() => setMenu(false)} className="mb-3 min-h-[40px] rounded-md border border-gray-300 px-3 text-[14px] font-semibold">Close ✕</button>{side}</div></div>}
       <main className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2 border-b border-gray-200 px-4 py-2.5 text-[14px] text-gray-600 sm:px-8">
-          <button className="min-h-[36px] rounded-md border border-gray-300 px-3 lg:hidden" onClick={() => setMenu(true)}>Course menu</button>
-          <span className="truncate">Course {courseNo(c)} · Module {mi + 1} · Item {idx + 1} of {items.length}</span>
-          <LevelBadge level={L.level} />
-          {it.kind === 'quiz' && <span className="ml-auto rounded-full bg-amber-100 px-3 py-0.5 text-[13px] font-semibold text-amber-800">Scroll to the quiz · {PASS}% to pass</span>}
+        <div className="sticky top-[57px] z-10 border-b border-gray-200 bg-white/95 px-4 py-2 backdrop-blur sm:px-8">
+          <div className="flex items-center gap-2 text-[13px] text-gray-600">
+            <button className="min-h-[38px] shrink-0 rounded-md border border-gray-300 px-3 font-semibold text-gray-800 lg:hidden" onClick={() => setMenu(true)}>☰ Contents</button>
+            <span className="min-w-0 flex-1 truncate"><b className="text-gray-900">Module {mi + 1} of {c.modules.length}:</b> {mod.title}</span>
+            <span className="shrink-0 tabular-nums">{mIdx + 1} / {mod.items.length}</span>
+          </div>
+          <div className="mt-1.5 flex gap-1" aria-hidden="true">{mod.items.map(x => <span key={x.key} className="h-1.5 flex-1 rounded-full" style={{ background: x.key === it.key ? c.color : isDone(x, p) ? '#059669' : '#e5e7eb' }} />)}</div>
         </div>
-        <div className="px-4 py-8 sm:px-8"><L.C key={L.id} /></div>
-        <div className="sticky bottom-0 z-10 flex flex-wrap items-center gap-3 border-t border-gray-200 bg-white/95 px-4 py-3 backdrop-blur sm:px-8">
-          {prev ? <button onClick={() => go(prev.key)} className="min-h-[44px] rounded-md px-3 text-[15px] font-semibold text-gray-700 hover:bg-gray-100">← Previous</button> : <span />}
-          <div className="ml-auto flex flex-wrap items-center gap-3">
-            {it.kind === 'lesson'
-              ? (done ? <span className="text-[15px] font-semibold text-emerald-700">✓ Completed</span> : <button onClick={() => markDone(it.lesson)} className="min-h-[44px] rounded-md border-2 border-gray-300 px-4 text-[15px] font-semibold text-gray-800 hover:bg-gray-50">Mark as completed</button>)
-              : (isDone(it, p) ? <span className="text-[15px] font-semibold text-emerald-700">✓ Passed · {p.quiz[it.quiz!]}%</span> : <span className="text-[15px] text-gray-600">{p.quiz[it.quiz!] != null ? `Best score ${p.quiz[it.quiz!]}%: you need ${PASS}%` : 'Submit the quiz below to record a grade'}</span>)}
-            {quizItem && it.kind === 'lesson' && <button onClick={() => { markDone(it.lesson); go(quizItem.key) }} className="hidden min-h-[44px] rounded-md px-3 text-[15px] font-semibold text-gray-700 hover:bg-gray-100 sm:block">Take the quiz</button>}
-            <button onClick={goNext} className="min-h-[44px] rounded-md px-5 text-[15px] font-semibold text-white" style={{ background: c.color }}>{next ? 'Go to next item →' : 'Finish course →'}</button>
+        <div className="px-4 pt-5 sm:px-8">
+          <div className="flex flex-wrap items-center gap-2 text-[13px] text-gray-600">
+            <span className={`rounded-full px-2.5 py-0.5 font-semibold ${it.kind === 'quiz' ? 'bg-amber-100 text-amber-800' : 'bg-blue-50 text-blue-800'}`}>{it.kind === 'quiz' ? `Graded quiz · ${PASS}% to pass` : `Lesson · ${fmtMin(it.min)}`}</span>
+            <LevelBadge level={L.level} />
+            <span>Item {idx + 1} of {items.length} in the course · {mDone} of {mod.items.length} done in this module</span>
+          </div>
+          {it.kind === 'lesson' && toc.length > 2 && (
+            <details className="mt-4 rounded-lg border border-gray-200 bg-gray-50 px-4 py-2">
+              <summary className="cursor-pointer py-1 text-[14px] font-semibold text-gray-800">In this lesson: {toc.length} sections</summary>
+              <ol className="mb-2 mt-1 grid gap-1 pl-5 text-[14px] text-gray-700" style={{ listStyle: 'decimal' }}>{toc.map(t => <li key={t.id}><button className="text-left hover:underline" onClick={() => document.getElementById(t.id)?.scrollIntoView({ block: 'start', behavior: 'smooth' })}>{t.text}</button></li>)}</ol>
+            </details>
+          )}
+        </div>
+        <div id="lesson-body" className="px-4 py-6 sm:px-8"><L.C key={L.id} /></div>
+        <div className="sticky bottom-0 z-10 border-t border-gray-200 bg-white/95 px-3 py-2.5 backdrop-blur sm:px-8">
+          <div className="flex items-center gap-2">
+            {prev ? <button onClick={() => go(prev.key)} aria-label="Previous item" className="min-h-[44px] shrink-0 rounded-md px-3 text-[15px] font-semibold text-gray-700 hover:bg-gray-100">←<span className="hidden sm:inline"> Previous</span></button> : <span className="w-[44px]" />}
+            <div className="min-w-0 flex-1 text-center text-[13px] sm:text-[14px]">
+              {it.kind === 'lesson'
+                ? (done ? <span className="font-semibold text-emerald-700">✓ Completed</span> : <button onClick={() => markDone(it.lesson)} className="min-h-[40px] rounded-md border-2 border-gray-300 px-3 font-semibold text-gray-800 hover:bg-gray-50">Mark complete</button>)
+                : (isDone(it, p) ? <span className="font-semibold text-emerald-700">✓ Passed · {p.quiz[it.quiz!]}%</span> : <span className="text-gray-600">{p.quiz[it.quiz!] != null ? `Best ${p.quiz[it.quiz!]}%, need ${PASS}%` : 'Submit the quiz to record a grade'}</span>)}
+              {quizItem && it.kind === 'lesson' && <button onClick={() => { markDone(it.lesson); go(quizItem.key) }} className="ml-2 hidden min-h-[40px] rounded-md px-3 font-semibold text-gray-700 hover:bg-gray-100 md:inline">Take the quiz</button>}
+            </div>
+            <button onClick={goNext} className="min-h-[44px] max-w-[55%] shrink-0 truncate rounded-md px-4 text-[15px] font-semibold text-white" style={{ background: c.color }} title={next ? `Next: ${next.title}` : 'Finish course'}>
+              {next ? <><span className="sm:hidden">Next →</span><span className="hidden sm:inline">Next: {next.title} →</span></> : 'Finish course →'}
+            </button>
           </div>
         </div>
       </main>
+    </div>
+  )
+}
+
+// ---------- module complete ----------
+function ModuleDone({ c, m }: { c: Course; m: number }) {
+  const p = useProgress()
+  const mod = c.modules[m], nextMod = c.modules[m + 1]
+  const left = mod.items.filter(x => !isDone(x, p))
+  const quizzes = mod.items.filter(x => x.kind === 'quiz')
+  useEffect(() => { window.scrollTo(0, 0) }, [])
+  return (
+    <div className="mx-auto max-w-[760px] px-5 py-10 sm:px-8">
+      <div className="text-[14px] font-semibold" style={{ color: c.color }}>Course {courseNo(c)} · {c.name}</div>
+      <h1 className="mt-2 text-[30px] font-bold tracking-tight sm:text-[38px]">{left.length ? `Module ${m + 1} almost done` : `Module ${m + 1} complete ✓`}</h1>
+      <p className="mt-2 text-[17px] text-gray-700">{mod.title}</p>
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className="rounded-lg bg-gray-50 p-4"><div className="text-[13px] text-gray-600">Items done</div><div className="text-[24px] font-bold">{mod.items.length - left.length} / {mod.items.length}</div></div>
+        <div className="rounded-lg bg-gray-50 p-4"><div className="text-[13px] text-gray-600">Quizzes passed</div><div className="text-[24px] font-bold">{quizzes.filter(q => isDone(q, p)).length} / {quizzes.length}</div></div>
+        <div className="col-span-2 rounded-lg bg-gray-50 p-4 sm:col-span-1"><div className="text-[13px] text-gray-600">Course progress</div><div className="text-[24px] font-bold">{stats(c, p).pct}%</div></div>
+      </div>
+      {left.length > 0 && (
+        <div className="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-4">
+          <div className="font-semibold text-amber-900">Still to do in this module</div>
+          <ul className="mt-2 grid gap-1">{left.slice(0, 6).map(x => <li key={x.key}><button onClick={() => go(x.key)} className="text-left text-[15px] text-amber-900 underline">{x.title}</button></li>)}{left.length > 6 && <li className="text-[14px] text-amber-900">and {left.length - 6} more</li>}</ul>
+        </div>
+      )}
+      {nextMod ? (
+        <div className="mt-6 rounded-lg border border-gray-200 p-5">
+          <div className="text-[13px] font-semibold uppercase tracking-wide text-gray-500">Up next · Module {m + 2} of {c.modules.length} · {fmtMin(nextMod.min)}</div>
+          <div className="mt-1 text-[20px] font-bold">{nextMod.title}</div>
+          <p className="mt-1 text-[15px] text-gray-600">{nextMod.blurb}</p>
+          <div className="mt-4 flex flex-wrap gap-3"><Btn color={c.color} onClick={() => go(nextMod.items[0].key)}>Start Module {m + 2}</Btn><Btn outline color={c.color} onClick={() => go('course/' + c.id)}>Course overview</Btn></div>
+        </div>
+      ) : (
+        <div className="mt-6 flex flex-wrap gap-3"><Btn color={c.color} onClick={() => go('grades/' + c.id)}>See your grades</Btn><Btn outline color={c.color} onClick={() => go('course/' + c.id)}>Course overview</Btn></div>
+      )}
     </div>
   )
 }
@@ -380,7 +490,15 @@ function CertPage({ c }: { c: Course }) {
 // ---------- app ----------
 export default function Edu() {
   const [hash, setHash] = useState(location.hash)
-  useEffect(() => { const f = () => { setHash(location.hash) }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
+  useEffect(() => {
+    const f = () => {
+      setHash(location.hash); const h = location.hash.replace(/^#\/?/, ''); trail(h)
+      // a link inside a lesson changed only this frame: keep the site's address in step
+      try { if (site && site.location.hash !== '#edu-' + h) site.history.replaceState(null, '', '#edu-' + h) } catch { /* */ }
+    }
+    trail(location.hash.replace(/^#\/?/, ''))
+    addEventListener('hashchange', f); return () => removeEventListener('hashchange', f)
+  }, [])
   const r = useMemo(() => parse(hash), [hash])
   useEffect(() => { if (r.page !== 'item') window.scrollTo(0, 0) }, [hash])
   const title = r.page === 'program' ? PROGRAM.name : r.c.name
@@ -388,17 +506,18 @@ export default function Edu() {
   return (
     <div className="min-h-full bg-white text-gray-900">
       <header className="sticky top-0 z-20 flex h-[57px] items-center gap-3 border-b border-gray-200 bg-white px-4 print:hidden sm:px-6">
-        <BackToSite section="education" />
-        <button onClick={() => go('')} className="text-[17px] font-bold tracking-tight">Ri<span className="text-[#0056d2]">G</span> Education</button>
+        {r.page !== 'program' ? <button onClick={back} className="min-h-[40px] shrink-0 rounded-md border border-gray-300 px-3 text-[14px] font-semibold text-gray-800 hover:bg-gray-50" aria-label="Back to the previous page">← Back</button> : <BackToSite section="education" />}
+        <button onClick={() => go('')} className="shrink-0 text-[17px] font-bold tracking-tight">Ri<span className="text-[#0056d2]">G</span> Education</button>
         <span className="hidden text-gray-300 sm:inline">|</span>
-        <span className="hidden truncate text-[14px] text-gray-600 sm:inline">{r.page === 'program' ? `${COURSES.length}-course program` : `Course ${courseNo(r.c)}: ${r.c.name}`}</span>
-        {r.page !== 'program' && <button onClick={() => go('')} className="ml-auto text-[14px] font-semibold text-[#0056d2] hover:underline">All courses</button>}
+        <span className="hidden min-w-0 truncate text-[14px] text-gray-600 sm:inline">{r.page === 'program' ? `${COURSES.length}-course program` : `Course ${courseNo(r.c)}: ${r.c.name}`}</span>
+        {r.page !== 'program' && <button onClick={() => go('')} className="ml-auto shrink-0 text-[14px] font-semibold text-[#0056d2] hover:underline">All courses</button>}
       </header>
       {r.page === 'program' && <ProgramPage />}
       {r.page === 'course' && <CoursePage key={r.c.id} c={r.c} />}
       {r.page === 'item' && <Player c={r.c} it={r.it} />}
       {r.page === 'grades' && <GradesPage c={r.c} />}
       {r.page === 'cert' && <CertPage c={r.c} />}
+      {r.page === 'mdone' && <ModuleDone key={r.c.id + r.m} c={r.c} m={r.m} />}
     </div>
   )
 }
