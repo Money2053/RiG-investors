@@ -781,7 +781,7 @@ function detail(){
  rg+=`<path d="${p}" fill="none" stroke="var(--blue)" stroke-width="1.8"/><text x="${m.l+4}" y="${rm.t+12}" font-size="12.5" font-weight="600" fill="var(--blue)">RSI ${d?'daily':'weekly'}</text>`;
  rc.innerHTML=rg;
 }
-function all(){kpis();heat();scatter();detail()}
+function all(){if(!D)return;kpis();heat();scatter();detail()}
 $('hm-reset').addEventListener('click',()=>{Object.assign(st,{mkt:'all',trend:'all',zone:'all',vol:false});for(const [id,k] of [['f-mkt','mkt'],['f-trend','trend'],['f-zone','zone']])for(const o of $(id).children)o.setAttribute('aria-pressed',o.dataset.v===st[k]);$('f-vol').checked=false;all()});
 for(const [id,k] of [['f-mkt','mkt'],['f-tf','tf'],['f-trend','trend'],['f-zone','zone'],['f-sort','sort']]){
  $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset.v;for(const o of $(id).children)o.setAttribute('aria-pressed',o===b);all()});

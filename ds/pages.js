@@ -40,7 +40,12 @@
       const cats = [['tech', 'Technology'], ['ai', 'Artificial Intelligence'], ['semis', 'Semiconductors'], ['health', 'Healthcare'], ['fin', 'Financial Services'], ['energy', 'Energy'], ['defence', 'Defence'], ['indus', 'Industrial Technology']]
       $('home-snap').innerHTML = IDX.slice(0, 6).map(([s, n]) => D.by[s] ? marketCard(D.by[s], n) : '').join('')
       $('home-snap-src').textContent = srcLine(D)
-      $('home-feat').innerHTML = f.map(r => reportCard(r, D)).join('')
+      // Companies to explore: one company per sector (strongest 3-month move), verified prices and calculated indicators only
+      const xcard = x => { const k = x.k; return `<a class="xcard" href="${H('/research/company/' + C.slug(x.t))}">${mono(x.t)}<div class="xc-h"><b>${esc(x.n)}</b><span>${esc(short(x.t))} · ${esc(SECT[x.cls?.[0]]?.name || '')} · ${esc(MKT[x.m] || x.m)}</span></div>
+        <dl class="xc-m"><div><dt>1 month</dt><dd>${pct(k.m1)}</dd></div><div><dt>3 months</dt><dd>${pct(k.m3)}</dd></div><div><dt>1 year</dt><dd>${pct(k.y1)}</dd></div><div><dt>vs 200-day avg</dt><dd>${x.trend === 'Above' ? '<span class="up">Above</span>' : '<span class="down">Below</span>'}</dd></div><div><dt>RSI 14</dt><dd class="num">${k.rsi != null ? k.rsi.toFixed(0) : '–'}</dd></div><div><dt>Price</dt><dd class="num">${num(k.last)} <small>${esc(x.cur || '')}</small></dd></div></dl>
+        <span class="xc-f">Close ${fdate(k.date, { day: 'numeric', month: 'short' })} · ${tag('v')} ${tag('c')}</span></a>` }
+      const picks = D.sectors.filter(s => s.id !== 'ai' && s.list?.length).map(s => s.list.filter(x => x.k.m3 != null).sort((a, b) => b.k.m3 - a.k.m3)[0]).filter(Boolean).filter((x, i, a) => a.findIndex(z => z.t === x.t) === i).slice(0, 8)
+      $('home-feat').innerHTML = picks.length ? picks.map(xcard).join('') : empty('No company data available yet.', 'Company cards appear once the daily price file has loaded.')
       const disc = $('home-disc'), tabs = $('home-disc-tabs')
       tabs.innerHTML = cats.map(([id, l], i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-c="${id}">${l}</button>`).join('')
       const show = id => { const s = D.sectors.find(z => z.id === id); disc.innerHTML = s?.n ? s.list.slice().sort((a, b) => (b.k.y1 ?? 0) - (a.k.y1 ?? 0)).slice(0, 4).map(companyCard).join('') : empty('No covered companies in this category yet.', 'Coverage grows over time.'); tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.c === id))) }

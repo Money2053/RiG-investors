@@ -79,6 +79,7 @@
     const secs = document.querySelectorAll('main > section[id]')
     let sec = document.getElementById(r.sec) || document.getElementById('home')
     for (const s of secs) s.hidden = s !== sec
+    document.documentElement.classList.add('rig-ready')  // from now on the router decides which section shows
     // nav state
     for (const it of document.querySelectorAll('.mainnav > .it')) { const on = !!r.group && it.dataset.group === r.group; it.classList.toggle('cur', on); const b = it.querySelector(':scope > a, :scope > button'); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current') }
     // breadcrumbs
