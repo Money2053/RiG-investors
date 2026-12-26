@@ -3,6 +3,7 @@ import type { DrawTool, IndicatorState, StructureState, ChartSettings, Quote } f
 import { GROUPS, CATALOG, findSymbol } from '../data/symbols'
 import { Section, Toggle } from './ui'
 import { fmt } from '../lib/storage'
+import { TERM_LABEL, type SheetLevels } from '../data/levels'
 
 interface Props {
   watch: Record<string, string[]>; setWatch: (w: Record<string, string[]>) => void
@@ -11,6 +12,7 @@ interface Props {
   ind: IndicatorState; setInd: (i: IndicatorState) => void
   st: StructureState; setSt: (s: StructureState) => void
   settings: ChartSettings; setSettings: (s: ChartSettings) => void
+  levels: SheetLevels | null
 }
 
 const TOOLS: { t: DrawTool; label: string; icon: string }[] = [
@@ -111,6 +113,21 @@ export default function LeftSidebar(p: Props) {
         </div>
       </Section>
 
+      <Section title="Support &amp; resistance (sheet)">
+        {p.levels ? (<>
+          <Toggle label="Show levels and 2% zones on chart" checked={I.levels} onChange={v => setI('levels', v)} />
+          <div className="mt-1 space-y-1 px-1 text-[12px]">
+            {(['short', 'mid', 'long'] as const).map(k => { const t = p.levels!.terms[k]; const sig = t.signal
+              const col = sig === 'Buy call' ? 'text-up' : sig === 'Sell call' ? 'text-down' : sig.startsWith('Buy and') ? 'text-warn' : 'text-mute'
+              return (<div key={k} className="rounded border border-line px-2 py-1">
+                <div className="flex justify-between"><span className="text-txt">{TERM_LABEL[k]}</span><b className={col}>{sig}</b></div>
+                <div className="flex justify-between text-mute"><span>S <b className="text-up">{t.support != null ? fmt(t.support) : '–'}</b></span><span>R <b className="text-down">{t.resistance != null ? fmt(t.resistance) : '–'}</b></span><span>{t.trend ?? ''}</span></div>
+              </div>) })}
+            <p className="text-[11px] text-mute">Levels {p.levels.retrieved}{p.levels.levelSource ? ` · ${p.levels.levelSource}` : ''}, exactly as in the sheet. Buy call: price within 2% above support. Sell call: within 2% below resistance. Sheet price {p.levels.price != null ? fmt(p.levels.price) : '–'}.</p>
+          </div>
+        </>) : <p className="px-1 text-[12px] text-mute">Sheet levels are kept for the Swedish banks and the S&amp;P 500 top 20. Pick one of those to see them here.</p>}
+      </Section>
+
       <Section title="Indicators">
         <div className="grid grid-cols-2 gap-x-2">
           <Toggle label="EMA 9" color="#f5d742" checked={I.ema9} onChange={v => setI('ema9', v)} />
@@ -129,6 +146,11 @@ export default function LeftSidebar(p: Props) {
           <Toggle label="SMA" color="#90caf9" checked={I.sma} onChange={v => setI('sma', v)} />
           <input type="number" min={2} max={400} value={I.smaLen} onChange={e => setI('smaLen', Math.max(2, Math.min(400, Number(e.target.value) || 50)))} className="w-[64px]" aria-label="SMA length" />
         </div>
+        <div className="mt-1 flex items-center gap-2">
+          <Toggle label="Volume profile (visible bars)" color="#4fc3f7" checked={I.vp} onChange={v => setI('vp', v)} />
+          <input type="number" min={6} max={100} value={I.vpRows ?? 24} onChange={e => setI('vpRows', Math.max(6, Math.min(100, Number(e.target.value) || 24)))} className="w-[64px]" aria-label="Volume profile rows" title="Rows (price bins)" />
+        </div>
+        {I.vp && <p className="px-1 text-[11px] text-mute">Volume at price for the bars on screen: POC = most traded price, VA = the 70% value area (VAH / VAL). Scroll or zoom to change the range.</p>}
       </Section>
 
       <Section title="Market structure">

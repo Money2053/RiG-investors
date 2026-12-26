@@ -6,6 +6,7 @@ The CSV holds the displayed (formatted) values, the same as the Sheets API's def
 FORMATTED_VALUE, so the existing build scripts can read it unchanged. `values()` returns the
 same shape as a Sheets API values.get result: a list of rows, trailing empty cells and rows removed.
 """
+import os
 import csv, io, re, time, urllib.request, urllib.error
 
 SHEET_ID = '1hjo5mjIxOV5JFsRx2A0Vgww3Pao6o_mOswtXhDwpaqg'
@@ -31,8 +32,14 @@ def parse_range(a1):
     return int(m[2]) - 1, col_index(m[1]), int(m[4]) - 1, col_index(m[3])
 
 
-def download(tab, retries=3):
-    url = f'https://docs.google.com/spreadsheets/d/{SHEET_ID}/export?format=csv&gid={GIDS[tab]}'
+# The owner's own sheet with the weekly MarketScreener levels. Its ID is not kept in this public repo:
+# it comes from the GitHub secret LEVELS_SHEET_ID.
+LEVELS_SHEET_ID = os.environ.get('LEVELS_SHEET_ID', '')
+LEVELS_GIDS = {'Swedish Banks': 4, 'US Top 20 Levels': 5}
+
+
+def download(tab, retries=3, sheet_id=None, gid=None):
+    url = f'https://docs.google.com/spreadsheets/d/{sheet_id or SHEET_ID}/export?format=csv&gid={GIDS[tab] if gid is None else gid}'
     last = None
     for i in range(retries):
         try:
@@ -63,6 +70,10 @@ def crop(rows, a1):
 
 def values(tab, a1):
     return crop(download(tab), a1)
+
+
+def level_values(tab, a1):
+    return crop(download(tab, sheet_id=LEVELS_SHEET_ID, gid=LEVELS_GIDS[tab]), a1)
 
 
 ERROR_CELLS = ('#N/A', '#REF!', '#ERROR!', '#VALUE!', 'Loading...')

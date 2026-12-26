@@ -364,6 +364,58 @@
   }
   const searchBoxPlain = () => `<div class="searchwrap"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="ed-q" type="search" placeholder="Search courses and lessons…" aria-label="Search courses and lessons"></div>`
 
+  // ================= SUPPORT & RESISTANCE =================
+  // Levels are the owner's sheet values (MarketScreener snapshots), shown exactly as data/levels.json carries them.
+  function levels() {
+    const host = $('levels-view'); if (!host) return
+    host.innerHTML = skel(4, 'big')
+    const SIG = { 'Buy call': 'buy', 'Sell call': 'sell', 'Buy and sell levels within 2%': 'both', 'Below support': 'below', 'Above resistance': 'above', 'Neutral': 'neutral' }
+    const TERM = { short: 'Short term', mid: 'Mid term', long: 'Long term' }
+    const p2 = v => v == null ? '–' : v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    const pc = v => v == null ? '–' : (v * 100).toFixed(2) + '%'
+    const badge = s => `<span class="lv-sig lv-${SIG[s] || 'neutral'}">${esc(s)}</span>`
+    const go = force => Promise.all([rigJSON('data/levels.json', force), rigJSON('markets.json').catch(() => ({ stocks: [] }))]).then(([L, M]) => {
+      const mk = Object.fromEntries((M.stocks || []).map(x => [x.t, x]))
+      const tech = sym => {
+        const x = mk[sym]; if (!x) return null
+        const d = x.d?.filter(r => r[2] != null).at(-1), w = x.w?.filter(r => r[2] != null).at(-1)
+        return { rd: d?.[2], rw: w?.[2], vr: x.vr, day: x.d?.at(-1)?.[0] }
+      }
+      const all = L.groups.flatMap(g => g.stocks.map(s => ({ ...s, g })))
+      const calls = all.flatMap(s => Object.entries(s.terms).filter(([, t]) => ['Buy call', 'Sell call', 'Buy and sell levels within 2%'].includes(t.signal)).map(([k, t]) => ({ s, k, t })))
+      const newest = all.map(s => s.retrieved).sort().at(-1)
+      const bar = t => {
+        if (t.support == null || t.resistance == null || t.price == null || t.resistance <= t.support) return ''
+        const lo = Math.min(t.support, t.price), hi = Math.max(t.resistance, t.price), span = hi - lo || 1
+        const x = v => ((v - lo) / span * 100).toFixed(1)
+        return `<div class="lv-bar" aria-hidden="true"><i class="lv-z lv-zb" style="left:${x(t.support)}%;width:${(t.support * 0.02 / span * 100).toFixed(1)}%"></i><i class="lv-z lv-zs" style="left:${(x(t.resistance) - t.resistance * 0.02 / span * 100).toFixed(1)}%;width:${(t.resistance * 0.02 / span * 100).toFixed(1)}%"></i><i class="lv-tk" style="left:${x(t.support)}%"></i><i class="lv-tk" style="left:${x(t.resistance)}%"></i><b style="left:${x(t.price)}%"></b></div>`
+      }
+      const rsiCls = v => v == null ? '' : v < 30 ? ' lo' : v > 70 ? ' hi' : ''
+      const card = s => {
+        const k = tech(s.sym), chart = H('/tools/chartogram/' + C.slug(s.sym)), co = mk[s.sym] ? `<a href="${coHref(s.sym)}">Company page</a> · ` : ''
+        return `<article class="lv-card" id="lv-c-${C.slug(s.sym)}" data-sig="${Object.values(s.terms).map(t => SIG[t.signal]).join(' ')}">
+<header><div><h3>${esc(s.name)}</h3><span class="lv-tk-n">${esc(s.ticker)}</span></div><div class="lv-px"><b>${p2(s.price)}</b><small>latest price</small></div></header>
+<div class="lv-terms">${Object.entries(s.terms).map(([key, t]) => `<div class="lv-term"><div class="lv-th"><span>${TERM[key]}</span>${badge(t.signal)}</div>${bar(t)}<dl><div><dt>Support</dt><dd>${p2(t.support)}</dd></div><div><dt>Resistance</dt><dd>${p2(t.resistance)}</dd></div><div><dt>To support</dt><dd>${pc(t.supportToPrice)}</dd></div><div><dt>To resistance</dt><dd>${pc(t.toResistance)}</dd></div><div><dt>Trend</dt><dd>${esc(t.trend || '–')}</dd></div></dl></div>`).join('')}</div>
+<div class="lv-tech"><span>RSI daily <b class="${rsiCls(k?.rd)}">${k?.rd != null ? k.rd.toFixed(1) : '–'}</b></span><span>RSI weekly <b class="${rsiCls(k?.rw)}">${k?.rw != null ? k.rw.toFixed(1) : '–'}</b></span><span>Volume vs 20-day avg <b>${k?.vr != null ? k.vr.toFixed(2) + '×' : '–'}</b></span></div>
+<footer><span>Levels ${esc(s.retrieved)}${s.levelSource ? ' · ' + esc(s.levelSource) : ''}</span><span>${co}<a href="${chart}">Open chart</a></span></footer></article>`
+      }
+      const groupHtml = g => `<section class="lv-group" id="lv-${g.id}">${sh(esc(g.name) + ` <small>(${g.stocks.length})</small>`)}<div class="lv-grid">${g.stocks.map(card).join('')}</div>${g.notes.length ? `<ul class="note lv-notes">${g.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}</section>`
+      host.innerHTML = `${head('Support & resistance', 'Short, mid and long-term support and resistance for Swedish banks and the S&amp;P 500 top 20, with a buy call within 2% above support and a sell call within 2% below resistance.')}
+<div class="lv-sum card"><h2>Calls now <small>(${calls.length})</small></h2>${calls.length ? `<ul class="lv-calls">${calls.map(c => `<li>${badge(c.t.signal)} <a href="#lv-c-${C.slug(c.s.sym)}">${esc(c.s.name)}</a> <span class="note">${TERM[c.k]}: price ${p2(c.t.price)}, support ${p2(c.t.support)}, resistance ${p2(c.t.resistance)}</span></li>`).join('')}</ul>` : '<p class="note">No stock is within 2% of a level right now.</p>'}</div>
+<div class="lv-bar-f" role="group" aria-label="Show"><button type="button" class="chip on" data-f="all" aria-pressed="true">All</button><button type="button" class="chip" data-f="buy" aria-pressed="false">Buy calls</button><button type="button" class="chip" data-f="sell" aria-pressed="false">Sell calls</button><button type="button" class="chip" data-f="cross" aria-pressed="false">Crossed a level</button></div>
+${L.groups.map(groupHtml).join('')}
+<div class="card lv-how"><h3>How to read this</h3><ul><li><b>Support and resistance</b> per term are copied exactly from the owner's sheet, where they are MarketScreener snapshots, refreshed weekly (newest: ${esc(newest || '–')}). Nordea is converted from EUR levels, and Arion and Lea use Yahoo low/high ranges; see the notes under each list.</li><li><b>To support</b> = (support − price) ÷ support and <b>To resistance</b> = (resistance − price) ÷ resistance, as in the sheet.</li><li><b>Buy call</b>: price at or above support and within 2% of it. <b>Sell call</b>: price at or below resistance and within 2% of it. <b>Crossed</b>: price below support or above resistance. On the bar, the green and red areas are those 2% zones and the dot is the price.</li><li><b>RSI</b> (14) daily and weekly and <b>volume</b> (latest day ÷ 20-day average) come from our daily price history${Object.keys(mk).length ? '' : ' (not loaded)'}; a dash means the stock has no history with us yet.</li></ul><p class="note">For your own research, not investment advice. Levels are third-party estimates and can be wrong or out of date. Data file updated ${esc(fdate(L.asof.slice(0, 10)))}.</p></div>`
+      host.querySelectorAll('.lv-bar-f .chip').forEach(b => b.onclick = () => {
+        host.querySelectorAll('.lv-bar-f .chip').forEach(o => { o.classList.toggle('on', o === b); o.setAttribute('aria-pressed', o === b) })
+        const f = b.dataset.f
+        host.querySelectorAll('.lv-card').forEach(c => { const s = c.dataset.sig.split(' '); c.hidden = f === 'all' ? false : f === 'buy' ? !s.some(v => v === 'buy' || v === 'both') : f === 'sell' ? !s.some(v => v === 'sell' || v === 'both') : !s.some(v => v === 'below' || v === 'above') })
+        host.querySelectorAll('.lv-group').forEach(gr => gr.hidden = ![...gr.querySelectorAll('.lv-card')].some(c => !c.hidden))
+      })
+      host.querySelectorAll('.lv-calls a').forEach(a => a.onclick = e => { e.preventDefault(); const c = $(a.getAttribute('href').slice(1)); if (c) { c.hidden = false; c.closest('.lv-group').hidden = false } c?.scrollIntoView({ behavior: 'smooth', block: 'start' }) })
+    }).catch(err => { console.error(err); host.innerHTML = errorBox('Support and resistance levels', 'lv-retry'); $('lv-retry').onclick = () => { host.innerHTML = skel(4, 'big'); go(true) } })
+    go()
+  }
+
   // ================= STOCK COMPARISON =================
   function compare() {
     const host = $('compare-view'); host.innerHTML = skel(5, 'big')
@@ -458,6 +510,7 @@
       else if (r.sec === 'markets') markets(r)
       else if (r.sec === 'education') education(r)
       else if (r.sec === 'compare') compare()
+      else if (r.sec === 'levels') levels()
       else if (r.sec === 'journal') journal(r)
       else if (r.sec === 'aboutx') aboutx(r)
       else if (r.sec === 'legal') legal(r)

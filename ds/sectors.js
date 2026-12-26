@@ -34,4 +34,8 @@ window.RIG_CLASS = {
   'ABB.ST': ['indus', 'Electrification and robotics'], 'ALFA.ST': ['indus', 'Heat transfer and flow equipment'], 'MTRS.ST': ['indus', 'Climate and air-treatment systems', 1],
   'NIBE-B.ST': ['indus', 'Heat pumps and climate solutions'], 'HEXA-B.ST': ['tech', 'Measurement technology and software'], 'ERIC-B.ST': ['tech', 'Telecom equipment'],
   'MYCR.ST': ['tech', 'Electronics production equipment'], 'AZN.ST': ['health', 'Pharmaceuticals'], 'SKA-B.ST': ['indus', 'Construction'], 'BOL.ST': ['materials', 'Metals and mining'],
+  'SEB-A.ST': ['fin', 'Banking'], 'NDA-SE.ST': ['fin', 'Banking'], 'SHB-A.ST': ['fin', 'Banking'], 'SWED-A.ST': ['fin', 'Banking'],
+  'AZA.ST': ['fin', 'Online brokerage and savings'], 'SAVE.ST': ['fin', 'Online brokerage and savings'], 'AVARDA.ST': ['fin', 'Consumer finance'],
+  'NOBA.ST': ['fin', 'Consumer finance'], 'ARION-SDB.ST': ['fin', 'Banking'], 'HOFI.ST': ['fin', 'Debt purchasing'], 'NORION.ST': ['fin', 'Banking and lending'],
+  'INTRUM.ST': ['fin', 'Credit management'], 'MORROW.ST': ['fin', 'Banking and lending'], 'ENITY.ST': ['fin', 'Banking and lending'], 'LEA.ST': ['fin', 'Banking and lending'],
 }

@@ -8,6 +8,8 @@ import type { Candle, ChartType, IndicatorState, StructureState, ChartSettings, 
 import { TF_SECONDS } from '../types'
 import { ema, sma, rsi, macd, bollinger, atr, vwap, vwapRolling, type Series } from '../lib/indicators'
 import type { Structure } from '../lib/structure'
+import { volumeProfile } from '../lib/volumeProfile'
+import type { SheetLevels } from '../data/levels'
 
 const C = { bg: '#0b0e14', grid: '#161b25', text: '#7d8596', up: '#26a69a', down: '#ef5350', accent: '#2962ff', warn: '#f5a623' }
 const EMA_COLORS: Record<string, string> = { ema9: '#f5d742', ema20: '#2962ff', ema50: '#ff9800', ema100: '#e040fb', ema200: '#ffffff' }
@@ -18,6 +20,7 @@ interface Props {
   ind: IndicatorState; st: StructureState; settings: ChartSettings; structure: Structure
   drawings: Drawing[]; tool: DrawTool; onAddDrawing: (d: Drawing) => void; onErase: (id: string) => void; onToolDone: () => void
   plan: RiskPlan; onCrosshair?: (c: Candle | null) => void
+  levels?: SheetLevels | null
 }
 
 const T = (t: number) => t as Time
@@ -193,7 +196,7 @@ export default function Chart(p: Props) {
   // Only a change of tool (or symbol) cancels a half-finished drawing. Live ticks and new
   // drawings arrays must not, or the second click of a two-point tool is lost.
   useEffect(() => { pending.current = null; downAt.current = null; redrawSoon() }, [p.tool, p.info.symbol])
-  useEffect(() => { redrawSoon() }, [p.drawings, p.structure, p.st])
+  useEffect(() => { redrawSoon() }, [p.drawings, p.structure, p.st, p.levels, p.ind.levels, p.ind.vp, p.ind.vpRows])
 
   function redrawSoon() { cancelAnimationFrame(raf.current); raf.current = requestAnimationFrame(draw) }
 
@@ -243,6 +246,50 @@ export default function Chart(p: Props) {
       g.strokeStyle = '#d1d4dc55'; g.setLineDash([2, 4]); g.lineWidth = 1
       g.beginPath(); g.moveTo(0, y); g.lineTo(pw, y); g.stroke(); g.setLineDash([])
       g.fillStyle = '#d1d4dc99'; g.fillText(`S/R ×${l.touches}`, 6, y - 4)
+    }
+    // sheet support / resistance (owner's sheet, exact values) with the 2% buy / sell zones
+    if (P.ind.levels && P.levels) {
+      const dash: Record<string, number[]> = { short: [], mid: [6, 4], long: [2, 3] }, lab = { short: 'Short', mid: 'Mid', long: 'Long' } as const
+      const dec = P.info.decimals
+      for (const k of ['long', 'mid', 'short'] as const) {
+        const t = P.levels.terms[k]
+        const one = (price: number | null, buy: boolean) => {
+          if (price == null) return
+          const y = Y(price), yz = Y(buy ? price * 1.02 : price * 0.98); if (y == null || yz == null) return
+          g.fillStyle = buy ? '#26a69a1c' : '#ef53501c'; g.fillRect(0, Math.min(y, yz), pw, Math.abs(yz - y))
+          g.strokeStyle = buy ? '#26a69a' : '#ef5350'; g.lineWidth = k === 'short' ? 1.5 : 1; g.setLineDash(dash[k])
+          g.beginPath(); g.moveTo(0, y); g.lineTo(pw, y); g.stroke(); g.setLineDash([])
+          const txt = pw < 700 ? `${lab[k]} ${buy ? 'S' : 'R'} ${price.toFixed(dec)}` : `${lab[k]} ${buy ? 'support' : 'resistance'} ${price.toFixed(dec)}`
+          const w = g.measureText(txt).width, off = pw < 700 ? (k === 'mid' ? 1 : k === 'long' ? 2 : 0) * Math.min(110, (pw - 60) / 3) : (k === 'mid' ? 150 : k === 'long' ? 300 : 0), xx = Math.max(4, pw - w - 60 - off)
+          g.fillStyle = '#0b0e14cc'; g.fillRect(xx - 3, (buy ? y + 2 : y - 15), w + 6, 13)
+          g.fillStyle = buy ? '#26a69a' : '#ef5350'; g.fillText(txt, xx, buy ? y + 12 : y - 5)
+        }
+        one(t.support, true); one(t.resistance, false)
+      }
+      const calls = (['short', 'mid', 'long'] as const).filter(k => ['Buy call', 'Sell call', 'Buy and sell levels within 2%'].includes(P.levels!.terms[k].signal)).map(k => `${lab[k]}: ${P.levels!.terms[k].signal}`)
+      g.font = '600 11px Inter, system-ui, sans-serif'; g.fillStyle = calls.some(c => c.includes('Sell')) ? '#ef5350' : calls.length ? '#26a69a' : '#7d8596'
+      g.fillText(`Sheet levels ${P.levels.retrieved}${calls.length ? ' · ' + calls.join(' · ') : ' · no call'}`, 8, ph - 24); g.font = '11px Inter, system-ui, sans-serif'
+    }
+    // volume profile of the visible bars
+    if (P.ind.vp) {
+      const range = ch.timeScale().getVisibleLogicalRange()
+      const vp = range ? volumeProfile(d, range.from, range.to, P.ind.vpRows || 24) : null
+      if (vp) {
+        const maxV = Math.max(...vp.rows.map(r => r.vol)), maxW = pw * 0.22, x0 = pw - maxW - 4
+        for (const r of vp.rows) {
+          const y1 = Y(r.hi), y2 = Y(r.lo); if (y1 == null || y2 == null || !maxV) continue
+          const h = Math.max(1, y2 - y1 - 1), wu = r.up / maxV * maxW, wd = r.down / maxV * maxW
+          g.fillStyle = r.inValue ? '#26a69a66' : '#26a69a2a'; g.fillRect(x0 + maxW - wu - wd, y1, wu, h)
+          g.fillStyle = r.inValue ? '#ef535066' : '#ef53502a'; g.fillRect(x0 + maxW - wd, y1, wd, h)
+        }
+        const dec = P.info.decimals
+        for (const [price, name, col] of [[vp.poc, 'POC', '#ffd54f'], [vp.vah, 'VAH', '#4fc3f7'], [vp.val, 'VAL', '#4fc3f7']] as const) {
+          const y = Y(price); if (y == null) continue
+          g.strokeStyle = col; g.lineWidth = name === 'POC' ? 1.5 : 1; g.setLineDash(name === 'POC' ? [] : [4, 3])
+          g.beginPath(); g.moveTo(x0 - 40, y); g.lineTo(pw, y); g.stroke(); g.setLineDash([])
+          g.fillStyle = col; g.fillText(`${name} ${price.toFixed(dec)}`, x0 - 40, y - 3)
+        }
+      } else if (range) { g.fillStyle = '#f5a623'; g.fillText('Volume profile: no volume data for these bars', 8, ph - 40) }
     }
     // BOS / CHoCH
     if (P.st.bos) for (const e of S.events.slice(-14)) {

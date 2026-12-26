@@ -6,6 +6,7 @@ import { usePersisted } from './lib/storage'
 import { analyse } from './lib/structure'
 import { analyseMarket } from './lib/analysis'
 import { atr } from './lib/indicators'
+import { loadLevels, type SheetLevels } from './data/levels'
 const NO_DRAWINGS: Drawing[] = []
 import Chart from './components/Chart'
 import TopBar from './components/TopBar'
@@ -13,7 +14,7 @@ import LeftSidebar from './components/LeftSidebar'
 import RightSidebar from './components/RightSidebar'
 import BottomPanel from './components/BottomPanel'
 
-const IND: IndicatorState = { ema9: false, ema20: true, ema50: true, ema100: false, ema200: true, sma: false, smaLen: 50, vwap: false, bb: false, volume: true, rsi: true, macd: false, atr: false }
+const IND: IndicatorState = { ema9: false, ema20: true, ema50: true, ema100: false, ema200: true, sma: false, smaLen: 50, vwap: false, bb: false, volume: true, rsi: true, macd: false, atr: false, vp: false, vpRows: 24, levels: true }
 const ST: StructureState = { swings: true, bos: true, sr: false, sd: true, fvg: false, sweeps: true, sessions: false, pivotLen: 5 }
 const SET: ChartSettings = { grid: true, log: false, magnet: false, autoScroll: true }
 const LAY: Layout = { left: true, right: true, bottom: true, bottomH: 250 }
@@ -36,6 +37,9 @@ export default function App() {
   useEffect(() => { try { if (!localStorage.getItem('chartogram-v2:plan-hidden')) { localStorage.setItem('chartogram-v2:plan-hidden', '1'); setPlan(p => ({ ...p, show: false })) } } catch { /* storage blocked */ } }, []) // eslint-disable-line react-hooks/exhaustive-deps
   const [drawMap, setDrawMap] = usePersisted<Record<string, Drawing[]>>('drawings', {}, false)
   const [tool, setTool] = useState<DrawTool>('none')
+  const [levelMap, setLevelMap] = useState<Record<string, SheetLevels>>({})
+  useEffect(() => { loadLevels().then(setLevelMap) }, [])
+  const levels = levelMap[symbol] ?? null
   const [candles, setCandles] = useState<Candle[]>([])
   const [histDone, setHistDone] = useState(false)
   const [quotes, setQuotes] = useState<Record<string, Quote>>({})
@@ -140,7 +144,7 @@ export default function App() {
         <div className="min-h-0 flex-1 overflow-y-auto">
           <div className="relative h-[56vh] min-h-[300px] border-b border-line">
             {candles.length && ready ? (
-              <Chart candles={candles} info={info} tf={tf} chartType={chartType} ind={ind} st={st} settings={settings} structure={structure}
+              <Chart candles={candles} info={info} tf={tf} chartType={chartType} levels={levels} ind={ind} st={st} settings={settings} structure={structure}
                 drawings={drawings} tool={tool} onAddDrawing={d => setDrawings(l => [...l, d])} onErase={id => setDrawings(l => l.filter(x => x.id !== id))}
                 onToolDone={() => setTool('none')} plan={plan} />
             ) : <div className="p-4 text-mute">{!ready ? 'Loading real price data…' : histDone && !candles.length ? provider.emptyNote(symbol, tf) : 'Loading chart…'}</div>}
@@ -152,7 +156,7 @@ export default function App() {
           </div>
           {mtab === 'watch' && <div className="h-[70vh]"><LeftSidebar watch={watch} setWatch={setWatch} quotes={quotes} symbol={symbol} onPick={s => { pick(s); scrollTo(0, 0) }}
             tool={tool} setTool={setTool} nDrawings={drawings.length} onUndo={() => setDrawings(d => d.slice(0, -1))} onClear={() => setDrawings(() => [])}
-            ind={ind} setInd={setInd} st={st} setSt={setSt} settings={settings} setSettings={setSettings} /></div>}
+            levels={levels} ind={ind} setInd={setInd} st={st} setSt={setSt} settings={settings} setSettings={setSettings} /></div>}
           {mtab === 'info' && <div className="h-[70vh]"><RightSidebar info={info} quote={quotes[symbol]} candles={candles} tf={tf} a={market} s={structure} source={ready ? provider.sourceOf(symbol, tf) : ''} real={ready && provider.isReal(symbol)} /></div>}
           {mtab === 'trade' && <div className="h-[75vh]"><BottomPanel info={info} price={price} atr={lastAtr} trades={trades} setTrades={setTrades} plan={plan} setPlan={setPlan} onPick={pick} ready={ready} /></div>}
         </div>
@@ -161,12 +165,12 @@ export default function App() {
         {layout.left && (
           <LeftSidebar watch={watch} setWatch={setWatch} quotes={quotes} symbol={symbol} onPick={pick}
             tool={tool} setTool={setTool} nDrawings={drawings.length} onUndo={() => setDrawings(d => d.slice(0, -1))} onClear={() => setDrawings(() => [])}
-            ind={ind} setInd={setInd} st={st} setSt={setSt} settings={settings} setSettings={setSettings} />
+            levels={levels} ind={ind} setInd={setInd} st={st} setSt={setSt} settings={settings} setSettings={setSettings} />
         )}
         <main className="flex min-h-0 flex-col">
           <div className="relative min-h-[260px] flex-1">
             {candles.length && ready ? (
-              <Chart candles={candles} info={info} tf={tf} chartType={chartType} ind={ind} st={st} settings={settings} structure={structure}
+              <Chart candles={candles} info={info} tf={tf} chartType={chartType} levels={levels} ind={ind} st={st} settings={settings} structure={structure}
                 drawings={drawings} tool={tool} onAddDrawing={d => setDrawings(l => [...l, d])} onErase={id => setDrawings(l => l.filter(x => x.id !== id))}
                 onToolDone={() => setTool('none')} plan={plan} />
             ) : <div className="p-4 text-mute">{!ready ? 'Loading real price data…' : histDone && !candles.length ? provider.emptyNote(symbol, tf) : 'Loading chart…'}</div>}

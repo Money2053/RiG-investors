@@ -8,6 +8,7 @@ Stages (all by default):
   news    Google Sheet News/Earnings/Macro -> data/news.json (snapshot used when the live sheet is unreachable)
   sec     SEC EDGAR (US filings)         -> data/fundamentals/<SYM>.json
   esef    filings.xbrl.org (Swedish ESEF annual reports) -> data/fundamentals/<SYM>.json
+  levels  owner's sheet, tabs Swedish Banks / US Top 20 Levels -> data/levels.json (MarketScreener levels, exact)
 
 Safety rules:
   * A stage that fails, or returns data that looks broken, keeps the previous files untouched.
@@ -70,7 +71,7 @@ def num(s):
 # ------------------------------------------------------------------ stages
 PRICE_RANGES = {  # inputs of build_stocks.py, as documented there
     'data': ('Data', 'A1:EJ400'), 'top': ('Top 20', 'A4:Z24'), 'hist': ('Hist', 'A1:KN400'),
-    'markets': ('Markets', 'A1:AH700'), 'ohlcv': ('HistOHLCV', 'A1:KH450'), 'gold': ('GoldLive', 'A1:B1'), 'live': ('Live', 'A1:S82'),
+    'markets': ('Markets', 'A1:AH700'), 'ohlcv': ('HistOHLCV', 'A1:NT450'), 'gold': ('GoldLive', 'A1:B1'), 'live': ('Live', 'A1:S97'),
 }
 
 
@@ -100,7 +101,7 @@ QUOTE_FIELDS = ['price', 'closeyest', 'changepct', 'priceopen', 'high', 'low', '
 
 
 def stage_quotes(tmp):
-    vals = SF.values('Live', 'A1:S82')
+    vals = SF.values('Live', 'A1:S97')
     head = vals[0][2:]
     quotes = {}
     for r in vals[1:]:
@@ -206,7 +207,24 @@ def stage_diagnose(tmp):
     return ' | '.join(out)[:280]
 
 
-STAGES = {'prices': stage_prices, 'quotes': stage_quotes, 'news': stage_news, 'sec': stage_sec, 'esef': stage_esef, 'diagnose': stage_diagnose}
+def stage_levels(tmp):
+    """Support and resistance (MarketScreener snapshots in the owner's sheet), copied exactly."""
+    if not SF.LEVELS_SHEET_ID:
+        raise RuntimeError('LEVELS_SHEET_ID is not set (add it as a GitHub Actions secret); keeping the old file')
+    bl = load_module('build_levels')
+    tabs = [('se-banks', 'Swedish banks', 'Swedish Banks', SF.level_values('Swedish Banks', 'A4:N60')),
+            ('us-top20', 'S&P 500 top 20', 'US Top 20 Levels', SF.level_values('US Top 20 Levels', 'A4:N70'))]
+    doc = bl.build(tabs)
+    n = sum(len(g['stocks']) for g in doc['groups'])
+    if n < 30:
+        raise RuntimeError(f'only {n} stocks with levels found in the sheet (expected 35); keeping the old file')
+    old = read_json(os.path.join(DATA, 'levels.json'), {}) or {}
+    write_json(os.path.join(DATA, 'levels.json'), doc, compact=False)
+    newest = max(s['retrieved'] for g in doc['groups'] for s in g['stocks'])
+    return f'{n} stocks, levels retrieved up to {newest}'
+
+
+STAGES = {'prices': stage_prices, 'quotes': stage_quotes, 'news': stage_news, 'sec': stage_sec, 'esef': stage_esef, 'levels': stage_levels, 'diagnose': stage_diagnose}
 
 
 def main(names):

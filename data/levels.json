@@ -1,0 +1,1493 @@
+{
+ "asof": "2026-12-26T15:35:10+00:00",
+ "source": "Owner's Google Sheet, tabs \"Swedish Banks\" and \"US Top 20 Levels\": support, resistance and trend are MarketScreener snapshots (weekly; see each stock's retrieved date), latest price and spreads are the sheet's live Google Finance formulas. Values copied exactly.",
+ "rule": "Buy call: price within 2% above support. Sell call: price within 2% below resistance. Spreads as defined in the sheet: (resistance - price) / resistance and (support - price) / support.",
+ "groups": [
+  {
+   "id": "se-banks",
+   "name": "Swedish banks",
+   "sheetTab": "Swedish Banks",
+   "stocks": [
+    {
+     "sym": "SEB-A.ST",
+     "ticker": "STO:SEB-A",
+     "name": "SEB A",
+     "price": 206.4,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 196.7,
+       "resistance": 208.3,
+       "price": 206.4,
+       "toResistance": 0.0091,
+       "supportToPrice": -0.0493,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Sell call"
+      },
+      "mid": {
+       "support": 190.85,
+       "resistance": 235.9,
+       "price": 206.4,
+       "toResistance": 0.1251,
+       "supportToPrice": -0.0815,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 170.7,
+       "resistance": 233.9,
+       "price": 206.4,
+       "toResistance": 0.1176,
+       "supportToPrice": -0.2091,
+       "trend": "Neutral",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": [
+      "Sell call"
+     ]
+    },
+    {
+     "sym": "NDA-SE.ST",
+     "ticker": "STO:NDA-SE",
+     "name": "Nordea Bank",
+     "price": 179.6,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "EUR levels x EURSEK",
+     "terms": {
+      "short": {
+       "support": 170.83,
+       "resistance": 184.19,
+       "price": 179.6,
+       "toResistance": 0.024900000000000002,
+       "supportToPrice": -0.0513,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "mid": {
+       "support": 170.83,
+       "resistance": 184.19,
+       "price": 179.6,
+       "toResistance": 0.024900000000000002,
+       "supportToPrice": -0.0513,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 160.39,
+       "resistance": 201.02,
+       "price": 179.6,
+       "toResistance": 0.1066,
+       "supportToPrice": -0.1197,
+       "trend": "Neutral",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": []
+    },
+    {
+     "sym": "SHB-A.ST",
+     "ticker": "STO:SHB-A",
+     "name": "Handelsbanken A",
+     "price": 158.05,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 151.4,
+       "resistance": 157.55,
+       "price": 158.05,
+       "toResistance": -0.0032,
+       "supportToPrice": -0.043899999999999995,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Above resistance"
+      },
+      "mid": {
+       "support": 138.75,
+       "resistance": 165.15,
+       "price": 158.05,
+       "toResistance": 0.043,
+       "supportToPrice": -0.1391,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 139.05,
+       "resistance": 165.15,
+       "price": 158.05,
+       "toResistance": 0.043,
+       "supportToPrice": -0.1366,
+       "trend": "Bullish",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": []
+    },
+    {
+     "sym": "SWED-A.ST",
+     "ticker": "STO:SWED-A",
+     "name": "Swedbank A",
+     "price": 397.1,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 379.3,
+       "resistance": 397.1,
+       "price": 397.1,
+       "toResistance": 0.0,
+       "supportToPrice": -0.046900000000000004,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Sell call"
+      },
+      "mid": {
+       "support": 357.9,
+       "resistance": 423.9,
+       "price": 397.1,
+       "toResistance": 0.0632,
+       "supportToPrice": -0.10949999999999999,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 359.6,
+       "resistance": 423.9,
+       "price": 397.1,
+       "toResistance": 0.0632,
+       "supportToPrice": -0.1043,
+       "trend": "Bullish",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": [
+      "Sell call"
+     ]
+    },
+    {
+     "sym": "AVARDA.ST",
+     "ticker": "STO:AVARDA",
+     "name": "Avarda Bank (formerly TF Bank)",
+     "price": 220.5,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 222.5,
+       "resistance": 238.0,
+       "price": 220.5,
+       "toResistance": 0.0735,
+       "supportToPrice": 0.009000000000000001,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Below support"
+      },
+      "mid": {
+       "support": 209.0,
+       "resistance": 238.0,
+       "price": 220.5,
+       "toResistance": 0.0735,
+       "supportToPrice": -0.055,
+       "trend": "Bullish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 195.2,
+       "resistance": 236.5,
+       "price": 220.5,
+       "toResistance": 0.0677,
+       "supportToPrice": -0.12960000000000002,
+       "trend": "Bullish",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": []
+    },
+    {
+     "sym": "SAVE.ST",
+     "ticker": "STO:SAVE",
+     "name": "Nordnet",
+     "price": 359.4,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 339.0,
+       "resistance": 353.4,
+       "price": 359.4,
+       "toResistance": -0.017,
+       "supportToPrice": -0.0602,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Above resistance"
+      },
+      "mid": {
+       "support": 320.2,
+       "resistance": 376.6,
+       "price": 359.4,
+       "toResistance": 0.045700000000000005,
+       "supportToPrice": -0.12240000000000001,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 306.0,
+       "resistance": 369.0,
+       "price": 359.4,
+       "toResistance": 0.026000000000000002,
+       "supportToPrice": -0.1745,
+       "trend": "Bullish",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": []
+    },
+    {
+     "sym": "AZA.ST",
+     "ticker": "STO:AZA",
+     "name": "Avanza Bank Holding",
+     "price": 386.8,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 367.3,
+       "resistance": 396.6,
+       "price": 386.8,
+       "toResistance": 0.024700000000000003,
+       "supportToPrice": -0.053099999999999994,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "mid": {
+       "support": 349.7,
+       "resistance": 408.3,
+       "price": 386.8,
+       "toResistance": 0.0527,
+       "supportToPrice": -0.1061,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 324.0,
+       "resistance": 408.3,
+       "price": 386.8,
+       "toResistance": 0.0527,
+       "supportToPrice": -0.1938,
+       "trend": "Neutral",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": []
+    },
+    {
+     "sym": "NOBA.ST",
+     "ticker": "STO:NOBA",
+     "name": "NOBA Bank Group",
+     "price": 100.6,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 94.4,
+       "resistance": 104.6,
+       "price": 100.6,
+       "toResistance": 0.0382,
+       "supportToPrice": -0.06570000000000001,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "mid": {
+       "support": 87.9,
+       "resistance": 104.6,
+       "price": 100.6,
+       "toResistance": 0.0382,
+       "supportToPrice": -0.1445,
+       "trend": "Bullish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 76.7,
+       "resistance": 122.72,
+       "price": 100.6,
+       "toResistance": 0.1802,
+       "supportToPrice": -0.3116,
+       "trend": "Neutral",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": []
+    },
+    {
+     "sym": "ARION-SDB.ST",
+     "ticker": "STO:ARION-SDB",
+     "name": "Arion Bank (SDB)",
+     "price": 14.42,
+     "retrieved": "2026-12-20 10:50 CET",
+     "levelSource": "Yahoo 20/60/250-day low-high",
+     "terms": {
+      "short": {
+       "support": 13.8,
+       "resistance": 14.98,
+       "price": 14.42,
+       "toResistance": 0.0374,
+       "supportToPrice": -0.0449,
+       "trend": "Bullish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "mid": {
+       "support": 13.8,
+       "resistance": 14.98,
+       "price": 14.42,
+       "toResistance": 0.0374,
+       "supportToPrice": -0.0449,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 13.0,
+       "resistance": 15.78,
+       "price": 14.42,
+       "toResistance": 0.0862,
+       "supportToPrice": -0.1092,
+       "trend": "Bearish",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": []
+    },
+    {
+     "sym": "HOFI.ST",
+     "ticker": "STO:HOFI",
+     "name": "Hoist Finance",
+     "price": 198.4,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 186.3,
+       "resistance": 199.8,
+       "price": 198.4,
+       "toResistance": 0.006999999999999999,
+       "supportToPrice": -0.0649,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Sell call"
+      },
+      "mid": {
+       "support": 173.0,
+       "resistance": 221.6,
+       "price": 198.4,
+       "toResistance": 0.1047,
+       "supportToPrice": -0.14679999999999999,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 159.1,
+       "resistance": 219.2,
+       "price": 198.4,
+       "toResistance": 0.0949,
+       "supportToPrice": -0.247,
+       "trend": "Bullish",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": [
+      "Sell call"
+     ]
+    },
+    {
+     "sym": "NORION.ST",
+     "ticker": "STO:NORION",
+     "name": "Norion Bank",
+     "price": 77.2,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 73.3,
+       "resistance": 81.95,
+       "price": 77.2,
+       "toResistance": 0.057999999999999996,
+       "supportToPrice": -0.053200000000000004,
+       "trend": "Bullish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "mid": {
+       "support": 67.1,
+       "resistance": 88.99,
+       "price": 77.2,
+       "toResistance": 0.1325,
+       "supportToPrice": -0.1505,
+       "trend": "Bullish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 60.7,
+       "resistance": 82.09,
+       "price": 77.2,
+       "toResistance": 0.0596,
+       "supportToPrice": -0.2718,
+       "trend": "Bullish",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": []
+    },
+    {
+     "sym": "INTRUM.ST",
+     "ticker": "STO:INTRUM",
+     "name": "Intrum (debt collector, high risk)",
+     "price": 2.0,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 1.82,
+       "resistance": 2.1,
+       "price": 2.0,
+       "toResistance": 0.049400000000000006,
+       "supportToPrice": -0.0977,
+       "trend": "Bullish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "mid": {
+       "support": 1.55,
+       "resistance": 2.6,
+       "price": 2.0,
+       "toResistance": 0.23199999999999998,
+       "supportToPrice": -0.292,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 1.61,
+       "resistance": 8.92,
+       "price": 2.0,
+       "toResistance": 0.7757999999999999,
+       "supportToPrice": -0.24530000000000002,
+       "trend": "Bearish",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": []
+    },
+    {
+     "sym": "MORROW.ST",
+     "ticker": "STO:MORROW",
+     "name": "Morrow Bank",
+     "price": 18.28,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 17.42,
+       "resistance": 18.64,
+       "price": 18.28,
+       "toResistance": 0.019299999999999998,
+       "supportToPrice": -0.049400000000000006,
+       "trend": "Bullish",
+       "call": null,
+       "signal": "Sell call"
+      },
+      "mid": {
+       "support": 14.9,
+       "resistance": 18.64,
+       "price": 18.28,
+       "toResistance": 0.019299999999999998,
+       "supportToPrice": -0.2268,
+       "trend": "Bullish",
+       "call": null,
+       "signal": "Sell call"
+      },
+      "long": {
+       "support": 15.0,
+       "resistance": 18.5,
+       "price": 18.28,
+       "toResistance": 0.011899999999999999,
+       "supportToPrice": -0.2187,
+       "trend": "Bullish",
+       "call": "No signal",
+       "signal": "Sell call"
+      }
+     },
+     "signals": [
+      "Sell call"
+     ]
+    },
+    {
+     "sym": "ENITY.ST",
+     "ticker": "STO:ENITY",
+     "name": "Enity Holding",
+     "price": 86.5,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 81.1,
+       "resistance": 88.5,
+       "price": 86.5,
+       "toResistance": 0.0226,
+       "supportToPrice": -0.0666,
+       "trend": "Bullish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "mid": {
+       "support": 77.1,
+       "resistance": 93.15,
+       "price": 86.5,
+       "toResistance": 0.07139999999999999,
+       "supportToPrice": -0.1219,
+       "trend": "Bullish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 69.0,
+       "resistance": 90.0,
+       "price": 86.5,
+       "toResistance": 0.038900000000000004,
+       "supportToPrice": -0.2536,
+       "trend": "Bearish",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": []
+    },
+    {
+     "sym": "LEA.ST",
+     "ticker": "STO:LEA",
+     "name": "Lea Bank (First North)",
+     "price": 12.78,
+     "retrieved": "2026-12-20 10:50 CET",
+     "levelSource": "Yahoo 20/60/250-day low-high",
+     "terms": {
+      "short": {
+       "support": 12.4,
+       "resistance": 13.16,
+       "price": 12.78,
+       "toResistance": 0.028900000000000002,
+       "supportToPrice": -0.030600000000000002,
+       "trend": "Bullish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "mid": {
+       "support": 12.4,
+       "resistance": 13.6,
+       "price": 12.78,
+       "toResistance": 0.0603,
+       "supportToPrice": -0.030600000000000002,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 12.0,
+       "resistance": 16.75,
+       "price": 12.78,
+       "toResistance": 0.237,
+       "supportToPrice": -0.065,
+       "trend": "Bearish",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": []
+    }
+   ],
+   "notes": [
+    "Spreads use your definitions: Current to resistance = (resistance - price) / resistance. Support to current = (support - price) / support. Market trend for rows 1-5 is MarketScreener's rating for each term.",
+    "Nordea: MarketScreener only shows levels for the Helsinki listing in EUR (support 15.27 / 15.27 / 14.29, resistance 17.14 / 18.01 / 17.91). The sheet converts them to SEK with the live EUR/SEK rate, so treat them as approximate.",
+    "Rows 6-15 (added 27 Nov 2026: Swedish-listed banks and lenders on Avanza above SEK 1bn). Levels come from MarketScreener where available; Arion and Lea use the low and high of the last 20 / 60 / 250 trading days from Yahoo Finance (column K shows the source). Fundamentals in the comments are from Avanza. Not included: Qliro (below SEK 1bn) and other share classes of banks already listed. Levels are refreshed every weekend; see the Update log tab.",
+    "Call column: the range-score call, upgraded when VIX is 30 or higher (HOLD to BUY, SELL to HOLD, long term BUY). Thresholds and test results are on the Settings tab."
+   ]
+  },
+  {
+   "id": "us-top20",
+   "name": "S&P 500 top 20",
+   "sheetTab": "US Top 20 Levels",
+   "stocks": [
+    {
+     "sym": "NVDA",
+     "ticker": "NVDA",
+     "name": "NVIDIA",
+     "price": 141.83,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 119.22,
+       "resistance": 149.3,
+       "price": 141.83,
+       "toResistance": 0.05,
+       "supportToPrice": -0.18960000000000002,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "mid": {
+       "support": 119.22,
+       "resistance": 165.05,
+       "price": 141.83,
+       "toResistance": 0.1407,
+       "supportToPrice": -0.18960000000000002,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 125.53,
+       "resistance": 167.52,
+       "price": 141.83,
+       "toResistance": 0.1534,
+       "supportToPrice": -0.1298,
+       "trend": "Bearish",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": []
+    },
+    {
+     "sym": "AAPL",
+     "ticker": "AAPL",
+     "name": "Apple",
+     "price": 345.67,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 326.57,
+       "resistance": 342.56,
+       "price": 345.67,
+       "toResistance": -0.0091,
+       "supportToPrice": -0.058499999999999996,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Above resistance"
+      },
+      "mid": {
+       "support": 315.34,
+       "resistance": 358.54,
+       "price": 345.67,
+       "toResistance": 0.0359,
+       "supportToPrice": -0.0962,
+       "trend": "Bullish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 298.01,
+       "resistance": 358.54,
+       "price": 345.67,
+       "toResistance": 0.0359,
+       "supportToPrice": -0.15990000000000001,
+       "trend": "Bullish",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": []
+    },
+    {
+     "sym": "MSFT",
+     "ticker": "MSFT",
+     "name": "Microsoft",
+     "price": 466.63,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 422.28,
+       "resistance": 476.88,
+       "price": 466.63,
+       "toResistance": 0.0215,
+       "supportToPrice": -0.105,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "mid": {
+       "support": 352.83,
+       "resistance": 555.8,
+       "price": 466.63,
+       "toResistance": 0.1604,
+       "supportToPrice": -0.3225,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 435.27,
+       "resistance": 535.07,
+       "price": 466.63,
+       "toResistance": 0.12789999999999999,
+       "supportToPrice": -0.07200000000000001,
+       "trend": "Bullish",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": []
+    },
+    {
+     "sym": "GOOGL",
+     "ticker": "GOOGL",
+     "name": "Alphabet A",
+     "price": 292.91,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 262.57,
+       "resistance": 299.98,
+       "price": 292.91,
+       "toResistance": 0.0236,
+       "supportToPrice": -0.11560000000000001,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "mid": {
+       "support": 262.57,
+       "resistance": 324.89,
+       "price": 292.91,
+       "toResistance": 0.0984,
+       "supportToPrice": -0.11560000000000001,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 265.29,
+       "resistance": 327.93,
+       "price": 292.91,
+       "toResistance": 0.10679999999999999,
+       "supportToPrice": -0.1041,
+       "trend": "Bearish",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": []
+    },
+    {
+     "sym": "AMZN",
+     "ticker": "AMZN",
+     "name": "Amazon",
+     "price": 274.21,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 244.43,
+       "resistance": 270.87,
+       "price": 274.21,
+       "toResistance": -0.0123,
+       "supportToPrice": -0.12179999999999999,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Above resistance"
+      },
+      "mid": {
+       "support": 226.65,
+       "resistance": 284.02,
+       "price": 274.21,
+       "toResistance": 0.0345,
+       "supportToPrice": -0.20980000000000001,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 232.11,
+       "resistance": 274.48,
+       "price": 274.21,
+       "toResistance": 0.001,
+       "supportToPrice": -0.1814,
+       "trend": "Bullish",
+       "call": "No signal",
+       "signal": "Sell call"
+      }
+     },
+     "signals": [
+      "Sell call"
+     ]
+    },
+    {
+     "sym": "AVGO",
+     "ticker": "AVGO",
+     "name": "Broadcom",
+     "price": 398.38,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 344.08,
+       "resistance": 401.11,
+       "price": 398.38,
+       "toResistance": 0.0068000000000000005,
+       "supportToPrice": -0.1578,
+       "trend": "Bullish",
+       "call": null,
+       "signal": "Sell call"
+      },
+      "mid": {
+       "support": 291.53,
+       "resistance": 427.76,
+       "price": 398.38,
+       "toResistance": 0.0687,
+       "supportToPrice": -0.3665,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 293.69,
+       "resistance": 446.77,
+       "price": 398.38,
+       "toResistance": 0.10830000000000001,
+       "supportToPrice": -0.3565,
+       "trend": "Neutral",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": [
+      "Sell call"
+     ]
+    },
+    {
+     "sym": "META",
+     "ticker": "META",
+     "name": "Meta Platforms",
+     "price": 736.89,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 625.7,
+       "resistance": 718.67,
+       "price": 736.89,
+       "toResistance": -0.0254,
+       "supportToPrice": -0.1777,
+       "trend": "Bullish",
+       "call": null,
+       "signal": "Above resistance"
+      },
+      "mid": {
+       "support": 539.03,
+       "resistance": 777.59,
+       "price": 736.89,
+       "toResistance": 0.052300000000000006,
+       "supportToPrice": -0.3671,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 525.72,
+       "resistance": 751.66,
+       "price": 736.89,
+       "toResistance": 0.0196,
+       "supportToPrice": -0.4017,
+       "trend": "Neutral",
+       "call": "No signal",
+       "signal": "Sell call"
+      }
+     },
+     "signals": [
+      "Sell call"
+     ]
+    },
+    {
+     "sym": "TSLA",
+     "ticker": "TSLA",
+     "name": "Tesla",
+     "price": 393.52,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 345.82,
+       "resistance": 425.3,
+       "price": 393.52,
+       "toResistance": 0.0747,
+       "supportToPrice": -0.1379,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "mid": {
+       "support": 298.32,
+       "resistance": 425.3,
+       "price": 393.52,
+       "toResistance": 0.0747,
+       "supportToPrice": -0.3191,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 311.21,
+       "resistance": 449.06,
+       "price": 393.52,
+       "toResistance": 0.12369999999999999,
+       "supportToPrice": -0.2645,
+       "trend": "Neutral",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": []
+    },
+    {
+     "sym": "BRK.B",
+     "ticker": "BRK.B",
+     "name": "Berkshire Hathaway B",
+     "price": 587.84,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 554.25,
+       "resistance": 592.94,
+       "price": 587.84,
+       "toResistance": 0.0086,
+       "supportToPrice": -0.060599999999999994,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Sell call"
+      },
+      "mid": {
+       "support": 540.34,
+       "resistance": 592.94,
+       "price": 587.84,
+       "toResistance": 0.0086,
+       "supportToPrice": -0.08789999999999999,
+       "trend": "Bullish",
+       "call": null,
+       "signal": "Sell call"
+      },
+      "long": {
+       "support": 526.31,
+       "resistance": 592.94,
+       "price": 587.84,
+       "toResistance": 0.0086,
+       "supportToPrice": -0.11689999999999999,
+       "trend": "Bullish",
+       "call": "No signal",
+       "signal": "Sell call"
+      }
+     },
+     "signals": [
+      "Sell call"
+     ]
+    },
+    {
+     "sym": "LLY",
+     "ticker": "LLY",
+     "name": "Eli Lilly",
+     "price": 1349.81,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 1310.38,
+       "resistance": 1376.94,
+       "price": 1349.81,
+       "toResistance": 0.0197,
+       "supportToPrice": -0.0301,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Sell call"
+      },
+      "mid": {
+       "support": 1240.34,
+       "resistance": 1443.5,
+       "price": 1349.81,
+       "toResistance": 0.0649,
+       "supportToPrice": -0.0883,
+       "trend": "Bullish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 1115.7,
+       "resistance": 1443.5,
+       "price": 1349.81,
+       "toResistance": 0.0649,
+       "supportToPrice": -0.20980000000000001,
+       "trend": "Bullish",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": [
+      "Sell call"
+     ]
+    },
+    {
+     "sym": "JPM",
+     "ticker": "JPM",
+     "name": "JPMorgan Chase",
+     "price": 311.5,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 290.41,
+       "resistance": 312.69,
+       "price": 311.5,
+       "toResistance": 0.0038,
+       "supportToPrice": -0.0726,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Sell call"
+      },
+      "mid": {
+       "support": 290.41,
+       "resistance": 325.1,
+       "price": 311.5,
+       "toResistance": 0.0418,
+       "supportToPrice": -0.0726,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 282.84,
+       "resistance": 362.84,
+       "price": 311.5,
+       "toResistance": 0.14150000000000001,
+       "supportToPrice": -0.1013,
+       "trend": "Neutral",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": [
+      "Sell call"
+     ]
+    },
+    {
+     "sym": "WMT",
+     "ticker": "WMT",
+     "name": "Walmart",
+     "price": 124.71,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 118.77,
+       "resistance": 125.72,
+       "price": 124.71,
+       "toResistance": 0.008,
+       "supportToPrice": -0.05,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Sell call"
+      },
+      "mid": {
+       "support": 118.77,
+       "resistance": 133.13,
+       "price": 124.71,
+       "toResistance": 0.0632,
+       "supportToPrice": -0.05,
+       "trend": "Bullish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 103.09,
+       "resistance": 133.89,
+       "price": 124.71,
+       "toResistance": 0.06860000000000001,
+       "supportToPrice": -0.2097,
+       "trend": "Neutral",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": [
+      "Sell call"
+     ]
+    },
+    {
+     "sym": "ORCL",
+     "ticker": "ORCL",
+     "name": "Oracle",
+     "price": 120.04,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 94.8,
+       "resistance": 128.38,
+       "price": 120.04,
+       "toResistance": 0.065,
+       "supportToPrice": -0.2662,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "mid": {
+       "support": 94.8,
+       "resistance": 128.38,
+       "price": 120.04,
+       "toResistance": 0.065,
+       "supportToPrice": -0.2662,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 97.18,
+       "resistance": 146.47,
+       "price": 120.04,
+       "toResistance": 0.1804,
+       "supportToPrice": -0.2352,
+       "trend": "Bearish",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": []
+    },
+    {
+     "sym": "V",
+     "ticker": "V",
+     "name": "Visa",
+     "price": 447.41,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 401.87,
+       "resistance": 439.72,
+       "price": 447.41,
+       "toResistance": -0.0175,
+       "supportToPrice": -0.1133,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Above resistance"
+      },
+      "mid": {
+       "support": 384.14,
+       "resistance": 439.72,
+       "price": 447.41,
+       "toResistance": -0.0175,
+       "supportToPrice": -0.16469999999999999,
+       "trend": "Bullish",
+       "call": null,
+       "signal": "Above resistance"
+      },
+      "long": {
+       "support": 360.66,
+       "resistance": 430.97,
+       "price": 447.41,
+       "toResistance": -0.0381,
+       "supportToPrice": -0.24050000000000002,
+       "trend": "Bullish",
+       "call": "No signal",
+       "signal": "Above resistance"
+      }
+     },
+     "signals": []
+    },
+    {
+     "sym": "MA",
+     "ticker": "MA",
+     "name": "Mastercard",
+     "price": 685.49,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 625.59,
+       "resistance": 677.43,
+       "price": 685.49,
+       "toResistance": -0.011899999999999999,
+       "supportToPrice": -0.09570000000000001,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Above resistance"
+      },
+      "mid": {
+       "support": 568.26,
+       "resistance": 677.43,
+       "price": 685.49,
+       "toResistance": -0.011899999999999999,
+       "supportToPrice": -0.20629999999999998,
+       "trend": "Bullish",
+       "call": null,
+       "signal": "Above resistance"
+      },
+      "long": {
+       "support": 552.26,
+       "resistance": 668.06,
+       "price": 685.49,
+       "toResistance": -0.026099999999999998,
+       "supportToPrice": -0.2412,
+       "trend": "Bullish",
+       "call": "No signal",
+       "signal": "Above resistance"
+      }
+     },
+     "signals": []
+    },
+    {
+     "sym": "NFLX",
+     "ticker": "NFLX",
+     "name": "Netflix",
+     "price": 65.59,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 56.73,
+       "resistance": 64.54,
+       "price": 65.59,
+       "toResistance": -0.0163,
+       "supportToPrice": -0.1562,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Above resistance"
+      },
+      "mid": {
+       "support": 56.73,
+       "resistance": 66.39,
+       "price": 65.59,
+       "toResistance": 0.0121,
+       "supportToPrice": -0.1562,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Sell call"
+      },
+      "long": {
+       "support": 56.73,
+       "resistance": 77.65,
+       "price": 65.59,
+       "toResistance": 0.1553,
+       "supportToPrice": -0.1562,
+       "trend": "Bearish",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": [
+      "Sell call"
+     ]
+    },
+    {
+     "sym": "XOM",
+     "ticker": "XOM",
+     "name": "ExxonMobil",
+     "price": 160.16,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 146.63,
+       "resistance": 156.9,
+       "price": 160.16,
+       "toResistance": -0.0208,
+       "supportToPrice": -0.09230000000000001,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Above resistance"
+      },
+      "mid": {
+       "support": 136.06,
+       "resistance": 187.25,
+       "price": 160.16,
+       "toResistance": 0.1447,
+       "supportToPrice": -0.1771,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 136.54,
+       "resistance": 187.25,
+       "price": 160.16,
+       "toResistance": 0.1447,
+       "supportToPrice": -0.17300000000000001,
+       "trend": "Neutral",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": []
+    },
+    {
+     "sym": "JNJ",
+     "ticker": "JNJ",
+     "name": "Johnson & Johnson",
+     "price": 257.76,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 252.92,
+       "resistance": 267.14,
+       "price": 257.76,
+       "toResistance": 0.0351,
+       "supportToPrice": -0.0191,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Buy call"
+      },
+      "mid": {
+       "support": 247.02,
+       "resistance": 285.75,
+       "price": 257.76,
+       "toResistance": 0.098,
+       "supportToPrice": -0.0435,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 240.87,
+       "resistance": 285.75,
+       "price": 257.76,
+       "toResistance": 0.098,
+       "supportToPrice": -0.0701,
+       "trend": "Bullish",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": [
+      "Buy call"
+     ]
+    },
+    {
+     "sym": "PLTR",
+     "ticker": "PLTR",
+     "name": "Palantir",
+     "price": 208.16,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 175.89,
+       "resistance": 209.05,
+       "price": 208.16,
+       "toResistance": 0.0043,
+       "supportToPrice": -0.18350000000000002,
+       "trend": "Bullish",
+       "call": null,
+       "signal": "Sell call"
+      },
+      "mid": {
+       "support": 107.27,
+       "resistance": 209.05,
+       "price": 208.16,
+       "toResistance": 0.0043,
+       "supportToPrice": -0.9405,
+       "trend": "Neutral",
+       "call": null,
+       "signal": "Sell call"
+      },
+      "long": {
+       "support": 112.93,
+       "resistance": 209.05,
+       "price": 208.16,
+       "toResistance": 0.0043,
+       "supportToPrice": -0.8432999999999999,
+       "trend": "Neutral",
+       "call": "No signal",
+       "signal": "Sell call"
+      }
+     },
+     "signals": [
+      "Sell call"
+     ]
+    },
+    {
+     "sym": "COST",
+     "ticker": "COST",
+     "name": "Costco",
+     "price": 1051.81,
+     "retrieved": "2026-12-19 22:40 CET",
+     "levelSource": "MarketScreener",
+     "terms": {
+      "short": {
+       "support": 1011.81,
+       "resistance": 1066.14,
+       "price": 1051.81,
+       "toResistance": 0.0134,
+       "supportToPrice": -0.0395,
+       "trend": "Bearish",
+       "call": null,
+       "signal": "Sell call"
+      },
+      "mid": {
+       "support": 982.73,
+       "resistance": 1113.74,
+       "price": 1051.81,
+       "toResistance": 0.0556,
+       "supportToPrice": -0.0703,
+       "trend": "Bullish",
+       "call": null,
+       "signal": "Neutral"
+      },
+      "long": {
+       "support": 998.47,
+       "resistance": 1106.21,
+       "price": 1051.81,
+       "toResistance": 0.0492,
+       "supportToPrice": -0.053399999999999996,
+       "trend": "Bullish",
+       "call": "No signal",
+       "signal": "Neutral"
+      }
+     },
+     "signals": [
+      "Sell call"
+     ]
+    }
+   ],
+   "notes": []
+  }
+ ]
+}

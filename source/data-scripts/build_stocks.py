@@ -6,12 +6,12 @@ Inputs (JSON as returned by the Google Sheets get_values tool):
   markets.json -> range Markets!A1:AH700 (optional): forex, crypto, indices (Date/Close pairs) and the
                   gold and silver ETFs GLD and SLV (Date, Open, High, Low, Close, Volume). Google Finance
                   has no spot gold or silver, so the ETFs stand in for them.
-  ohlcv.json -> range HistOHLCV!A1:KH450 (optional): full daily Open/High/Low/Close/Volume for the Hist
+  ohlcv.json -> range HistOHLCV!A1:NT450 (optional): full daily Open/High/Low/Close/Volume for the Hist
                   tickers, one 6-column block each (ticker in row 1, GOOGLEFINANCE "all" in row 2). When a
                   ticker has 200+ rows here it replaces the Hist high/low/close data (which has no opens or volume).
   gold.json  -> range GoldLive!A1:B1 (optional): spot gold price and its UTC time (api.gold-api.com via IMPORTDATA).
                   XAUUSD is always built from GLD x 10.87; with gold.json it also gets today's spot bar.
-  live.json  -> range Live!A1:K82 (optional): GOOGLEFINANCE quotes for every instrument. Adds the latest
+  live.json  -> range Live!A1:K97 (optional): GOOGLEFINANCE quotes for every instrument. Adds the latest
                   session (and a missing previous close) that Google Finance's daily history does not have yet.
 Usage: python3 build_stocks.py data.json top.json hist.json out.json [markets.json] [ohlcv.json] [gold.json] [live.json]
 """
@@ -21,6 +21,7 @@ from datetime import datetime, timedelta
 NAMES = {
  'CRWD':'CrowdStrike','PANW':'Palo Alto Networks','NOW':'ServiceNow','TSM':'TSMC (ADR)','AMD':'AMD','MU':'Micron Technology','CEG':'Constellation Energy','VST':'Vistra','ETN':'Eaton','GEV':'GE Vernova','VRTX':'Vertex Pharmaceuticals','ISRG':'Intuitive Surgical','TMO':'Thermo Fisher Scientific','SCHW':'Charles Schwab','GS':'Goldman Sachs','VRT':'Vertiv','LMT':'Lockheed Martin','FCX':'Freeport-McMoRan',
  'HDFCBANK':'HDFC Bank','ICICIBANK':'ICICI Bank','SBIN':'State Bank of India','LT':'Larsen & Toubro','SIEMENS':'Siemens India','CGPOWER':'CG Power','HAL':'Hindustan Aeronautics','BEL':'Bharat Electronics','NTPC':'NTPC','POWERGRID':'Power Grid','POLYCAB':'Polycab India','BHARTIARTL':'Bharti Airtel','ETERNAL':'Eternal (Zomato)','M&M':'Mahindra & Mahindra','TITAN':'Titan Company',
+ 'SEB-A':'SEB A','NDA-SE':'Nordea Bank','SHB-A':'Handelsbanken A','SWED-A':'Swedbank A','AVARDA':'Avarda Bank','SAVE':'Nordnet','AZA':'Avanza Bank Holding','NOBA':'NOBA Bank Group','ARION-SDB':'Arion Bank (SDB)','HOFI':'Hoist Finance','NORION':'Norion Bank','INTRUM':'Intrum','MORROW':'Morrow Bank','ENITY':'Enity Holding','LEA':'Lea Bank',
  'SAAB-B':'Saab B','MILDEF':'MilDef','ATCO-A':'Atlas Copco A','SAND':'Sandvik','ADDT-B':'Addtech B','VOLV-B':'Volvo B','ABB':'ABB','ALFA':'Alfa Laval','MTRS':'Munters','NIBE-B':'NIBE B','HEXA-B':'Hexagon B','ERIC-B':'Ericsson B','MYCR':'Mycronic','AZN':'AstraZeneca','SKA-B':'Skanska B','BOL':'Boliden'}
 
 def num(s):
@@ -121,6 +122,13 @@ def main(dp, tp, hp, out, mp=None, op=None, gp=None, lp=None):
             hi = max(p['h'], o, p['c']); lo = min(p['l'], o, p['c'])
             bars.append([d, round(o, 4), hi, lo, p['c'], 0]); prev = p['c']
         if bars: stocks.append({'s': sym, 'n': NAMES.get(t, t), 'm': market, 'cur': cur, 'kind': 'hlc', 'rows': bars})
+    # tickers that only have a HistOHLCV block (no Hist block), e.g. the Swedish banks added in Dec 2026
+    have = {s['s'] for s in stocks}
+    for raw, bars in full.items():
+        ex, _, t = raw.rpartition(':')
+        market = {'NSE': 'India', 'STO': 'Sweden'}.get(ex, 'US'); cur = {'India': 'INR', 'Sweden': 'SEK'}.get(market, 'USD')
+        sym = t if market == 'US' else t + ('.ST' if market == 'Sweden' else '.NS')
+        if sym not in have: stocks.append({'s': sym, 'n': NAMES.get(t, t), 'm': market, 'cur': cur, 'kind': 'ohlcv', 'rows': bars})
     if mp: stocks += markets(mp)
     stocks += gold_spot(gp, stocks)
     if lp: live_merge(lp, stocks)
@@ -158,7 +166,7 @@ def prev_weekday(d):
     return x.strftime('%Y-%m-%d')
 
 def live_merge(lp, stocks):
-    """Live!A1:K82 (GOOGLEFINANCE price, closeyest, changepct, priceopen, high, low, volume, tradetime).
+    """Live!A1:K97 (GOOGLEFINANCE price, closeyest, changepct, priceopen, high, low, volume, tradetime).
     Google Finance's daily history only has a day once it is over, often a day late, so the last
     session (and for some indices the one before it) is missing. Add it from the live quote:
     today's bar from open/high/low/price/volume at the exchange's trade date, and yesterday's close

@@ -29,6 +29,7 @@
   add(/^\/tools$/, () => T('tools', { group: 'tools', crumbs: [['Tools']], title: 'Tools' }))
   add(/^\/tools\/chartogram(?:\/(.+))?$/, m => T('chartogram', { inner: m[1] ? 's=' + encodeURIComponent(decodeURIComponent(m[1]).replace(/_/g, '.')) : '', group: 'tools', crumbs: [['Tools', '/tools'], ['Chartogram']], title: 'Chartogram' }))
   add(/^\/tools\/calculators$/, () => T('calculator', { group: 'tools', crumbs: [['Tools', '/tools'], ['Calculators']], title: 'Calculators' }))
+  add(/^\/tools\/support-resistance$/, () => T('levels', { group: 'tools', crumbs: [['Tools', '/tools'], ['Support & resistance']], title: 'Support & resistance' }))
   add(/^\/tools\/compare$/, () => T('compare', { group: 'tools', crumbs: [['Tools', '/tools'], ['Stock comparison']], title: 'Stock comparison' }))
   add(/^\/tools\/trading-journal(?:\/(.+))?$/, m => T('tradingjournal', { inner: m[1] || '', group: 'tools', crumbs: [['Tools', '/tools'], ['Trading journal']], title: 'Trading journal' }))
   add(/^\/journal$/, () => T('journal', { view: 'latest', group: 'journal', crumbs: [['Journal']], title: 'Journal' }))

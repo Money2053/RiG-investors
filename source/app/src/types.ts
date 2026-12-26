@@ -36,6 +36,8 @@ export interface IndicatorState {
   sma: boolean; smaLen: number
   vwap: boolean; bb: boolean; volume: boolean
   rsi: boolean; macd: boolean; atr: boolean
+  vp: boolean; vpRows: number
+  levels: boolean
 }
 
 export interface StructureState {

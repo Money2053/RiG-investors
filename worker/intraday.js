@@ -14,7 +14,7 @@
 import { DurableObject } from 'cloudflare:workers'
 
 const SHEET = '1hjo5mjIxOV5JFsRx2A0Vgww3Pao6o_mOswtXhDwpaqg'
-const LIVE_CSV = `https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&headers=1&sheet=Live&range=A1:K82`
+const LIVE_CSV = `https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&headers=1&sheet=Live&range=A1:K97`
 const TF = { '1m': 60, '2m': 120, '5m': 300, '15m': 900, '30m': 1800, '1H': 3600, '2H': 7200, '4H': 14400, '1D': 86400, '1W': 604800 }
 const REC_TF = ['5m', '15m', '30m', '1H', '2H', '4H']                       // recorded every 5 minutes: nothing finer is meaningful
 const WINDOW = { '5m': 10, '15m': 25, '30m': 45, '1H': 90, '2H': 90, '4H': 90 } // days of recordings per timeframe

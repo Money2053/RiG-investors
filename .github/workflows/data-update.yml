@@ -6,10 +6,11 @@ on:
   schedule:
     - cron: '37 16 * * 1-5'   # after the Stockholm close (17:30 CET)
     - cron: '47 21 * * 1-5'   # after the New York close
+    - cron: '7 23 * * *'     # every night around midnight Stockholm: picks up new support/resistance levels
   workflow_dispatch:
     inputs:
       stages:
-        description: 'Stages to run (empty = all): prices quotes news sec esef diagnose'
+        description: 'Stages to run (empty = all): prices quotes news sec esef levels diagnose'
         required: false
         default: ''
 permissions:
@@ -28,6 +29,7 @@ jobs:
           python-version: '3.12'
       - name: Refresh data
         env:
+          LEVELS_SHEET_ID: ${{ secrets.LEVELS_SHEET_ID }}
           SEC_USER_AGENT: ${{ vars.SEC_CONTACT_EMAIL && format('RiG Investors {0}', vars.SEC_CONTACT_EMAIL) || '' }}
         run: python3 source/data-scripts/update_data.py ${{ github.event.inputs.stages }}
       - name: Commit data files only

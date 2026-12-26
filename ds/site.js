@@ -63,6 +63,7 @@
     ['Chartogram', 'Charts, indicators, drawing tools, scanner', '/tools/chartogram', 'chart charting technical analysis'],
     ['Calculators', 'Position size, risk:reward and compound growth', '/tools/calculators', 'calculator position size risk reward compound interest'],
     ['Stock comparison', 'Compare up to four companies', '/tools/compare', 'compare comparison versus'],
+    ['Support & resistance', 'Levels, buy and sell calls, RSI and volume', '/tools/support-resistance', 'support resistance levels marketscreener buy sell call banks'],
     ['Trading journal', 'Private trade log, reviews and statistics', '/tools/trading-journal', 'trading journal trades log diary'],
     ['Journal', 'Market commentary and educational articles', '/journal', 'journal articles insights commentary'],
     ['Research methodology', 'How companies are evaluated', '/about/methodology', 'methodology transparency'],

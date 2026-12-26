@@ -2,12 +2,12 @@
  * Live prices. The artifact page can't call outside websites, so prices come through the
  * viewer's Google Sheets connector: the sheet's Live tab holds GOOGLEFINANCE price, previous
  * close, open, high, low, volume and trade time for every instrument (row 82 is spot gold from
- * api.gold-api.com), and this module reads Live!A1:K82 every 30 seconds.
+ * api.gold-api.com), and this module reads Live!A1:K97 every 30 seconds.
  * Viewers without that connector get no live feed and keep the daily data.
  */
 export const LIVE_SYMBOL = 'XAUUSD'
 const SHEET = '1hjo5mjIxOV5JFsRx2A0Vgww3Pao6o_mOswtXhDwpaqg'
-const RANGE = 'Live!A1:K82'
+const RANGE = 'Live!A1:K97'
 
 /** One row of the Live tab. day/time are the exchange's local trade date and time. */
 export interface LiveRow { symbol: string; price: number; prev?: number; open?: number; high?: number; low?: number; volume?: number; day: string; time: string }
@@ -136,7 +136,7 @@ function csvRows(t: string): string[][] {
   return out
 }
 function publicFeed() {
-  const url = () => `https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&headers=1&sheet=Live&range=A1:K82&t=${Date.now()}`
+  const url = () => `https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&headers=1&sheet=Live&range=A1:K97&t=${Date.now()}`
   const poll = async () => {
     if (document.hidden) return
     try {
