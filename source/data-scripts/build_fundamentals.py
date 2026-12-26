@@ -20,7 +20,9 @@ Rules followed:
 import json, os, re, sys, time, urllib.request, urllib.error, gzip, datetime as dt
 import xml.etree.ElementTree as ET
 
-UA = os.environ.get('SEC_USER_AGENT', 'RiG Investors research (github.com/Money2053/RiG-investors) rig-investors@users.noreply.github.com')
+# SEC requires 'Name contact-email' with a real, monitored address and rejects no-reply addresses (tested: HTTP 403).
+# The address comes from the repository variable SEC_CONTACT_EMAIL (GitHub > Settings > Secrets and variables > Actions > Variables).
+UA = os.environ.get('SEC_USER_AGENT', '').strip()
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'data', 'fundamentals')
 TODAY = dt.date.today().isoformat()
@@ -50,9 +52,9 @@ def get(url, as_json=True, retries=3):
             if e.code in (429, 503) and attempt < retries - 1:
                 time.sleep(5 * (attempt + 1)); continue
             raise
-        except urllib.error.URLError:
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
             if attempt < retries - 1:
-                time.sleep(3); continue
+                time.sleep(5 * (attempt + 1)); continue
             raise
     return None
 
@@ -699,6 +701,8 @@ def coverage(doc):
 
 
 def main(limit=None):
+    if '@' not in UA:
+        raise RuntimeError('SEC needs a real contact email: set the repository variable SEC_CONTACT_EMAIL in GitHub (Settings > Secrets and variables > Actions > Variables)')
     os.makedirs(OUT, exist_ok=True)
     markets = json.load(open(os.path.join(ROOT, 'markets.json')))
     universe = [s for s in markets['stocks'] if s['m'] == 'US']

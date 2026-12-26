@@ -28,7 +28,7 @@ jobs:
           python-version: '3.12'
       - name: Refresh data
         env:
-          SEC_USER_AGENT: 'RiG Investors research (github.com/Money2053/RiG-investors) rig-investors@users.noreply.github.com'
+          SEC_USER_AGENT: ${{ vars.SEC_CONTACT_EMAIL && format('RiG Investors {0}', vars.SEC_CONTACT_EMAIL) || '' }}
         run: python3 source/data-scripts/update_data.py ${{ github.event.inputs.stages }}
       - name: Commit data files only
         run: |

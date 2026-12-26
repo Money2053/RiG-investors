@@ -39,6 +39,8 @@ FOREIGN = {'ABB.ST': 'ABB Ltd is a Swiss company; it does not file a Swedish ESE
            'AZN.ST': 'AstraZeneca PLC is a UK company; it does not file a Swedish ESEF report.'}
 
 ESEF_FORM = 'ESEF'
+if '@' not in bf.UA:  # filings.xbrl.org needs no contact email; identify the project honestly
+    bf.UA = 'RiG Investors data pipeline (github.com/Money2053/RiG-investors)'
 bf.FORMS_ANNUAL.add(ESEF_FORM)
 bf.FORMS_ALL.add(ESEF_FORM)
 
