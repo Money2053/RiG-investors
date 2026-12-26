@@ -19,28 +19,28 @@ const ago = (ms: number) => {
 }
 
 const Card = ({ title, children, right }: { title?: string; children: ReactNode; right?: ReactNode }) => (
-  <section className="rounded-xl border border-[#e6dfcf] bg-white p-5 shadow-sm">
-    {(title || right) && <div className="mb-3 flex flex-wrap items-center justify-between gap-2">{title && <h2 className="font-serif text-[20px] font-bold text-[#2b2418]">{title}</h2>}{right}</div>}
+  <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
+    {(title || right) && <div className="mb-3 flex flex-wrap items-center justify-between gap-2">{title && <h2 className="text-[20px] font-bold text-[#111827]">{title}</h2>}{right}</div>}
     {children}
   </section>
 )
 const Chip = ({ on, children, onClick }: { on: boolean; children: ReactNode; onClick: () => void }) => (
-  <button onClick={onClick} className={cls('min-h-[34px] rounded-full border px-3 text-[13px] font-semibold', on ? 'border-[#0056d2] bg-[#0056d2] text-white' : 'border-[#d9d0bd] bg-white text-[#2b2418] hover:bg-[#faf6ec]')}>{children}</button>
+  <button onClick={onClick} className={cls('min-h-[34px] rounded-full border px-3 text-[13px] font-semibold', on ? 'border-[#047857] bg-[#047857] text-white' : 'border-[#CBD5E1] bg-white text-[#111827] hover:bg-[#F6F7F9]')}>{children}</button>
 )
 const Mood = ({ m }: { m: NewsItem['mood'] }) => (
-  <span className={cls('rounded px-1.5 py-0.5 text-[11px] font-bold uppercase', m === 'positive' && 'bg-emerald-50 text-emerald-700', m === 'negative' && 'bg-red-50 text-red-700', m === 'neutral' && 'bg-[#f1ece0] text-[#6b604c]')}>{m === 'positive' ? '▲ positive' : m === 'negative' ? '▼ negative' : '● neutral'}</span>
+  <span className={cls('rounded px-1.5 py-0.5 text-[11px] font-bold uppercase', m === 'positive' && 'bg-emerald-50 text-emerald-700', m === 'negative' && 'bg-red-50 text-red-700', m === 'neutral' && 'bg-[#EEF1F5] text-[#64748B]')}>{m === 'positive' ? '▲ positive' : m === 'negative' ? '▼ negative' : '● neutral'}</span>
 )
 
 function NewsRow({ n }: { n: NewsItem }) {
   return (
-    <li className="border-b border-[#efe9dc] py-3 last:border-0">
-      <a href={n.url} target="_blank" rel="noopener noreferrer" className="text-[16px] font-semibold leading-snug text-[#1f2937] hover:text-[#0056d2] hover:underline">{n.title}</a>
-      {n.summary && <p className="mt-1 text-[14px] leading-relaxed text-[#5b5140]">{n.summary}</p>}
-      <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[12px] text-[#8a7f6a]">
+    <li className="border-b border-[#E2E8F0] py-3 last:border-0">
+      <a href={n.url} target="_blank" rel="noopener noreferrer" className="text-[16px] font-semibold leading-snug text-[#1f2937] hover:text-[#047857] hover:underline">{n.title}</a>
+      {n.summary && <p className="mt-1 text-[14px] leading-relaxed text-[#334155]">{n.summary}</p>}
+      <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[12px] text-[#64748B]">
         <span>{FLAG[n.region]} {n.feedLabel}</span>{n.source && <span>· {n.source}</span>}<span>· {ago(n.time)}</span>
         <Mood m={n.mood} />
-        {n.topics.map(t => <span key={t} className="rounded bg-[#eef3fb] px-1.5 py-0.5 font-semibold text-[#0b4aa8]">{t}</span>)}
-        {n.tickers.map(t => <span key={t} className="rounded bg-[#fff6db] px-1.5 py-0.5 font-mono font-semibold text-[#7a5b00]">{t}</span>)}
+        {n.topics.map(t => <span key={t} className="rounded bg-[#ECFDF5] px-1.5 py-0.5 font-semibold text-[#047857]">{t}</span>)}
+        {n.tickers.map(t => <span key={t} className="rounded bg-[#F1F5F9] px-1.5 py-0.5 font-mono font-semibold text-[#334155]">{t}</span>)}
       </div>
     </li>
   )
@@ -60,7 +60,7 @@ function TechLine({ t }: { t?: Tech }) {
   if (!t) return null
   const rsiNote = t.rsi >= 70 ? 'overbought' : t.rsi <= 30 ? 'oversold' : 'neutral'
   return (
-    <span className="text-[12px] text-[#5b5140]">
+    <span className="text-[12px] text-[#334155]">
       Trend <b className={t.trend === 'up' ? 'text-emerald-700' : t.trend === 'down' ? 'text-red-700' : ''}>{t.trend}</b> · RSI {t.rsi.toFixed(0)} ({rsiNote}) · 20 days <b className={t.chg20 >= 0 ? 'text-emerald-700' : 'text-red-700'}>{t.chg20 >= 0 ? '+' : ''}{t.chg20.toFixed(1)}%</b>
     </span>
   )
@@ -80,15 +80,15 @@ function EventRow({ e, tech }: { e: CalEvent; tech: Map<string, Tech> }) {
   const t = e.symbol ? tech.get(e.symbol.toUpperCase()) : undefined
   const icon = e.kind === 'earnings' ? '📊' : '🏛️'
   return (
-    <li className={cls('flex gap-3 border-b border-[#efe9dc] py-3 last:border-0', e.past && 'opacity-50')}>
+    <li className={cls('flex gap-3 border-b border-[#E2E8F0] py-3 last:border-0', e.past && 'opacity-50')}>
       <div className="w-[92px] shrink-0 text-[13px]">
-        <div className="font-semibold text-[#2b2418]">{fmtDay(e.date).replace(/ \d{4}$/, '')}</div>
-        <div className={cls('text-[12px] font-semibold', d <= 7 && d >= 0 ? 'text-[#b45309]' : 'text-[#8a7f6a]')}>{d === 0 ? 'today' : d === 1 ? 'tomorrow' : d > 0 ? `in ${d} days` : `${-d} days ago`}</div>
+        <div className="font-semibold text-[#111827]">{fmtDay(e.date).replace(/ \d{4}$/, '')}</div>
+        <div className={cls('text-[12px] font-semibold', d <= 7 && d >= 0 ? 'text-[#b45309]' : 'text-[#64748B]')}>{d === 0 ? 'today' : d === 1 ? 'tomorrow' : d > 0 ? `in ${d} days` : `${-d} days ago`}</div>
       </div>
       <div className="min-w-0 flex-1">
-        <div className="text-[15px] font-semibold text-[#1f2937]">{icon} {FLAG[e.region]} {e.title}{e.symbol && <span className="ml-1.5 font-mono text-[12px] text-[#7a5b00]">{e.symbol}</span>}{e.estimated && <span className="ml-1.5 rounded bg-[#f1ece0] px-1.5 py-0.5 text-[11px] font-semibold text-[#6b604c]" title="The company has not confirmed the next date yet. Estimated as one quarter after the last report.">estimated</span>}</div>
-        {e.note && <p className="mt-0.5 text-[13px] leading-relaxed text-[#5b5140]">{e.note}</p>}
-        {e.kind === 'earnings' && <div className="mt-0.5 flex flex-col gap-0.5"><TechLine t={t} /><span className="text-[13px] text-[#5b5140]">{earningsHint(t)}</span></div>}
+        <div className="text-[15px] font-semibold text-[#1f2937]">{icon} {FLAG[e.region]} {e.title}{e.symbol && <span className="ml-1.5 font-mono text-[12px] text-[#334155]">{e.symbol}</span>}{e.estimated && <span className="ml-1.5 rounded bg-[#EEF1F5] px-1.5 py-0.5 text-[11px] font-semibold text-[#64748B]" title="The company has not confirmed the next date yet. Estimated as one quarter after the last report.">estimated</span>}</div>
+        {e.note && <p className="mt-0.5 text-[13px] leading-relaxed text-[#334155]">{e.note}</p>}
+        {e.kind === 'earnings' && <div className="mt-0.5 flex flex-col gap-0.5"><TechLine t={t} /><span className="text-[13px] text-[#334155]">{earningsHint(t)}</span></div>}
       </div>
     </li>
   )
@@ -126,21 +126,21 @@ export default function NewsApp() {
   )
 
   return (
-    <div className="min-h-screen bg-[#faf6ec] font-[Inter,sans-serif] text-[#2b2418]">
+    <div className="min-h-screen bg-[#F6F7F9] font-[Inter,sans-serif] text-[#111827]">
       <div className="mx-auto max-w-[1100px] px-4 pt-3"><BackToSite section="news" /></div>
-      <header className="border-b border-[#e6dfcf] bg-white">
+      <header className="border-b border-[#E2E8F0] bg-white">
         <div className="mx-auto max-w-[1100px] px-4 py-5">
-          <h1 className="font-serif text-[30px] font-bold">Market news &amp; calendar</h1>
-          <p className="mt-1 text-[15px] text-[#5b5140]">Live headlines for the USA, Sweden and India, quarterly report dates for every stock we follow, and Fed, Riksbank and RBI announcements, each with a plain-language reading.</p>
-          {data && <p className="mt-1 text-[12px] text-[#8a7f6a]">Source: {data.source} · updated {new Date(data.asof).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })} · refreshes every 5 minutes</p>}
+          <h1 className="text-[30px] font-bold">Market news &amp; calendar</h1>
+          <p className="mt-1 text-[15px] text-[#334155]">Live headlines for the USA, Sweden and India, quarterly report dates for every stock we follow, and Fed, Riksbank and RBI announcements, each with a plain-language reading.</p>
+          {data && <p className="mt-1 text-[12px] text-[#64748B]">Source: {data.source} · updated {new Date(data.asof).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })} · refreshes every 5 minutes</p>}
           <nav className="mt-4 flex gap-1 overflow-x-auto" role="tablist">
-            {TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cls('min-h-[40px] shrink-0 rounded-t-lg px-4 text-[14px] font-semibold', tab === k ? 'bg-[#faf6ec] text-[#0056d2]' : 'text-[#5b5140] hover:bg-[#faf6ec]')}>{l}</button>)}
+            {TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cls('min-h-[40px] shrink-0 rounded-t-lg px-4 text-[14px] font-semibold', tab === k ? 'bg-[#F6F7F9] text-[#047857]' : 'text-[#334155] hover:bg-[#F6F7F9]')}>{l}</button>)}
           </nav>
         </div>
       </header>
 
       <main className="mx-auto flex max-w-[1100px] flex-col gap-4 px-4 py-5">
-        {(loading || status) && !data && <Card><p className="text-[15px] text-[#5b5140]">{status || 'Loading…'}</p></Card>}
+        {(loading || status) && !data && <Card><p className="text-[15px] text-[#334155]">{status || 'Loading…'}</p></Card>}
 
         {data && tab === 'brief' && <>
           <div className="grid gap-4 md:grid-cols-3">
@@ -150,17 +150,17 @@ export default function NewsApp() {
               return (
                 <Card key={r} title={`${FLAG[r]} ${RLABEL[r]}`}>
                   <p className="text-[15px]">News tone: <b className={m.net > 0 ? 'text-emerald-700' : m.net < 0 ? 'text-red-700' : ''}>{m.tone}</b></p>
-                  <p className="mt-1 text-[13px] text-[#5b5140]">{m.pos} positive, {m.neg} negative of {m.total} headlines in the last 4 days.{m.topics.length > 0 && <> Main themes: {m.topics.join(', ')}.</>}</p>
-                  <ul className="mt-2">{items.slice(0, 3).map(n => <li key={n.id} className="py-1 text-[14px] leading-snug"><a className="hover:text-[#0056d2] hover:underline" href={n.url} target="_blank" rel="noopener noreferrer">{n.title}</a></li>)}</ul>
+                  <p className="mt-1 text-[13px] text-[#334155]">{m.pos} positive, {m.neg} negative of {m.total} headlines in the last 4 days.{m.topics.length > 0 && <> Main themes: {m.topics.join(', ')}.</>}</p>
+                  <ul className="mt-2">{items.slice(0, 3).map(n => <li key={n.id} className="py-1 text-[14px] leading-snug"><a className="hover:text-[#047857] hover:underline" href={n.url} target="_blank" rel="noopener noreferrer">{n.title}</a></li>)}</ul>
                 </Card>
               )
             })}
           </div>
-          <Card title="Coming up: next 30 days" right={<button className="text-[14px] font-semibold text-[#0056d2]" onClick={() => setTab('calendar')}>Full calendar →</button>}>
-            {next14.length ? <ul>{next14.slice(0, 12).map(e => <EventRow key={e.id} e={e} tech={tech} />)}</ul> : <p className="text-[14px] text-[#5b5140]">No reports or rate decisions in the next 30 days. That usually means the market moves on macro data and news flow. {nextFomc && <>Next Fed decision: <b>{fmtDay(nextFomc.date)}</b>.</>}</p>}
+          <Card title="Coming up: next 30 days" right={<button className="text-[14px] font-semibold text-[#047857]" onClick={() => setTab('calendar')}>Full calendar →</button>}>
+            {next14.length ? <ul>{next14.slice(0, 12).map(e => <EventRow key={e.id} e={e} tech={tech} />)}</ul> : <p className="text-[14px] text-[#334155]">No reports or rate decisions in the next 30 days. That usually means the market moves on macro data and news flow. {nextFomc && <>Next Fed decision: <b>{fmtDay(nextFomc.date)}</b>.</>}</p>}
           </Card>
           <Card title="How to use this">
-            <ul className="list-disc space-y-1 pl-5 text-[14px] leading-relaxed text-[#5b5140]">
+            <ul className="list-disc space-y-1 pl-5 text-[14px] leading-relaxed text-[#334155]">
               <li><b>Before a report</b>, check the stock's trend and RSI in the calendar. Big moves happen on report day; reduce size or wait if you are not trading the event on purpose.</li>
               <li><b>Rate decisions</b> (Fed, Riksbank, RBI) move whole markets and currencies. Avoid opening new positions in the hour before the statement.</li>
               <li><b>News tone</b> is counted from words in the headlines. It shows the mood, not the future; always confirm with price action on the chart.</li>
@@ -177,10 +177,10 @@ export default function NewsApp() {
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {(['', 'positive', 'negative', 'neutral'] as const).map(m => <Chip key={m} on={mood === m} onClick={() => setMood(m)}>{m || 'Any tone'}</Chip>)}
-              <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search headlines or a ticker" className="min-h-[36px] min-w-[200px] flex-1 rounded-lg border border-[#d9d0bd] px-3 text-[14px]" />
+              <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search headlines or a ticker" className="min-h-[36px] min-w-[200px] flex-1 rounded-lg border border-[#CBD5E1] px-3 text-[14px]" />
             </div>
           </div>
-          <p className="mt-3 text-[13px] text-[#8a7f6a]">{filtered.length} headlines</p>
+          <p className="mt-3 text-[13px] text-[#64748B]">{filtered.length} headlines</p>
           <ul>{filtered.map(n => <NewsRow key={n.id} n={n} />)}</ul>
         </Card>}
 
@@ -192,22 +192,22 @@ export default function NewsApp() {
               <Chip on={kind === 'earnings'} onClick={() => setKind('earnings')}>📊 Quarterly reports</Chip>
               <Chip on={kind === 'banks'} onClick={() => setKind('banks')}>🏛️ Rate decisions</Chip>
               <label className="ml-1 flex items-center gap-1.5 text-[13px]"><input type="checkbox" checked={showPast} onChange={e => setShowPast(e.target.checked)} /> show past</label>
-              <input value={q} onChange={e => setQ(e.target.value)} placeholder="Find a company or ticker" className="min-h-[36px] min-w-[200px] flex-1 rounded-lg border border-[#d9d0bd] px-3 text-[14px]" />
+              <input value={q} onChange={e => setQ(e.target.value)} placeholder="Find a company or ticker" className="min-h-[36px] min-w-[200px] flex-1 rounded-lg border border-[#CBD5E1] px-3 text-[14px]" />
             </div>
           </div>
           {byMonth.map(([m, list]) => (
             <div key={m} className="mt-4">
-              <h3 className="sticky top-0 bg-white py-1 text-[13px] font-bold uppercase tracking-wide text-[#8a7f6a]">{m} · {list.length}</h3>
+              <h3 className="sticky top-0 bg-white py-1 text-[13px] font-bold uppercase tracking-wide text-[#64748B]">{m} · {list.length}</h3>
               <ul>{list.map(e => <EventRow key={e.id} e={e} tech={tech} />)}</ul>
             </div>
           ))}
-          {!byMonth.length && <p className="mt-4 text-[14px] text-[#5b5140]">Nothing matches these filters.</p>}
-          {data.missing.length > 0 && <p className="mt-4 text-[12px] text-[#8a7f6a]">No date published yet for: {data.missing.join(', ')}. They appear here as soon as the company or the data source announces the date.</p>}
+          {!byMonth.length && <p className="mt-4 text-[14px] text-[#334155]">Nothing matches these filters.</p>}
+          {data.missing.length > 0 && <p className="mt-4 text-[12px] text-[#64748B]">No date published yet for: {data.missing.join(', ')}. They appear here as soon as the company or the data source announces the date.</p>}
         </Card>}
 
         {data && tab === 'banks' && <>
           <Card title="Rate decision dates">
-            <p className="mb-2 text-[14px] text-[#5b5140]">Official schedules from federalreserve.gov (FOMC, decision on the second meeting day) and riksbank.se. The Reserve Bank of India announces its policy dates in its press releases below.</p>
+            <p className="mb-2 text-[14px] text-[#334155]">Official schedules from federalreserve.gov (FOMC, decision on the second meeting day) and riksbank.se. The Reserve Bank of India announces its policy dates in its press releases below.</p>
             <ul>{events.filter(e => e.kind !== 'earnings' && (showPast || !e.past)).map(e => <EventRow key={e.id} e={e} tech={tech} />)}</ul>
             <label className="mt-2 flex items-center gap-1.5 text-[13px]"><input type="checkbox" checked={showPast} onChange={e => setShowPast(e.target.checked)} /> show past meetings</label>
           </Card>
@@ -216,7 +216,7 @@ export default function NewsApp() {
           ))}
         </>}
 
-        <p className="pb-6 text-center text-[12px] text-[#8a7f6a]">Headlines link to the original publishers. Dates come from public sources and can change; confirm with the company before trading. Education only, not investment advice.</p>
+        <p className="pb-6 text-center text-[12px] text-[#64748B]">Headlines link to the original publishers. Dates come from public sources and can change; confirm with the company before trading. Education only, not investment advice.</p>
       </main>
     </div>
   )

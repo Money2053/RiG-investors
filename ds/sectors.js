@@ -1,0 +1,37 @@
+// Sector and industry classification for the instruments in markets.json.
+// s = sector id (see RIG_SECTORS), i = industry, ai = part of the AI value chain theme.
+window.RIG_SECTORS = [
+  ['ai', 'Artificial Intelligence', 'Chips, cloud, software and infrastructure behind AI', 'theme'],
+  ['semis', 'Semiconductors', 'Chip designers, foundries and memory'],
+  ['tech', 'Technology', 'Software, platforms, cybersecurity and telecom'],
+  ['health', 'Healthcare & biotechnology', 'Pharma, biotech, medtech and life-science tools'],
+  ['energy', 'Energy & power', 'Oil and gas, utilities, power generation and grids'],
+  ['fin', 'Financial services', 'Banks, payments, brokers and insurance'],
+  ['defence', 'Defence & aerospace', 'Defence systems, aircraft and electronics'],
+  ['indus', 'Industrials & automation', 'Automation, machinery, electrical equipment, engineering'],
+  ['consumer', 'Consumer markets', 'Retail, e-commerce, autos, media and brands'],
+  ['materials', 'Materials & mining', 'Metals and mining'],
+]
+window.RIG_CLASS = {
+  NVDA: ['semis', 'GPUs and AI accelerators', 1], AAPL: ['tech', 'Consumer electronics and services'], MSFT: ['tech', 'Software and cloud', 1],
+  GOOGL: ['tech', 'Internet search, ads and cloud', 1], AMZN: ['consumer', 'E-commerce and cloud', 1], AVGO: ['semis', 'Semiconductors and infrastructure software', 1],
+  META: ['tech', 'Social media and advertising', 1], TSLA: ['consumer', 'Electric vehicles and energy storage'], 'BRK.B': ['fin', 'Diversified holding company and insurance'],
+  LLY: ['health', 'Pharmaceuticals'], JPM: ['fin', 'Banking'], WMT: ['consumer', 'Retail'], ORCL: ['tech', 'Database software and cloud', 1],
+  V: ['fin', 'Payments'], MA: ['fin', 'Payments'], NFLX: ['consumer', 'Streaming media'], XOM: ['energy', 'Integrated oil and gas'],
+  JNJ: ['health', 'Pharmaceuticals and medtech'], PLTR: ['tech', 'Data analytics software', 1], COST: ['consumer', 'Warehouse retail'],
+  CRWD: ['tech', 'Cybersecurity'], PANW: ['tech', 'Cybersecurity'], NOW: ['tech', 'Enterprise software', 1], TSM: ['semis', 'Chip foundry', 1],
+  AMD: ['semis', 'CPUs, GPUs and AI accelerators', 1], MU: ['semis', 'Memory chips', 1], CEG: ['energy', 'Nuclear power generation'],
+  VST: ['energy', 'Power generation'], ETN: ['indus', 'Electrical equipment and power management'], GEV: ['energy', 'Power and grid equipment'],
+  VRTX: ['health', 'Biotechnology'], ISRG: ['health', 'Surgical robotics'], TMO: ['health', 'Life-science tools'], SCHW: ['fin', 'Brokerage'],
+  GS: ['fin', 'Investment banking'], VRT: ['indus', 'Data-centre power and cooling', 1], LMT: ['defence', 'Defence and aerospace'], FCX: ['materials', 'Copper and gold mining'],
+  'HDFCBANK.NS': ['fin', 'Banking'], 'ICICIBANK.NS': ['fin', 'Banking'], 'SBIN.NS': ['fin', 'Banking'], 'LT.NS': ['indus', 'Engineering and construction'],
+  'SIEMENS.NS': ['indus', 'Electrification and automation'], 'CGPOWER.NS': ['indus', 'Electrical equipment'], 'HAL.NS': ['defence', 'Aircraft and helicopters'],
+  'BEL.NS': ['defence', 'Defence electronics'], 'NTPC.NS': ['energy', 'Power generation'], 'POWERGRID.NS': ['energy', 'Power transmission'],
+  'POLYCAB.NS': ['indus', 'Cables and wires'], 'BHARTIARTL.NS': ['tech', 'Telecom'], 'ETERNAL.NS': ['consumer', 'Food delivery and quick commerce'],
+  'M&M.NS': ['consumer', 'Autos and farm equipment'], 'TITAN.NS': ['consumer', 'Jewellery and watches'],
+  'SAAB-B.ST': ['defence', 'Defence and aerospace'], 'MILDEF.ST': ['defence', 'Rugged defence electronics'], 'ATCO-A.ST': ['indus', 'Compressors and industrial tools'],
+  'SAND.ST': ['indus', 'Mining and rock-processing equipment'], 'ADDT-B.ST': ['indus', 'Industrial technology trading'], 'VOLV-B.ST': ['indus', 'Trucks, buses and construction equipment'],
+  'ABB.ST': ['indus', 'Electrification and robotics'], 'ALFA.ST': ['indus', 'Heat transfer and flow equipment'], 'MTRS.ST': ['indus', 'Climate and air-treatment systems', 1],
+  'NIBE-B.ST': ['indus', 'Heat pumps and climate solutions'], 'HEXA-B.ST': ['tech', 'Measurement technology and software'], 'ERIC-B.ST': ['tech', 'Telecom equipment'],
+  'MYCR.ST': ['tech', 'Electronics production equipment'], 'AZN.ST': ['health', 'Pharmaceuticals'], 'SKA-B.ST': ['indus', 'Construction'], 'BOL.ST': ['materials', 'Metals and mining'],
+}

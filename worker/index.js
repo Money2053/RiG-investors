@@ -131,7 +131,12 @@ export class SignupStore extends DurableObject {
     const key = this.env.ADMIN_KEY
     const given = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '') || url.searchParams.get('key') || ''
     if (!key) return json({ error: 'Set the ADMIN_KEY secret in Cloudflare to read sign-ups.' }, 403)
-    if (!sameKey(given, key)) return json({ error: 'Wrong key.' }, 401)
+    // slow down key guessing: at most 10 wrong keys per connection per hour
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown', now = Date.now()
+    this.sql.exec('CREATE TABLE IF NOT EXISTS fails (ip TEXT, at INTEGER)')
+    this.sql.exec('DELETE FROM fails WHERE at < ?', now - 3600_000)
+    if (this.sql.exec('SELECT COUNT(*) AS n FROM fails WHERE ip = ?', ip).one().n >= 10) return json({ error: 'Too many attempts. Try again in an hour.' }, 429)
+    if (!sameKey(given, key)) { this.sql.exec('INSERT INTO fails (ip, at) VALUES (?, ?)', ip, now); return json({ error: 'Wrong key.' }, 401) }
     const rows = this.sql.exec('SELECT * FROM signups ORDER BY created DESC').toArray()
     if (url.searchParams.get('format') === 'csv') {
       const cols = ['created', 'updated', 'name', 'email', 'country', 'level', 'interests', 'heard', 'message']

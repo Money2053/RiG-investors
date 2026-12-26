@@ -64,3 +64,17 @@ The site shows them in iframes. They are driven by the site address (`#edu-…`,
 - **Login.** The site has no user accounts. On claude.ai people are signed in automatically. On Cloudflare a real login needs an auth provider (for example Cloudflare Access, Clerk or Auth0). Until then, the header offers Register (the existing sign-up).
 - **Fundamentals.** Market cap, revenue growth, margins, EPS, FCF and dividend yield are not in the current data. Phases 3 and 4 need a free fundamentals source (for example stockanalysis.com via the sheet, or Financial Modeling Prep's free tier) before those filters and tabs can show real numbers. No sample data will be invented.
 - **Research reports.** There are no written research reports yet, so the featured and library sections need content (or will start with the Academy and News).
+
+## Update: research-first restructure (second brief)
+
+- Navigation: Research · Markets · Education · Tools · Journal · About, plus Log in and Get started. Chartogram now sits under Tools, and Research is the main entry.
+- New Research home (`#research`): search with suggestions, featured data reports, company analysis entry, sector research, market intelligence, stock discovery, latest research and insights, methodology.
+- Company pages (`#co-SYMBOL`, for example `#co-NVDA`), with tabs: Overview, Performance, Earnings & events, News, Financials, Valuation, Risks & thesis. Each figure is labelled verified, calculated, estimated or not available. Financials and valuation are planned for premium and show no figures until a verified source exists.
+- Compact home page: hero, introduction, featured research, market intelligence, tools, education, latest insights and journal, membership, about.
+- Fixed:
+  - The markets count is now read from the data (81).
+  - Live prices fall back to daily closes instead of staying on "Connecting".
+  - Empty filters explain why and offer a reset.
+- The course, journal and news apps now use the same palette and type.
+- The worker throttles wrong ADMIN_KEY attempts.
+- Code: `ds/research.js`, `ds/sectors.js` (sector and industry classification) and `ds/phase2.css`.

@@ -68,7 +68,7 @@ function resumeKey(c: Course, p: Prog) {
 }
 
 // ---------- small pieces ----------
-const Bar = ({ pct, color = '#0056d2', h = 8 }: { pct: number; color?: string; h?: number }) => (
+const Bar = ({ pct, color = '#047857', h = 8 }: { pct: number; color?: string; h?: number }) => (
   <div className="w-full overflow-hidden rounded-full bg-gray-200" style={{ height: h }} role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><div className="h-full rounded-full transition-all" style={{ width: pct + '%', background: color }} /></div>
 )
 const Check = ({ on }: { on: boolean }) => on
@@ -79,7 +79,7 @@ const KindIcon = ({ k }: { k: Item['kind'] }) => k === 'quiz'
   : <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-blue-100 text-[13px] text-blue-800" title="Lesson">▤</span>
 const kindLabel = (it: Item) => it.kind === 'quiz' ? `Graded quiz · ${it.qn} questions · ${fmtMin(it.min)}` : `Lesson · ${fmtMin(it.min)}`
 const Chip = ({ children }: { children: ReactNode }) => <span className="rounded-full bg-gray-100 px-3 py-1 text-[14px] font-medium text-gray-800">{children}</span>
-const Btn = ({ children, onClick, color = '#0056d2', outline }: { children: ReactNode; onClick: () => void; color?: string; outline?: boolean }) => (
+const Btn = ({ children, onClick, color = '#047857', outline }: { children: ReactNode; onClick: () => void; color?: string; outline?: boolean }) => (
   <button onClick={onClick} className={`min-h-[46px] rounded-md px-6 text-[16px] font-semibold ${outline ? 'border-2 bg-white' : 'text-white'} hover:opacity-90`} style={outline ? { borderColor: color, color } : { background: color }}>{children}</button>
 )
 function Stat({ k, v }: { k: string; v: ReactNode }) { return <div className="px-5 py-4"><div className="text-[18px] font-bold text-gray-900">{v}</div><div className="text-[14px] text-gray-600">{k}</div></div> }
@@ -150,7 +150,7 @@ function ProgramPage() {
         <h2 className="mt-12 text-[26px] font-bold tracking-tight">How it works</h2>
         <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[['Learn', 'Short lessons with annotated real charts, calculators and simulators.'], ['Practise', 'Every lesson has exercises. Do them before you move on.'], ['Pass the quizzes', `Each graded quiz needs ${PASS}% to pass. Retake it as often as you like.`], ['Earn a certificate', 'Finish every lesson and pass every quiz to complete a course.']].map(([t, d], i) => (
-            <li key={t} className="rounded-lg bg-gray-50 p-5"><div className="text-[14px] font-bold text-[#0056d2]">Step {i + 1}</div><div className="mt-1 text-[18px] font-bold">{t}</div><p className="mt-1 text-[15px] text-gray-600">{d}</p></li>
+            <li key={t} className="rounded-lg bg-gray-50 p-5"><div className="text-[14px] font-bold text-[#047857]">Step {i + 1}</div><div className="mt-1 text-[18px] font-bold">{t}</div><p className="mt-1 text-[15px] text-gray-600">{d}</p></li>
           ))}
         </ol>
         <p className="mt-8 text-[13px] text-gray-500">Progress, quiz scores and certificates are saved in this browser only. Certificates are a record of completion from RiG Investors, not an accredited qualification. Education only, not financial advice.</p>
@@ -507,10 +507,10 @@ export default function Edu() {
     <div className="min-h-full bg-white text-gray-900">
       <header className="sticky top-0 z-20 flex h-[57px] items-center gap-3 border-b border-gray-200 bg-white px-4 print:hidden sm:px-6">
         {r.page !== 'program' ? <button onClick={back} className="min-h-[40px] shrink-0 rounded-md border border-gray-300 px-3 text-[14px] font-semibold text-gray-800 hover:bg-gray-50" aria-label="Back to the previous page">← Back</button> : <BackToSite section="education" />}
-        <button onClick={() => go('')} className="shrink-0 text-[17px] font-bold tracking-tight">Ri<span className="text-[#0056d2]">G</span> Education</button>
+        <button onClick={() => go('')} className="shrink-0 text-[17px] font-bold tracking-tight">Ri<span className="text-[#047857]">G</span> Education</button>
         <span className="hidden text-gray-300 sm:inline">|</span>
         <span className="hidden min-w-0 truncate text-[14px] text-gray-600 sm:inline">{r.page === 'program' ? `${COURSES.length}-course program` : `Course ${courseNo(r.c)}: ${r.c.name}`}</span>
-        {r.page !== 'program' && <button onClick={() => go('')} className="ml-auto shrink-0 text-[14px] font-semibold text-[#0056d2] hover:underline">All courses</button>}
+        {r.page !== 'program' && <button onClick={() => go('')} className="ml-auto shrink-0 text-[14px] font-semibold text-[#047857] hover:underline">All courses</button>}
       </header>
       {r.page === 'program' && <ProgramPage />}
       {r.page === 'course' && <CoursePage key={r.c.id} c={r.c} />}
