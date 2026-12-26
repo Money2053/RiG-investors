@@ -59,6 +59,12 @@ export default function App() {
     return () => { alive = false; off() }
   }, [symbol, tf, ready])
 
+  // The site can open a symbol: chartogram/index.html#s=AAPL (used by the site's global search)
+  useEffect(() => {
+    if (!ready) return
+    const f = () => { const m = location.hash.match(/(?:^#|&)s=([^&]+)/); if (!m) return; const s = decodeURIComponent(m[1]).toUpperCase(); if (CATALOG.some(c => c.symbol === s) && provider.isReal(s)) pick(s) }
+    f(); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f)
+  }, [ready]) // eslint-disable-line react-hooks/exhaustive-deps
   // Saved watchlists and symbols from older versions may name simulated markets: map or drop them.
   useEffect(() => {
     if (!ready) return

@@ -96,7 +96,9 @@ function EventRow({ e, tech }: { e: CalEvent; tech: Map<string, Tech> }) {
 
 export default function NewsApp() {
   const { data, status, loading } = useNews()
-  const [tab, setTab] = useState<Tab>('brief')
+  const hashTab = () => { const h = location.hash.replace(/^#\/?/, ''); return (TABS.find(([k]) => k === h)?.[0]) ?? null }
+  const [tab, setTab] = useState<Tab>(() => hashTab() ?? 'brief')
+  useEffect(() => { const f = () => { const t = hashTab(); if (t) setTab(t) }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
   const [region, setRegion] = useState<Region | 'all'>('all')
   const [topic, setTopic] = useState('')
   const [mood, setMood] = useState<'' | NewsItem['mood']>('')

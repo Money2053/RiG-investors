@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RiG Investors</title>
+<title>RiG Investors · Research, Intelligence, Growth</title>
 <meta name="claude:search" content="RiG Investors is a trading education website. Its Education section is a seven-course Trading and Investing Program laid out like an online course platform: a program page with the courses in order (How Markets Work, Investing Fundamentals, Macro and the Economy, Technical Analysis: Top 5 Concepts, Price Action Trading, Read, Test, Trade and Triangle Theory), a page for each course with what you will learn, skills, and numbered modules listing timed lessons and graded quizzes, a course player with a progress sidebar and next-item buttons, a grades page and printable certificates of completion. Lessons use real stock charts, exercises and quizzes. The site also has Chartogram, a dark trading dashboard with candlestick charts, indicators, drawing tools and a live gold price, a markets dashboard with an RSI heatmap, a risk calculator and a glossary. It looks like a crisp white Swiss-style site with black type and a red accent. Also known as a trading course, trading academy or investing school.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
@@ -243,28 +243,79 @@ header .wrap{position:relative}
  input,select,textarea{font-size:16px!important}
 }
 </style>
+<link rel="stylesheet" href="ds/phase1.css">
+<script>(()=>{let t=null;try{t=localStorage.getItem("rig-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
-<header><div class="wrap">
-<a class="logo" href="#home">Ri<b>G</b> Investors</a>
-<button class="menubtn" type="button" aria-expanded="false" aria-controls="sitenav" onclick="const o=document.body.classList.toggle('menu-open');this.setAttribute('aria-expanded',o)">☰ Menu</button>
-<nav class="scroll" id="sitenav" aria-label="Sections">
-<a href="#chartogram">Chartogram</a><a href="#markets">Markets</a><a href="#news">News</a><a href="#education">Education</a><a href="#journal">Journal</a><a href="#tools">Calculator</a><a href="#glossary">Glossary</a><a href="#about">About</a><a href="#signup" class="navcta">Sign up</a>
+<header class="rig"><div class="hbar">
+<a class="brand" href="#home" aria-label="RiG Investors home">
+<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1E293B"/><path d="M8 22l6-6 4 4 7-9" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 11h4v4" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span><b>RiG Investors</b><small>Research · Intelligence · Growth</small></span>
+</a>
+<nav class="mainnav" id="sitenav" aria-label="Main">
+<div class="it" data-secs="home"><a href="#home">Home</a></div>
+<div class="it" data-secs="news"><button type="button" aria-expanded="false" aria-haspopup="true">Research<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+ <div class="dd" role="menu">
+ <a href="#nw-brief" role="menuitem"><i>N</i><b>News &amp; market intelligence</b><span>Live headlines for the USA, Sweden and India, with tone and themes</span></a>
+ <a href="#nw-calendar" role="menuitem"><i>C</i><b>Earnings &amp; central-bank calendar</b><span>Quarterly reports, Fed and Riksbank decisions</span></a>
+ </div></div>
+<div class="it" data-secs="markets"><a href="#markets">Markets</a></div>
+<div class="it" data-secs="chartogram"><a href="#chartogram">Chartogram</a></div>
+<div class="it" data-secs="education"><button type="button" aria-expanded="false" aria-haspopup="true">Academy<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+ <div class="dd" role="menu">
+ <a href="#education" role="menuitem"><i>★</i><b>All courses</b><span>The seven-course program, in order, with grades and certificates</span></a>
+ <hr>
+ <a href="#edu-course/mk" role="menuitem"><i>1</i><b>How Markets Work</b><span>Start here</span></a>
+ <a href="#edu-course/iv" role="menuitem"><i>2</i><b>Investing Fundamentals</b><span>Compounding, diversification, valuation</span></a>
+ <a href="#edu-course/mc" role="menuitem"><i>3</i><b>Macro and the Economy</b><span>Rates, inflation, the cycle</span></a>
+ <a href="#edu-course/ta" role="menuitem"><i>4</i><b>Technical Analysis</b><span>Trend, levels, indicators</span></a>
+ <a href="#edu-course/pa" role="menuitem"><i>5</i><b>Price Action Trading</b><span>Bars, patterns, strategy</span></a>
+ <a href="#edu-course/rtt" role="menuitem"><i>6</i><b>Read, Test, Trade</b><span>The core method</span></a>
+ <a href="#edu-course/tri" role="menuitem"><i>7</i><b>Triangle Theory</b><span>Specialist course</span></a>
+ </div></div>
+<div class="it" data-secs="journal"><a href="#journal">Portfolio</a></div>
+<div class="it" data-secs="tools glossary"><button type="button" aria-expanded="false" aria-haspopup="true">Tools<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+ <div class="dd" role="menu">
+ <a href="#tools" role="menuitem"><i>%</i><b>Position size &amp; risk calculator</b><span>Size every trade from its stop</span></a>
+ <a href="#glossary" role="menuitem"><i>Aa</i><b>Glossary, formulas &amp; books</b><span>Terms and the reading list behind the courses</span></a>
+ </div></div>
 </nav>
+<div class="hdr-right">
+<button class="gsearch" type="button" id="gs-open" aria-label="Search the site (Ctrl+K)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search stocks, courses…</span><kbd>Ctrl K</kbd></button>
+<button class="icbtn" type="button" id="theme-btn" aria-label="Switch to dark mode" title="Light / dark mode"><svg viewBox="0 0 20 20" aria-hidden="true" class="i-moon"><path d="M16.5 12.3A7 7 0 017.7 3.5a7 7 0 108.8 8.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="i-sun" hidden><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+<a class="btn primary hdr-cta" href="#signup">Register</a>
+<div class="it acct"><button class="icbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Account menu"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 17.5c1.2-3 3.6-4.5 6.5-4.5s5.3 1.5 6.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+ <div class="dd" role="menu">
+ <a href="#journal" role="menuitem"><i>▤</i><b>My portfolio &amp; journal</b><span>Your private trades, reviews and stats</span></a>
+ <a href="#education" role="menuitem"><i>✓</i><b>My learning progress</b><span>Courses, grades and certificates</span></a>
+ <hr>
+ <a href="#signup" role="menuitem"><i>+</i><b>Register for updates</b><span>New courses and research by email</span></a>
+ <a href="#about" role="menuitem"><i>i</i><b>About RiG Investors</b><span>Who we are and how we work</span></a>
+ </div></div>
+<button class="icbtn burger" type="button" aria-expanded="false" aria-controls="sitenav" aria-label="Open menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</div>
 </div></header>
+
+<div class="modal-bg" id="gs" aria-hidden="true">
+<div class="modal" role="dialog" aria-modal="true" aria-label="Search RiG Investors">
+<div class="q"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+<input id="gs-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search companies, tickers, courses, tools or terms…" aria-label="Search" aria-controls="gs-res" role="combobox" aria-expanded="true"><kbd>Esc</kbd></div>
+<ul class="sres" id="gs-res" role="listbox"></ul>
+<div class="foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div>
+</div></div>
 
 <section class="band black" id="home"><div class="wrap">
 <div class="hero">
 <div>
 <h1>Trade with a plan.</h1>
 <p class="lead">Read the market, prove your edge and trade with discipline. A seven-course Education program, taken in order from how markets work to <em>Read, Test, Trade</em> and <em>Triangle Theory</em>, with real daily charts for 69 stocks, forex, gold, indices and crypto, and the Chartogram trading dashboard.</p>
-<div class="cta"><a class="btn main" href="#education">Explore Education</a><a class="btn" href="#chartogram">Open Chartogram</a></div>
+<div class="cta"><a class="btn main" href="#education">Explore the Academy</a><a class="btn" href="#chartogram">Open Chartogram</a></div>
 </div>
 <figure class="chart">
 <svg viewBox="0 0 600 340" role="img" aria-label="Candlestick chart of an uptrend with higher highs, higher lows and a break of structure marked">
-<line x1="20" y1="188" x2="430" y2="188" stroke="#2997ff" stroke-width="2" stroke-dasharray="6 6"/>
+<line x1="20" y1="188" x2="430" y2="188" stroke="#10B981" stroke-width="2" stroke-dasharray="6 6"/>
 <text class="lab" x="300" y="182">BOS</text>
 <line x1="470" y1="190" x2="590" y2="190" stroke="#a1a1a6" stroke-width="1.5" stroke-dasharray="3 5"/>
 <text class="lab2" x="490" y="208">invalidation</text>
@@ -318,9 +369,9 @@ header .wrap{position:relative}
 </div>
 </div></section>
 
-<section class="band black" id="chartogram" style="padding:12px max(1.5vw,8px) 24px">
-<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin:4px 4px 12px">
-<h2 style="font-size:clamp(24px,3vw,34px);margin:0">Chartogram</h2>
+<section class="band black frame" id="chartogram">
+<div class="sechead">
+<h2>Chartogram</h2>
 <p class="note" style="margin:0">Trading dashboard with real daily prices for stocks, forex, gold, indices and crypto. <a href="chartogram/index.html">Open it on its own page</a> for the most room.</p>
 </div>
 <iframe data-src="chartogram/index.html" title="Chartogram trading dashboard" style="display:block;width:100%;height:calc(100vh - 150px);min-height:640px;border:1px solid #232a36;border-radius:14px;background:#0b0e14"></iframe>
@@ -351,25 +402,25 @@ header .wrap{position:relative}
 <p class="note" style="margin-top:18px" id="mk-src">Source: the "Top 20 S&amp;P 500 Signals (live)" Google Sheet (Data, HistOHLCV and Markets tabs), daily prices from Google Finance. Forex, crypto and indices have daily closes only. Google Finance has no spot gold or silver, so the gold and silver ETFs GLD and SLV stand in for them. RSI is 14-period (Wilder). Weekly RSI uses each week's last close, so the current week is still forming. SMA 200 is the 200-day simple average of closes. Volume ratio is the last session's volume over the average of the 20 before it, and is available for all stocks and the metal ETFs; forex, crypto and indices have no volume data. A technical screen, not financial advice.</p>
 </div></section>
 
-<section class="band black" id="education" style="padding:12px max(1.5vw,8px) 24px">
-<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin:4px 4px 12px">
-<h2 style="font-size:clamp(24px,3vw,34px);margin:0">Education</h2>
+<section class="band black frame" id="education">
+<div class="sechead">
+<h2>Academy</h2>
 <p class="note" style="margin:0">Seven courses in order, from how markets work to a tested trading method. <a href="chartogram/edu.html">Open on its own page</a></p>
 </div>
 <iframe id="edufr" data-src="chartogram/edu.html" title="RiG Education: Trading and Investing Program" style="display:block;width:100%;height:calc(100vh - 90px);min-height:640px;border:0;border-radius:14px;background:#fff"></iframe>
 </section>
 
-<section class="band black" id="news" style="padding:12px max(1.5vw,8px) 24px">
-<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin:4px 4px 12px">
-<h2 style="font-size:clamp(24px,3vw,34px);margin:0">News &amp; Calendar</h2>
+<section class="band black frame" id="news">
+<div class="sechead">
+<h2>Research: News &amp; Calendar</h2>
 <p class="note" style="margin:0">Market headlines with a plain-language reading, quarterly report dates and central-bank decisions. <a href="chartogram/news.html">Open on its own page</a></p>
 </div>
 <iframe id="newsfr" data-src="chartogram/news.html" title="RiG Investors market news and calendar" style="display:block;width:100%;height:calc(100vh - 90px);min-height:640px;border:0;border-radius:14px;background:#faf6ec"></iframe>
 </section>
 
-<section class="band black" id="journal" style="padding:12px max(1.5vw,8px) 24px">
-<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin:4px 4px 12px">
-<h2 style="font-size:clamp(24px,3vw,34px);margin:0">Trading Journal</h2>
+<section class="band black frame" id="journal">
+<div class="sechead">
+<h2>Portfolio: Trading Journal</h2>
 <p class="note" style="margin:0">Your private trading notebook: every trade, daily pages, weekly reviews and statistics. <a href="chartogram/journal.html">Open on its own page</a></p>
 </div>
 <iframe id="journalfr" data-src="chartogram/journal.html" title="RiG Investors Trading Journal" style="display:block;width:100%;height:calc(100vh - 90px);min-height:640px;border:0;border-radius:14px;background:#f7f3ea"></iframe>
@@ -398,7 +449,7 @@ header .wrap{position:relative}
 </div></section>
 
 <section class="band alt" id="signup"><div class="wrap">
-<h2>Sign up</h2>
+<h2>Register</h2>
 <p class="lead">Join RiG Investors to hear about new courses, classes and updates. It's free.</p>
 <div class="signup">
 <form class="sform" id="su" novalidate>
@@ -508,9 +559,15 @@ header .wrap{position:relative}
 </div>
 </div></section>
 
-<footer class="band" style="padding-block:40px"><div class="wrap">
-<a class="logo" href="#home">Ri<b>G</b> Investors</a>
-<p>Education only, not financial advice. Trading carries a high risk of loss. Past or backtested results do not guarantee future results.</p>
+<footer class="band rigfoot"><div class="wrap">
+<div class="fcols">
+<div><a class="logo" href="#home">RiG Investors</a><p>Research · Intelligence · Growth. Independent investment research, financial education and market analytics.</p></div>
+<div><h4>Research</h4><a href="#nw-news">Market news</a><a href="#nw-calendar">Earnings calendar</a><a href="#nw-banks">Central banks</a><a href="#markets">Markets</a></div>
+<div><h4>Learn</h4><a href="#education">Academy</a><a href="#edu-course/mk">Start with Course 1</a><a href="#glossary">Glossary</a></div>
+<div><h4>Tools</h4><a href="#chartogram">Chartogram</a><a href="#tools">Risk calculator</a><a href="#journal">Trading Journal</a></div>
+<div><h4>Company</h4><a href="#about">About</a><a href="#signup">Register</a></div>
+</div>
+<p class="fine">Education and research only, not financial advice. Investing and trading carry a risk of loss. Past or backtested results do not guarantee future results. Market data can be delayed; check prices with your broker before you trade.</p>
 </div></footer>
 
 <script>
@@ -656,8 +713,10 @@ fetch('markets.json').then(r=>r.json()).then(j=>{D=j;all()}).catch(()=>{$('mk-le
 </script>
 <script>
 {
-const order=['home','chartogram','markets','news','education','journal','tools','glossary','about','signup'];
-const names={home:'Home',chartogram:'Chartogram',markets:'Markets',news:'News & Calendar',education:'Education',journal:'Trading Journal',tools:'Risk calculator',glossary:'Glossary and books',about:'About',signup:'Sign up'};
+const order=['home','news','markets','chartogram','education','journal','tools','glossary','about','signup'];
+const names={home:'Home',chartogram:'Chartogram',markets:'Markets',news:'Research',education:'Academy',journal:'Portfolio',tools:'Risk calculator',glossary:'Glossary',about:'About',signup:'Register'};
+const crumbs={news:[['Research'],['News & Calendar']],markets:[['Markets'],['RSI heatmap']],chartogram:[['Chartogram']],education:[['Academy']],journal:[['Portfolio'],['Trading Journal']],tools:[['Tools'],['Risk calculator']],glossary:[['Tools'],['Glossary and books']],about:[['About']],signup:[['Register']]};
+for(const [id,c] of Object.entries(crumbs)){const s=document.getElementById(id);if(!s)continue;const n=document.createElement('nav');n.className='crumbs';n.setAttribute('aria-label','Breadcrumb');n.innerHTML='<a href="#home">Home</a>'+c.map((x,i)=>'<i aria-hidden="true">/</i>'+(i===c.length-1?'<span aria-current="page">'+x[0]+'</span>':'<span>'+x[0]+'</span>')).join('');const host=s.querySelector(':scope > .wrap')||s;const first=host===s?s.querySelector(':scope > .sechead'):host.firstElementChild;host.insertBefore(n,first);if(host===s)n.style.margin='0 4px 8px'}
 const secs=order.map(id=>document.getElementById(id));
 for(const s of secs.slice(1)){const i=order.indexOf(s.id),p=order[i-1],n=order[i+1];const d=document.createElement('div');d.className='wrap';d.innerHTML=`<div class="pager"><a href="#${p}">← ${names[p]}</a>${n?`<a href="#${n}">${names[n]} →</a>`:''}</div>`;s.appendChild(d)}
 const eduHash=id=>{let m;
@@ -668,12 +727,11 @@ const eduHash=id=>{let m;
  if(m=id.match(/^learn-(mk|mc|ta|pa|iv)$/))return 'course/'+m[1];
  if(m=id.match(/^learn-((mk|mc|ta|pa|iv)-\d+)$/))return m[1];
  return null};
-const show=()=>{const id=location.hash.slice(1)||'home';const eh=eduHash(id);const jm=id.match(/^jr-(.+)$/);const jh=jm?jm[1]:null;
- const t=eh!==null?document.getElementById('education'):jh!==null?document.getElementById('journal'):document.getElementById(id);const sec=(t&&t.closest('section.band[id]'))||secs[0];
+const show=()=>{const id=decodeURIComponent(location.hash.slice(1))||'home';const eh=eduHash(id);const jm=id.match(/^jr-(.+)$/);const nm=id.match(/^nw-(.+)$/);const cm=id.match(/^chart-(.+)$/);
+ const jh=jm?jm[1]:nm?nm[1]:cm?'s='+encodeURIComponent(cm[1]):null;
+ const t=eh!==null?document.getElementById('education'):jm?document.getElementById('journal'):nm?document.getElementById('news'):cm?document.getElementById('chartogram'):document.getElementById(id);const sec=(t&&t.closest('section.band[id]'))||secs[0];
  for(const s of secs)s.hidden=s!==sec;
- for(const a of document.querySelectorAll('nav a'))a.removeAttribute('aria-current');
- for(const a of document.querySelectorAll('nav a'))if(a.getAttribute('href')==='#'+sec.id)a.setAttribute('aria-current','page');
- document.body.classList.remove('menu-open');const mb=document.querySelector('.menubtn');if(mb)mb.setAttribute('aria-expanded','false');
+ for(const it of document.querySelectorAll('.mainnav > .it')){const on=(it.dataset.secs||'').split(' ').includes(sec.id);it.classList.toggle('cur',on);const a=it.querySelector(':scope > a, :scope > button');if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  const fr=sec.querySelector('iframe[data-src]');const inner=eh!==null?eh:jh;
  if(fr){
   // Pages inside the frame are driven by the site's address (#edu-..., #jr-...), so Back and Forward work.
@@ -742,5 +800,6 @@ addEventListener('hashchange',show);show();
  }
 })();
 </script>
+<script src="ds/site.js"></script>
 </body>
 </html>
