@@ -153,6 +153,12 @@ def stage_news(tmp):
         new['raw']['news'] = old_news
         new['newsFrom'] = old.get('newsFrom') or old.get('asof')
         note += '; headlines kept from ' + str(new['newsFrom'])
+    dated = lambda e: sum(1 for r in (e or [])[1:] if len(r) > 4 and r[4])
+    old_earn = (old.get('raw') or {}).get('earnings') or []
+    if dated(new['raw']['earnings']) < dated(old_earn):  # report-date formulas not loaded: keep the earlier dates
+        new['raw']['earnings'] = old_earn
+        new['earningsFrom'] = old.get('earningsFrom') or old.get('asof')
+        note += '; report dates kept from ' + str(new['earningsFrom'])
     if complete_dates(new['raw']['macro']) < complete_dates(old_macro):
         new['raw']['macro'] = old_macro
         new['macroFrom'] = old.get('macroFrom') or old.get('asof')

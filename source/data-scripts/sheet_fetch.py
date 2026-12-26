@@ -11,7 +11,7 @@ import csv, io, re, time, urllib.request, urllib.error
 SHEET_ID = '1hjo5mjIxOV5JFsRx2A0Vgww3Pao6o_mOswtXhDwpaqg'
 GIDS = {  # tab name -> gid (from the sheet's metadata)
     'Top 20': 0, 'Data': 2, 'Hist': 12, 'Markets': 738244780, 'HistOHLCV': 1903608691,
-    'GoldLive': 24425077, 'Live': 1377440290, 'News': 803875361, 'Earnings': 1425706217, 'Macro': 975720347,
+    'GoldLive': 24425077, 'Live': 1377440290, 'News': 803875361, 'Earnings': 407750840, 'Macro': 975720347,
 }
 UA = 'RiG Investors data pipeline (github.com/Money2053/RiG-investors)'
 
