@@ -1,5 +1,5 @@
-// Hand-computed checks for the volume profile. Run: node --experimental-strip-types source/app/src/lib/volumeProfile.check.ts
-import { volumeProfile } from './volumeProfile.ts'
+// Hand-computed checks for the volume profile. Run: node --experimental-strip-types source/app/checks/volumeProfile.check.ts
+import { volumeProfile } from '../src/lib/volumeProfile.ts'
 const c = (o:number,h:number,l:number,cl:number,v:number)=>({time:0,open:o,high:h,low:l,close:cl,volume:v})
 let fail=0; const eq=(a:number,b:number,m:string)=>{ if(Math.abs(a-b)>1e-9){fail++;console.log('FAIL',m,a,b)} else console.log('ok',m,a) }
 // Hand example: range 10..14, 4 rows of 1.0

@@ -37,6 +37,7 @@ export default function App() {
   useEffect(() => { try { if (!localStorage.getItem('chartogram-v2:plan-hidden')) { localStorage.setItem('chartogram-v2:plan-hidden', '1'); setPlan(p => ({ ...p, show: false })) } } catch { /* storage blocked */ } }, []) // eslint-disable-line react-hooks/exhaustive-deps
   const [drawMap, setDrawMap] = usePersisted<Record<string, Drawing[]>>('drawings', {}, false)
   const [tool, setTool] = useState<DrawTool>('none')
+  const [fitBars, setFitBars] = useState(160)
   const [levelMap, setLevelMap] = useState<Record<string, SheetLevels>>({})
   useEffect(() => { loadLevels().then(setLevelMap) }, [])
   const levels = levelMap[symbol] ?? null
@@ -70,7 +71,9 @@ export default function App() {
   // The site can open a symbol: chartogram/index.html#s=AAPL (used by the site's global search)
   useEffect(() => {
     if (!ready) return
-    const f = () => { const m = location.hash.match(/(?:^#|&)s=([^&]+)/); if (!m) return; const s = decodeURIComponent(m[1]).toUpperCase(); if (CATALOG.some(c => c.symbol === s) && provider.isReal(s)) pick(s) }
+    const f = () => { const m = location.hash.match(/(?:^#|&)s=([^&]+)/); if (!m) return; const s = decodeURIComponent(m[1]).toUpperCase(); if (CATALOG.some(c => c.symbol === s) && provider.isReal(s)) pick(s)
+      // #s=SYM&lv=1 (from the site's Support & resistance page): daily chart, about one year on screen, sheet levels on
+      if (/(?:^#|&)lv=1/.test(location.hash)) { setTf('1D'); setFitBars(260); setInd(i => ({ ...i, levels: true })) } }
     f(); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f)
   }, [ready]) // eslint-disable-line react-hooks/exhaustive-deps
   // Saved watchlists and symbols from older versions may name simulated markets: map or drop them.
@@ -144,7 +147,7 @@ export default function App() {
         <div className="min-h-0 flex-1 overflow-y-auto">
           <div className="relative h-[56vh] min-h-[300px] border-b border-line">
             {candles.length && ready ? (
-              <Chart candles={candles} info={info} tf={tf} chartType={chartType} levels={levels} ind={ind} st={st} settings={settings} structure={structure}
+              <Chart candles={candles} info={info} tf={tf} chartType={chartType} levels={levels} fitBars={fitBars} ind={ind} st={st} settings={settings} structure={structure}
                 drawings={drawings} tool={tool} onAddDrawing={d => setDrawings(l => [...l, d])} onErase={id => setDrawings(l => l.filter(x => x.id !== id))}
                 onToolDone={() => setTool('none')} plan={plan} />
             ) : <div className="p-4 text-mute">{!ready ? 'Loading real price data…' : histDone && !candles.length ? provider.emptyNote(symbol, tf) : 'Loading chart…'}</div>}
@@ -170,7 +173,7 @@ export default function App() {
         <main className="flex min-h-0 flex-col">
           <div className="relative min-h-[260px] flex-1">
             {candles.length && ready ? (
-              <Chart candles={candles} info={info} tf={tf} chartType={chartType} levels={levels} ind={ind} st={st} settings={settings} structure={structure}
+              <Chart candles={candles} info={info} tf={tf} chartType={chartType} levels={levels} fitBars={fitBars} ind={ind} st={st} settings={settings} structure={structure}
                 drawings={drawings} tool={tool} onAddDrawing={d => setDrawings(l => [...l, d])} onErase={id => setDrawings(l => l.filter(x => x.id !== id))}
                 onToolDone={() => setTool('none')} plan={plan} />
             ) : <div className="p-4 text-mute">{!ready ? 'Loading real price data…' : histDone && !candles.length ? provider.emptyNote(symbol, tf) : 'Loading chart…'}</div>}

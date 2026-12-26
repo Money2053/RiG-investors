@@ -21,6 +21,7 @@ interface Props {
   drawings: Drawing[]; tool: DrawTool; onAddDrawing: (d: Drawing) => void; onErase: (id: string) => void; onToolDone: () => void
   plan: RiskPlan; onCrosshair?: (c: Candle | null) => void
   levels?: SheetLevels | null
+  fitBars?: number
 }
 
 const T = (t: number) => t as Time
@@ -35,7 +36,7 @@ export default function Chart(p: Props) {
   const extra = useRef<ISeriesApi<SeriesType>[]>([])
   const planLines = useRef<IPriceLine[]>([])
   const indKey = useRef('')
-  const lastLen = useRef(0); const lastFirst = useRef(0); const lastType = useRef<ChartType | null>(null)
+  const lastLen = useRef(0); const lastFirst = useRef(0); const lastKey = useRef(''); const lastCandles = useRef<Candle[]>([]); const lastType = useRef<ChartType | null>(null)
   const pending = useRef<Point | null>(null)
   const mouse = useRef<{ x: number; y: number } | null>(null)
   const downAt = useRef<{ x: number; y: number } | null>(null)
@@ -90,7 +91,7 @@ export default function Chart(p: Props) {
       if (!empty) {
         const panes = ch.panes(); const extraH = Math.min(110, Math.floor(el.clientHeight * 0.2))
         for (let k = 1; k < panes.length; k++) panes[k].setHeight(extraH)
-        if (wasEmpty) { const n = props.current.candles.length; if (n) ch.timeScale().setVisibleLogicalRange({ from: n - 160, to: n + 10 }) }
+        if (wasEmpty) { const n = props.current.candles.length; if (n) ch.timeScale().setVisibleLogicalRange({ from: n - (props.current.fitBars ?? 160), to: n + 10 }) }
       }
       wasEmpty = empty; redraw()
     })
@@ -123,13 +124,26 @@ export default function Chart(p: Props) {
       lastType.current = p.chartType
     }
     const rows = p.chartType === 'line' ? d.map(c => ({ time: T(c.time), value: c.close })) : d.map(c => ({ time: T(c.time), open: c.open, high: c.high, low: c.low, close: c.close }))
-    const incremental = !fresh && d.length >= lastLen.current && d.length - lastLen.current <= 1 && d[0].time === lastFirst.current
+    // a new symbol or timeframe always replaces all bars (two symbols can share the same first date and length)
+    const dataKey = p.info.symbol + '|' + p.tf
+    // incremental only when the older bars are the very same objects as last time (a live tick or one new bar)
+    const prevD = lastCandles.current, j = Math.min(d.length, prevD.length) - 2
+    const incremental = !fresh && dataKey === lastKey.current && d.length >= prevD.length && d.length - prevD.length <= 1 && j >= 0 && d[j] === prevD[j] && d[0] === prevD[0]
     if (incremental) main.current!.update(rows[rows.length - 1] as any)
     else { main.current!.setData(rows as any); main.current!.applyOptions({ priceFormat: fmt }); if (d.length !== lastLen.current || d[0].time !== lastFirst.current) ch.timeScale().scrollToRealTime() }
-    if (!incremental && (lastFirst.current !== d[0].time)) { const n = d.length; ch.timeScale().setVisibleLogicalRange({ from: n - 160, to: n + 10 }) }
-    lastLen.current = d.length; lastFirst.current = d[0].time
+    if (!incremental && (lastFirst.current !== d[0].time || dataKey !== lastKey.current)) { const n = d.length; ch.timeScale().setVisibleLogicalRange({ from: n - (p.fitBars ?? 160), to: n + 10 }) }
+    lastLen.current = d.length; lastFirst.current = d[0].time; lastKey.current = dataKey; lastCandles.current = d
     redrawSoon()
-  }, [p.candles, p.chartType, p.info])
+  }, [p.candles, p.chartType, p.info, p.tf])
+
+  // ---------- keep the sheet levels inside the price scale so every line and number is on screen ----------
+  useEffect(() => {
+    const s = main.current; if (!s) return
+    const on = p.ind.levels && p.levels
+    const vals = on ? (['short', 'mid', 'long'] as const).flatMap(k => [p.levels!.terms[k].support, p.levels!.terms[k].resistance]).filter((v): v is number => v != null) : []
+    s.applyOptions({ autoscaleInfoProvider: (orig: () => any) => { const r = orig(); if (!r || !vals.length) return r; return { ...r, priceRange: { minValue: Math.min(r.priceRange.minValue, ...vals) * 0.99, maxValue: Math.max(r.priceRange.maxValue, ...vals) * 1.01 } } } } as any)
+    redrawSoon()
+  }, [p.levels, p.ind.levels, p.chartType, p.candles.length > 0])
 
   // ---------- indicators ----------
   useEffect(() => {

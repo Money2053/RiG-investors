@@ -390,14 +390,41 @@
         const x = v => ((v - lo) / span * 100).toFixed(1)
         return `<div class="lv-bar" aria-hidden="true"><i class="lv-z lv-zb" style="left:${x(t.support)}%;width:${(t.support * 0.02 / span * 100).toFixed(1)}%"></i><i class="lv-z lv-zs" style="left:${(x(t.resistance) - t.resistance * 0.02 / span * 100).toFixed(1)}%;width:${(t.resistance * 0.02 / span * 100).toFixed(1)}%"></i><i class="lv-tk" style="left:${x(t.support)}%"></i><i class="lv-tk" style="left:${x(t.resistance)}%"></i><b style="left:${x(t.price)}%"></b></div>`
       }
+      // 1-year daily close chart with the sheet levels drawn on it (exact values, labelled on the right)
+      const miniChart = s => {
+        const x = mk[s.sym], rows = (x?.d || []).filter(r => r[1] != null).slice(-252)
+        const W = 340, Hh = 210, L = 4, R = 106, T = 8, B = 20, pw = W - L - R, ph = Hh - T - B
+        const lv = []
+        for (const k of ['short', 'mid', 'long']) { const t = s.terms[k]; if (t.support != null) lv.push({ k, v: t.support, buy: true }); if (t.resistance != null) lv.push({ k, v: t.resistance, buy: false }) }
+        const vals = [...rows.map(r => r[1]), ...lv.map(l => l.v), ...(s.price != null ? [s.price] : [])]
+        if (!vals.length) return ''
+        let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.06 || hi * 0.02; lo -= pad; hi += pad
+        const Y = v => T + (hi - v) / (hi - lo) * ph, X = i => L + (rows.length > 1 ? i / (rows.length - 1) : 1) * pw
+        const dash = { short: '', mid: '5 3', long: '1.5 3' }, TL = { short: 'Short', mid: 'Mid', long: 'Long' }
+        // merge identical levels (e.g. short and mid support the same), then spread labels so they don't overlap
+        const merged = []
+        for (const l of lv) { const m = merged.find(o => o.v === l.v && o.buy === l.buy); if (m) m.ks.push(l.k); else merged.push({ ...l, ks: [l.k] }) }
+        merged.sort((a, b) => Y(a.v) - Y(b.v)); let last = -99
+        for (const m of merged) { m.ly = Math.max(Y(m.v) + 3.5, last + 12); last = m.ly }
+        const over = merged.at(-1) ? merged.at(-1).ly - (Hh - B + 2) : 0
+        if (over > 0) { let nxt = Hh - B + 2; for (let i = merged.length - 1; i >= 0; i--) { merged[i].ly = Math.min(merged[i].ly, nxt); nxt = merged[i].ly - 12 } }
+        const zones = lv.map(l => { const y1 = Y(l.buy ? l.v * 1.02 : l.v), y2 = Y(l.buy ? l.v : l.v * 0.98); return `<rect x="${L}" y="${Math.min(y1, y2).toFixed(1)}" width="${pw}" height="${Math.abs(y2 - y1).toFixed(1)}" fill="${l.buy ? '#22a05a' : '#d64030'}" opacity=".08"/>` }).join('')
+        const lines = lv.map(l => `<line x1="${L}" x2="${L + pw}" y1="${Y(l.v).toFixed(1)}" y2="${Y(l.v).toFixed(1)}" stroke="${l.buy ? '#22a05a' : '#d64030'}" stroke-width="${l.k === 'short' ? 1.4 : 1}" ${dash[l.k] ? `stroke-dasharray="${dash[l.k]}"` : ''}/>`).join('')
+        const labels = merged.map(m => `<line x1="${L + pw}" x2="${L + pw + 4}" y1="${Y(m.v).toFixed(1)}" y2="${(m.ly - 3.5).toFixed(1)}" stroke="${m.buy ? '#22a05a' : '#d64030'}" stroke-width=".8"/><text x="${L + pw + 6}" y="${m.ly.toFixed(1)}" fill="${m.buy ? '#22a05a' : '#d64030'}">${m.ks.length === 3 ? 'All' : m.ks.map(k => TL[k]).join('+')} ${m.buy ? 'S' : 'R'} ${p2(m.v)}</text>`).join('')
+        const path = rows.length > 1 ? `<path d="${rows.map((r, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(r[1]).toFixed(1)).join('')}" fill="none" stroke="currentColor" stroke-width="1.3"/>` : ''
+        const lastP = rows.length ? rows.at(-1)[1] : s.price
+        const dot = rows.length ? `<circle cx="${X(rows.length - 1).toFixed(1)}" cy="${Y(lastP).toFixed(1)}" r="3" fill="currentColor"/>` : ''
+        const ax = rows.length ? `<text x="${L}" y="${Hh - 5}" class="ax">${fdate(rows[0][0], { month: 'short', year: 'numeric' })}</text><text x="${L + pw}" y="${Hh - 5}" class="ax" text-anchor="end">${fdate(rows.at(-1)[0], { day: 'numeric', month: 'short' })} · close ${p2(lastP)}</text>` : `<text x="${L + pw / 2}" y="${T + ph / 2}" class="ax" text-anchor="middle">Price history not loaded yet: levels only</text>`
+        return `<a class="lv-chart" href="chartogram/index.html#s=${encodeURIComponent(s.sym)}&lv=1" aria-label="Open the full-screen chart of ${esc(s.name)} with these levels"><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(s.name)}: one-year daily closes with support and resistance levels">${zones}${lines}${path}${dot}${labels}${ax}</svg><span class="lv-open">Open full-screen chart ↗</span></a>`
+      }
       const rsiCls = v => v == null ? '' : v < 30 ? ' lo' : v > 70 ? ' hi' : ''
       const card = s => {
-        const k = tech(s.sym), chart = H('/tools/chartogram/' + C.slug(s.sym)), co = mk[s.sym] ? `<a href="${coHref(s.sym)}">Company page</a> · ` : ''
+        const k = tech(s.sym), chart = 'chartogram/index.html#s=' + encodeURIComponent(s.sym) + '&lv=1', co = mk[s.sym] ? `<a href="${coHref(s.sym)}">Company page</a> · ` : ''
         return `<article class="lv-card" id="lv-c-${C.slug(s.sym)}" data-sig="${Object.values(s.terms).map(t => SIG[t.signal]).join(' ')}">
 <header><div><h3>${esc(s.name)}</h3><span class="lv-tk-n">${esc(s.ticker)}</span></div><div class="lv-px"><b>${p2(s.price)}</b><small>latest price</small></div></header>
-<div class="lv-terms">${Object.entries(s.terms).map(([key, t]) => `<div class="lv-term"><div class="lv-th"><span>${TERM[key]}</span>${badge(t.signal)}</div>${bar(t)}<dl><div><dt>Support</dt><dd>${p2(t.support)}</dd></div><div><dt>Resistance</dt><dd>${p2(t.resistance)}</dd></div><div><dt>To support</dt><dd>${pc(t.supportToPrice)}</dd></div><div><dt>To resistance</dt><dd>${pc(t.toResistance)}</dd></div><div><dt>Trend</dt><dd>${esc(t.trend || '–')}</dd></div></dl></div>`).join('')}</div>
+${miniChart(s)}<div class="lv-terms">${Object.entries(s.terms).map(([key, t]) => `<div class="lv-term"><div class="lv-th"><span>${TERM[key]}</span>${badge(t.signal)}</div>${bar(t)}<dl><div><dt>Support</dt><dd>${p2(t.support)}</dd></div><div><dt>Resistance</dt><dd>${p2(t.resistance)}</dd></div><div><dt>To support</dt><dd>${pc(t.supportToPrice)}</dd></div><div><dt>To resistance</dt><dd>${pc(t.toResistance)}</dd></div><div><dt>Trend</dt><dd>${esc(t.trend || '–')}</dd></div></dl></div>`).join('')}</div>
 <div class="lv-tech"><span>RSI daily <b class="${rsiCls(k?.rd)}">${k?.rd != null ? k.rd.toFixed(1) : '–'}</b></span><span>RSI weekly <b class="${rsiCls(k?.rw)}">${k?.rw != null ? k.rw.toFixed(1) : '–'}</b></span><span>Volume vs 20-day avg <b>${k?.vr != null ? k.vr.toFixed(2) + '×' : '–'}</b></span></div>
-<footer><span>Levels ${esc(s.retrieved)}${s.levelSource ? ' · ' + esc(s.levelSource) : ''}</span><span>${co}<a href="${chart}">Open chart</a></span></footer></article>`
+<footer><span>Levels ${esc(s.retrieved)}${s.levelSource ? ' · ' + esc(s.levelSource) : ''}</span><span>${co}<a href="${chart}">Full-screen chart ↗</a></span></footer></article>`
       }
       const groupHtml = g => `<section class="lv-group" id="lv-${g.id}">${sh(esc(g.name) + ` <small>(${g.stocks.length})</small>`)}<div class="lv-grid">${g.stocks.map(card).join('')}</div>${g.notes.length ? `<ul class="note lv-notes">${g.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}</section>`
       host.innerHTML = `${head('Support & resistance', 'Short, mid and long-term support and resistance for Swedish banks and the S&amp;P 500 top 20, with a buy call within 2% above support and a sell call within 2% below resistance.')}
