@@ -147,6 +147,10 @@
     const q = QJ?.quotes?.[x.t]
     if (!document.body.contains(host)) return
     const oh = OH[x.t]
+    if (!Object.keys(OH).length) {  // the daily price file did not load: say so and offer a retry instead of leaving gaps
+      host.querySelector('#cp-overview')?.insertAdjacentHTML('beforeend', `<div class="err-st" role="alert" id="fund-err"><b>Market data and technical indicators could not be loaded.</b><p>The daily price file did not arrive. Check your connection and try again.</p><button class="btn sm" type="button">Retry</button></div>`)
+      host.querySelector('#fund-err button')?.addEventListener('click', () => location.reload())
+    }
     // market data and technicals (all companies; end-of-day)
     if (oh?.rows?.length > 30) {
       const t = technicals(oh.rows), r = oh.rows, lr = r[r.length - 1], pr = r[r.length - 2]

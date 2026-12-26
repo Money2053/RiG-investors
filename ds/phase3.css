@@ -370,3 +370,38 @@ sup.dv{font-size:9px;color:var(--accent-2);margin-left:2px;cursor:help}
   .btn, button.btn, .pills button, [role=tablist] button { min-height: 40px; }
   input, select, textarea { font-size: 16px; } /* stops iPhone zooming into form fields */
 }
+
+/* ==== Design system v2 (sprint 1): one card, spacing and type scale for every page ==== */
+:root { --r-card: 14px; --pad-card: 20px; --pad-compact: 16px; --gap-grid: 14px; --sec-gap: 64px; }
+/* cards: same radius, border and padding everywhere */
+.card, .tcard, .plan-c, .acard, .scard, .side-card, .feat-course, .empty-st, .err-st { border-radius: var(--r-card); }
+.card, .tcard, .plan-c, .acard, .scard, .feat-course { padding: var(--pad-card); }
+.mcard, .ccard, .side-card { border-radius: var(--r-card); padding: var(--pad-compact); }
+.course-mini a, .pathitem { border-radius: 12px; }
+.card h3, .tcard h3, .acard h3, .scard h3, .plan-c h3, .ccard h3 { font-size: 17px; line-height: 1.3; }
+.rgrid4, .cgrid, .tgrid, .mgrid, .agrid, .sgrid { gap: var(--gap-grid); }
+/* section hierarchy: one rhythm between homepage sections, clear heading + subtitle */
+.hblock { margin-top: var(--sec-gap); }
+.sec-h { margin: 0 0 18px; }
+.sec-h .sub { margin: 4px 0 0; }
+.sub-h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; font-size: 17px; margin: 28px 0 12px; }
+.sub-h2 a { font-size: 14px; font-weight: 600; color: var(--blue); }
+/* financial figures: aligned digits, consistent weight */
+.num, td.r, th.r, .kpi b, .mcard b, .pv-kpis b { font-variant-numeric: tabular-nums; }
+.kpi b.num { font-size: 20px; }
+.lc-src, .src { font-size: 12.5px; color: var(--mute); }
+/* homepage: search inside the hero, compact tools next to the featured course */
+.h3-copy .searchwrap.big { margin: 0 0 18px; max-width: 560px; }
+.h3-copy .qhint { margin: -8px 0 20px; }
+#home-ins.agrid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ta-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-grid); align-items: start; }
+.tgrid.compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tgrid.compact .tcard { padding: var(--pad-compact); }
+.tgrid.compact .tcard p:not(.tp) { display: none; }
+.ta-grid .edu-home { grid-template-columns: minmax(0, 1fr); }
+.row-act { margin-top: 16px; }
+@media (max-width: 1020px) { .ta-grid { grid-template-columns: minmax(0, 1fr); } #home-ins.agrid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  :root { --sec-gap: 48px; --pad-card: 16px; }
+  #home-ins.agrid.three, .tgrid.compact { grid-template-columns: minmax(0, 1fr); }
+}

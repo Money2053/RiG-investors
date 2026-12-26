@@ -43,17 +43,17 @@
       $('home-feat').innerHTML = f.map(r => reportCard(r, D)).join('')
       const disc = $('home-disc'), tabs = $('home-disc-tabs')
       tabs.innerHTML = cats.map(([id, l], i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-c="${id}">${l}</button>`).join('')
-      const show = id => { const s = D.sectors.find(z => z.id === id); disc.innerHTML = s?.n ? s.list.slice().sort((a, b) => (b.k.y1 ?? 0) - (a.k.y1 ?? 0)).slice(0, 8).map(companyCard).join('') : empty('No covered companies in this category yet.', 'Coverage grows over time.'); tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.c === id))) }
+      const show = id => { const s = D.sectors.find(z => z.id === id); disc.innerHTML = s?.n ? s.list.slice().sort((a, b) => (b.k.y1 ?? 0) - (a.k.y1 ?? 0)).slice(0, 4).map(companyCard).join('') : empty('No covered companies in this category yet.', 'Coverage grows over time.'); tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.c === id))) }
       tabs.onclick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.c) }
       tabs.onkeydown = e => { if (!/Arrow(Left|Right)/.test(e.key)) return; const bs = [...tabs.querySelectorAll('button')]; const i = bs.findIndex(b => b.getAttribute('aria-selected') === 'true'); const n = bs[(i + (e.key === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length]; n.focus(); show(n.dataset.c) }
       show('tech')
-      $('home-sect').innerHTML = D.sectors.filter(s => s.id !== 'materials').slice(0, 8).map(sectorCard).join('')
-      $('home-ins').innerHTML = latestArticles(D).slice(0, 4).map(a => articleCard(a)).join('')
+      const hs = $('home-sect'); if (hs) hs.innerHTML = D.sectors.filter(s => s.id !== 'materials').slice(0, 8).map(sectorCard).join('')  // sectors live on /research/sectors
+      $('home-ins').innerHTML = latestArticles(D).slice(0, 3).map(a => articleCard(a)).join('')
     }, 'Market data', true)
     C.loadCourses().then(K => {
       const c = K.courses[0], lessons = c.modules.flatMap(m => m.items).filter(i => i.kind === 'lesson').length
       $('home-edu').innerHTML = `<a class="feat-course" href="${H('/education/courses/course/' + c.id)}"><span class="badge">Featured course · ${esc(c.level)}</span><h3>${esc(c.name)}</h3><p>${esc(c.description || c.tagline)}</p><ul>${c.outcomes.slice(0, 3).map(o => `<li>${esc(o)}</li>`).join('')}</ul><div class="fc-f"><span>${lessons} lessons · about ${c.min < 60 ? c.min + ' min' : Math.round(c.min / 60 * 10) / 10 + ' h'}</span><span class="badge acc-free">Free · open access</span></div></a>
-      <div class="course-mini">${K.courses.slice(1).map((c, i) => `<a href="${H('/education/courses/course/' + c.id)}"><span class="cm-n">${i + 2}</span><span><b>${esc(c.name)}</b><span>${esc(c.level)}</span></span></a>`).join('')}</div>`
+      <div class="course-mini">${K.courses.slice(1, 4).map((c, i) => `<a href="${H('/education/courses/course/' + c.id)}"><span class="cm-n">${i + 2}</span><span><b>${esc(c.name)}</b><span>${esc(c.level)}</span></span></a>`).join('')}</div>`
     }).catch(() => { $('home-edu').innerHTML = errorBox('Courses', 'home-edu-retry'); $('home-edu-retry').onclick = () => location.reload() })
   }
   function featured(D) {
@@ -197,7 +197,7 @@
         $('rr-act').innerHTML = F.filter(([k]) => st[k]).map(([k]) => `<button type="button" class="fchip" data-k="${k}">${esc(L[k](st[k]))} <span aria-hidden="true">×</span><span class="sr">Remove filter</span></button>`).join('')
         $('rr-act').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { st[b.dataset.k] = ''; st.page = 1; sync(); draw() })
         const per = 12, pg = Math.min(st.page, Math.max(1, Math.ceil(a.length / per)))
-        $('rr-g').innerHTML = a.length ? a.slice((pg - 1) * per, pg * per).map(r => reportCard(r, D)).join('') : empty(st.access === 'Premium' ? 'No premium reports have been published yet.' : 'No reports match these filters.', st.access === 'Premium' ? 'Premium research is planned. Everything published today is free.' : 'Try removing a filter.', '<button class="btn sm" type="button" id="rr-reset2">Reset filters</button>')
+        $('rr-g').innerHTML = a.length ? a.slice((pg - 1) * per, pg * per).map(r => reportCard(r, D)).join('') : empty(st.access === 'Premium' ? 'No premium reports have been published yet.' : 'No reports match these filters.', st.access === 'Premium' ? 'Premium research is planned. Everything published today is free.' : 'Try removing a filter.', '<button class="btn sm" type="button" id="rr-reset2">Reset filters</button>') + (st.access === 'Premium' ? `<div class="sub-h2" style="grid-column:1/-1">Free reports you can read now</div>${D.reports.filter(r => r.access === 'Free').slice(0, 3).map(r => reportCard(r, D)).join('')}` : '')
         $('rr-reset2') && ($('rr-reset2').onclick = reset)
         pager(a.length, pg, per, p => { st.page = p; draw(); $('rr-count').scrollIntoView() }, $('rr-p'))
       }
@@ -218,7 +218,12 @@
   function rValuation(host) {
     host.innerHTML = head('Valuation', 'How RiG Investors will value companies, and what is available today.') + `<div class="callout cw">${tag('n')} <span>No valuation figures are shown yet. Multiples such as P/E or EV/EBITDA need audited earnings, sales, book value and debt for each company, and a verified data source for them is not connected. We will not show estimated or scraped numbers.</span></div>
       <div class="grid3">${[['P/E and forward P/E', 'Price divided by trailing twelve-month earnings per share (and by consensus next-year EPS for forward P/E). Period and currency stated with every figure.'], ['Price-to-sales and price-to-book', 'Market capitalisation over trailing revenue, and over book equity from the latest balance sheet.'], ['EV/EBITDA', 'Enterprise value (market cap plus net debt) over trailing EBITDA; useful across different capital structures.'], ['Free-cash-flow yield', 'Trailing free cash flow (operating cash flow minus capex) over market capitalisation.'], ['Peer and history comparison', 'Each multiple compared with sector peers and with the company’s own 5-year range, only where data covers both.'], ['Discounted cash flow', 'Scenario-based DCF with every assumption (growth, margin, discount rate) published, labelled as analysis and opinion.']].map(([t, d]) => `<div class="card"><h3>${t}</h3><p>${d}</p><p class="status">${tag('n')}</p></div>`).join('')}</div>
-      <div class="row-act"><a class="btn primary" href="${H('/get-started')}">Get notified when valuation launches</a><a class="btn" href="${H('/about/methodology')}">Read our methodology</a></div>`
+      <div class="row-act"><a class="btn primary" href="${H('/get-started')}">Get notified when valuation launches</a><a class="btn" href="${H('/about/methodology')}">Read our methodology</a></div>
+      <section aria-labelledby="rv-h"><div class="sec-h" style="margin-top:40px"><div><h2 id="rv-h">Research these companies today</h2><p class="sub">Verified end-of-day prices, performance, trend and risk are available now for every covered company. Shown: the strongest one-year performers in each market.</p></div><a href="${H('/research/companies')}">All companies →</a></div><div class="cgrid" id="rv-co"></div></section>`
+    withData($('rv-co'), D => {
+      const top = m => D.stocks.filter(x => x.m === m && x.k.y1 != null).sort((a, b) => b.k.y1 - a.k.y1).slice(0, m === 'US' ? 4 : 2)
+      $('rv-co').innerHTML = [...top('US'), ...top('Sweden'), ...top('India')].map(companyCard).join('')
+    }, 'Company data')
   }
 
   // ================= COMPANY PAGE =================

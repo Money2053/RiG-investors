@@ -478,7 +478,7 @@ header .wrap{position:relative}
 <div class="card"><h3>Daily vs weekly RSI</h3><p class="note" style="margin-top:-6px">Top left is the classic pullback in an uptrend: short-term weak, long-term strong. Blue dots are above their 200-day average, grey dots below. Only the market you select is shown; faded dots are outside your other filters.</p><svg id="sc" height="380" role="img" aria-label="Scatter chart of daily RSI against weekly RSI for each stock"></svg></div>
 <div class="card"><h3 id="dt-title">&nbsp;</h3><p class="note" id="dt-sub" style="margin-top:-6px">&nbsp;</p><svg id="pc" height="250" role="img" aria-label="Price chart with moving averages"></svg><svg id="rc" height="120" role="img" aria-label="RSI chart"></svg></div>
 </div>
-<p class="note" style="margin-top:18px" id="mk-src">Source: the "Top 20 S&amp;P 500 Signals (live)" Google Sheet (Data, HistOHLCV and Markets tabs), daily prices from Google Finance. Forex, crypto and indices have daily closes only. Google Finance has no spot gold or silver, so the gold and silver ETFs GLD and SLV stand in for them. RSI is 14-period (Wilder). Weekly RSI uses each week's last close, so the current week is still forming. SMA 200 is the 200-day simple average of closes. Volume ratio is the last session's volume over the average of the 20 before it, and is available for all stocks and the metal ETFs; forex, crypto and indices have no volume data. A technical screen, not financial advice.</p>
+<p class="note" style="margin-top:18px" id="mk-src">Source: the "RiG Investors – public website data" Google Sheet (Data, HistOHLCV and Markets tabs), daily prices from Google Finance. Forex, crypto and indices have daily closes only. Google Finance has no spot gold or silver, so the gold and silver ETFs GLD and SLV stand in for them. RSI is 14-period (Wilder). Weekly RSI uses each week's last close, so the current week is still forming. SMA 200 is the 200-day simple average of closes. Volume ratio is the last session's volume over the average of the 20 before it, and is available for all stocks and the metal ETFs; forex, crypto and indices have no volume data. A technical screen, not financial advice.</p>
 </div></section>
 
 <section class="band black frame" id="education">
@@ -720,7 +720,7 @@ function kpis(){
  const S=D.stocks.filter(x=>st.mkt==='all'||x.m===st.mkt),n=S.length;
  const where=st.mkt==='all'?'instruments (stocks in the US, Sweden and India, plus forex, metals, indices and crypto)':{US:'US stocks',Sweden:'Swedish stocks',India:'Indian stocks',Forex:'forex pairs',Metals:'metal ETFs',Indices:'indices',Crypto:'cryptocurrencies'}[st.mkt];
  const pb=S.filter(x=>last(x.d,2)<45&&last(x.w,2)>50&&x.trend==='Above');
- $('mk-lead').textContent=`${pb.length} of ${n} ${where} are pulling back in an uptrend (daily RSI under 45, weekly RSI over 50, price above the 200-day average): ${pb.map(x=>x.t).join(', ')||'none'}. Data to ${new Date(D.asof+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}.`;
+ const asof=new Date(D.asof+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),lo40=S.filter(x=>last(x.d,2)<40).length;$('mk-lead').textContent=pb.length?`${pb.length} of ${n} ${where} are pulling back in an uptrend (daily RSI under 45, weekly RSI over 50, price above the 200-day average): ${pb.map(x=>x.t).join(', ')}. Data to ${asof}.`:`None of the ${n} ${where} is pulling back in an uptrend right now (daily RSI under 45, weekly RSI over 50, price above the 200-day average). ${lo40} ${lo40===1?'has':'have'} a daily RSI below 40. Data to ${asof}.`;
  const k=[[pb.length,'Pullbacks in an uptrend'],[S.filter(x=>last(x.d,2)<40).length,'Daily RSI below 40'],[S.filter(x=>last(x.w,2)>50).length,'Weekly RSI above 50'],[S.filter(x=>x.trend==='Above').length,'Above the 200-day average']];
  $('mk-kpis').innerHTML=k.map(([v,l])=>`<div><b>${v}</b><span>${esc(l)} (of ${n})</span></div>`).join('');
 }
@@ -729,7 +729,7 @@ function heat(){
  $('hm-cap').textContent=st.tf==='d'?'Daily RSI (14), last 30 trading days':'Weekly RSI (14), last 26 weeks';
  $('hm-empty').hidden=a.length>0;if(!a.length)$('hm-why').textContent=st.vol&&['Forex','Indices','Crypto'].includes(st.mkt)?'Forex, indices and crypto have no volume data, so the volume filter leaves nothing. Turn it off to see them.':'Try a wider RSI zone, the other trend, or All markets.';
  const hm=$('hm');hm.style.gridTemplateColumns=`92px repeat(${N},minmax(9px,1fr)) 58px 58px 74px 56px`;
- if(!a.length){hm.innerHTML='';return}
+ if(!a.length){hm.innerHTML='';st.sel=null;return}
  const dates=a[0][key].slice(-N).map(r=>r[0]);
  let h='<span></span>'+dates.map((d,i)=>`<span class="h">${i%(st.tf==='d'?6:5)===0?esc(fmtDate(d)):''}</span>`).join('')+'<span class="h v">RSI D</span><span class="h v">RSI W</span><span class="h v">SMA 200</span><span class="h v">Vol</span>';
  for(const x of a){
@@ -754,7 +754,7 @@ function scatter(){
  svg.innerHTML=g;
 }
 function detail(){
- const x=D.stocks.find(s=>s.t===st.sel);if(!x)return;
+ const x=D.stocks.find(s=>s.t===st.sel);if(!x){$('dt-title').textContent='No market selected';$('dt-sub').textContent='No market matches the current filters. Reset the filters or choose another market to see its chart.';$('pc').innerHTML='';$('rc').innerHTML='';return}
  const d=st.tf==='d',rows=d?x.d.slice(-180):x.w;
  $('dt-title').textContent=`${x.t} · ${x.n}`;
  $('dt-sub').textContent=`${d?'Daily, last 180 sessions':'Weekly, all available weeks'} · close ${last(x.d,1).toLocaleString('en-US')} ${x.cur||''} · RSI D ${last(x.d,2).toFixed(1)} / W ${last(x.w,2).toFixed(1)}${x.trend?' · '+x.trend+' SMA 200':''}`;
