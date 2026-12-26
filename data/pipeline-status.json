@@ -1,17 +1,16 @@
 {
  "stages": {
   "prices": {
-   "ok": false,
-   "message": "Data tab: more than 5% of cells are errors (Google may block historical data in exports); keeping the old files",
-   "started": "2026-12-26T12:48:47+00:00",
-   "finished": "2026-12-26T12:48:57+00:00",
-   "lastSuccess": "2026-12-26T03:32:03+00:00"
+   "ok": true,
+   "message": "96 instruments, data to 2026-12-24",
+   "started": "2026-12-26T15:52:26+00:00",
+   "finished": "2026-12-26T15:53:41+00:00"
   },
   "quotes": {
    "ok": true,
-   "message": "80 quotes",
-   "started": "2026-12-26T12:46:18+00:00",
-   "finished": "2026-12-26T12:46:29+00:00"
+   "message": "95 quotes",
+   "started": "2026-12-26T15:53:41+00:00",
+   "finished": "2026-12-26T15:53:52+00:00"
   },
   "news": {
    "ok": true,
@@ -40,6 +39,6 @@
    "finished": "2026-12-26T03:37:35+00:00"
   }
  },
- "updated": "2026-12-26T12:48:57+00:00",
+ "updated": "2026-12-26T15:53:52+00:00",
  "fundamentalsStage": "pilot"
 }
