@@ -1,28 +1,29 @@
 {
  "stages": {
   "prices": {
-   "ok": true,
-   "message": "81 instruments, data to 2026-12-24",
-   "started": "2026-12-26T03:30:48+00:00",
-   "finished": "2026-12-26T03:32:03+00:00"
+   "ok": false,
+   "message": "Data tab: more than 5% of cells are errors (Google may block historical data in exports); keeping the old files",
+   "started": "2026-12-26T12:46:07+00:00",
+   "finished": "2026-12-26T12:46:18+00:00",
+   "lastSuccess": "2026-12-26T03:32:03+00:00"
   },
   "quotes": {
    "ok": true,
-   "message": "81 quotes",
-   "started": "2026-12-26T03:32:03+00:00",
-   "finished": "2026-12-26T03:32:13+00:00"
+   "message": "80 quotes",
+   "started": "2026-12-26T12:46:18+00:00",
+   "finished": "2026-12-26T12:46:29+00:00"
   },
   "news": {
    "ok": true,
    "message": "news snapshot updated",
-   "started": "2026-12-26T03:32:13+00:00",
-   "finished": "2026-12-26T03:32:44+00:00"
+   "started": "2026-12-26T12:46:29+00:00",
+   "finished": "2026-12-26T12:47:01+00:00"
   },
   "sec": {
    "ok": false,
-   "message": "HTTP Error 403: Forbidden",
-   "started": "2026-12-26T03:32:44+00:00",
-   "finished": "2026-12-26T03:32:44+00:00",
+   "message": "SEC needs a real contact email: set the repository variable SEC_CONTACT_EMAIL in GitHub (Settings > Secrets and variables > Actions > Variables)",
+   "started": "2026-12-26T12:47:01+00:00",
+   "finished": "2026-12-26T12:47:01+00:00",
    "lastSuccess": null
   },
   "esef": {
@@ -39,6 +40,6 @@
    "finished": "2026-12-26T03:37:35+00:00"
   }
  },
- "updated": "2026-12-26T03:48:59+00:00",
+ "updated": "2026-12-26T12:47:01+00:00",
  "fundamentalsStage": "pilot"
 }
