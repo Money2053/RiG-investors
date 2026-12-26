@@ -1,0 +1,8 @@
+{
+  "stage": "pilot",
+  "pilot": {
+    "US": ["AAPL", "MSFT", "META"],
+    "Sweden": ["VOLV-B.ST", "ERIC-B.ST", "SAND.ST"]
+  },
+  "note": "Fundamentals are built for the pilot companies first so their figures can be checked against the original filings. When the check is done, change \"stage\" to \"all\" to cover every stock. Prices, quotes and news always cover every stock."
+}

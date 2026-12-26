@@ -1,0 +1,193 @@
+"""RiG Investors data pipeline: one command that refreshes every data file the website reads.
+
+    python3 source/data-scripts/update_data.py [stage ...]
+
+Stages (all by default):
+  prices  Google Sheet (Google Finance) -> data/stocks.json (daily OHLCV) and markets.json (RSI/SMA/trend)
+  quotes  Google Sheet Live tab          -> data/quotes.json (market cap, P/E, EPS, 52-week range, shares, beta)
+  news    Google Sheet News/Earnings/Macro -> data/news.json (snapshot used when the live sheet is unreachable)
+  sec     SEC EDGAR (US filings)         -> data/fundamentals/<SYM>.json
+  esef    filings.xbrl.org (Swedish ESEF annual reports) -> data/fundamentals/<SYM>.json
+
+Safety rules:
+  * A stage that fails, or returns data that looks broken, keeps the previous files untouched.
+  * Every stage records its result, source and time in data/pipeline-status.json.
+  * data/pipeline-config.json decides which companies get fundamentals: "pilot" (a few companies,
+    for checking against the original filings) or "all".
+Needs only the Python standard library and internet access; no API keys.
+"""
+import json, os, sys, shutil, tempfile, traceback, importlib.util, datetime as dt
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+DATA = os.path.join(ROOT, 'data')
+NOW = lambda: dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
+sys.path.insert(0, HERE)
+import sheet_fetch as SF  # noqa: E402
+
+
+def load_module(name):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, name + '.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def read_json(path, default=None):
+    try:
+        with open(path, encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def write_json(path, obj, compact=True):
+    tmp = path + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(',', ':') if compact else None, indent=None if compact else 1, allow_nan=False)
+    os.replace(tmp, path)
+
+
+def config():
+    c = read_json(os.path.join(DATA, 'pipeline-config.json'), {}) or {}
+    stage = c.get('stage', 'pilot')
+    pilot = c.get('pilot', {})
+    def limit(market):
+        return None if stage == 'all' else set(pilot.get(market, []))
+    return stage, limit
+
+
+def num(s):
+    s = (s or '').replace(',', '').strip()
+    if s in ('', '-', '#N/A') or s.startswith('#'):
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+# ------------------------------------------------------------------ stages
+PRICE_RANGES = {  # inputs of build_stocks.py, as documented there
+    'data': ('Data', 'A1:EJ400'), 'top': ('Top 20', 'A4:Z24'), 'hist': ('Hist', 'A1:KN400'),
+    'markets': ('Markets', 'A1:AH700'), 'ohlcv': ('HistOHLCV', 'A1:KH450'), 'gold': ('GoldLive', 'A1:B1'), 'live': ('Live', 'A1:S82'),
+}
+
+
+def stage_prices(tmp):
+    paths = {}
+    for key, (tab, rng) in PRICE_RANGES.items():
+        vals = SF.values(tab, rng)
+        if key in ('data', 'hist', 'ohlcv', 'markets') and SF.error_share(vals[2:]) > 0.05:
+            raise RuntimeError(f'{tab} tab: more than 5% of cells are errors (Google may block historical data in exports); keeping the old files')
+        paths[key] = os.path.join(tmp, key + '.json')
+        write_json(paths[key], {'values': vals})
+    bs = load_module('build_stocks')
+    out = os.path.join(tmp, 'stocks.json')
+    stocks, asof = bs.main(paths['data'], paths['top'], paths['hist'], out, paths['markets'], paths['ohlcv'], paths['gold'], paths['live'])
+    old = read_json(os.path.join(DATA, 'stocks.json'), {'stocks': [], 'asof': ''})
+    good = [s for s in stocks if len(s['rows']) >= 200]
+    if len(good) < 0.9 * len(old['stocks']):
+        raise RuntimeError(f'only {len(good)} instruments with 200+ sessions (previously {len(old["stocks"])}); keeping the old files')
+    if asof < (old.get('asof') or ''):
+        raise RuntimeError(f'new data ends {asof}, older than the current {old.get("asof")}; keeping the old files')
+    shutil.copyfile(out, os.path.join(DATA, 'stocks.json'))
+    load_module('build_markets').main(os.path.join(DATA, 'stocks.json'), os.path.join(ROOT, 'markets.json'))
+    return f'{len(stocks)} instruments, data to {asof}'
+
+
+QUOTE_FIELDS = ['price', 'closeyest', 'changepct', 'priceopen', 'high', 'low', 'volume', 'tradetime', 'datadelay', 'marketcap', 'pe', 'eps', 'high52', 'low52', 'shares', 'beta', 'currency']
+
+
+def stage_quotes(tmp):
+    vals = SF.values('Live', 'A1:S82')
+    head = vals[0][2:]
+    quotes = {}
+    for r in vals[1:]:
+        if not r or not r[0]:
+            continue
+        r = r + [''] * (19 - len(r))
+        q = {}
+        for k, cell in zip(head, r[2:]):
+            if k not in QUOTE_FIELDS:
+                continue
+            q[k] = (cell or None) if k in ('tradetime', 'currency') else num(cell)
+        if q.get('price') is None:
+            continue
+        # Google Finance's market cap and share count do not always agree (several share classes, stale
+        # counts). Publish the market cap only when it matches price x shares within 5 %.
+        if q.get('marketcap') and q.get('shares'):
+            diff = q['marketcap'] / (q['price'] * q['shares']) - 1
+            q['marketcapCheck'] = round(diff, 4)
+            q['marketcapConsistent'] = abs(diff) <= 0.05
+        elif q.get('marketcap'):
+            q['marketcapConsistent'] = False
+        quotes[r[0]] = q
+    if len(quotes) < 40:
+        raise RuntimeError(f'only {len(quotes)} quotes in the Live tab; keeping the old file')
+    write_json(os.path.join(DATA, 'quotes.json'), {
+        'asof': NOW(), 'source': 'Google Finance via the RiG Google Sheet (Live tab), GOOGLEFINANCE attributes; third-party data, up to 20 minutes delayed',
+        'fields': {k: 'GOOGLEFINANCE("' + k + '")' for k in QUOTE_FIELDS}, 'quotes': quotes})
+    return f'{len(quotes)} quotes'
+
+
+def stage_news(tmp):
+    paths = {}
+    for key, (tab, rng) in {'news': ('News', 'A1:AV18'), 'earnings': ('Earnings', 'A1:E140'), 'macro': ('Macro', 'A1:F22')}.items():
+        paths[key] = os.path.join(tmp, key + '.json')
+        write_json(paths[key], {'values': SF.values(tab, rng)})
+    out = os.path.join(tmp, 'news_out.json')
+    load_module('build_news').main(paths['news'], paths['earnings'], paths['macro'], out)
+    if not os.path.exists(out):
+        raise RuntimeError('news builder wrote nothing')
+    shutil.copyfile(out, os.path.join(DATA, 'news.json'))
+    return 'news snapshot updated'
+
+
+def stage_sec(tmp):
+    _, limit = config()
+    lim = limit('US')
+    load_module('build_fundamentals').main(lim)
+    idx = read_json(os.path.join(DATA, 'fundamentals', 'index.json'), {})
+    ok = sum(1 for c in idx.get('companies', {}).values() if c.get('status') == 'ok')
+    return f'{ok} US companies with SEC data' + (f' (pilot: {", ".join(sorted(lim))})' if lim is not None else '')
+
+
+def stage_esef(tmp):
+    _, limit = config()
+    lim = limit('Sweden')
+    return load_module('build_esef').main(lim)
+
+
+STAGES = {'prices': stage_prices, 'quotes': stage_quotes, 'news': stage_news, 'sec': stage_sec, 'esef': stage_esef}
+
+
+def main(names):
+    names = names or list(STAGES)
+    os.makedirs(os.path.join(DATA, 'fundamentals'), exist_ok=True)
+    status_path = os.path.join(DATA, 'pipeline-status.json')
+    status = read_json(status_path, {}) or {}
+    status.setdefault('stages', {})
+    failed = 0
+    with tempfile.TemporaryDirectory() as tmp:
+        for n in names:
+            started = NOW()
+            try:
+                msg = STAGES[n](tmp)
+                status['stages'][n] = {'ok': True, 'message': msg, 'started': started, 'finished': NOW()}
+                print(f'[{n}] ok: {msg}')
+            except Exception as e:  # one failing source must never stop the others
+                failed += 1
+                prev = status['stages'].get(n, {})
+                status['stages'][n] = {'ok': False, 'message': str(e)[:300], 'started': started, 'finished': NOW(), 'lastSuccess': prev.get('finished') if prev.get('ok') else prev.get('lastSuccess')}
+                print(f'[{n}] FAILED: {e}')
+                traceback.print_exc()
+    stage, _ = config()
+    status['updated'] = NOW(); status['fundamentalsStage'] = stage
+    write_json(status_path, status, compact=False)
+    return failed
+
+
+if __name__ == '__main__':
+    bad = main(sys.argv[1:])
+    sys.exit(0)  # partial failures are recorded in pipeline-status.json; the run still commits what succeeded

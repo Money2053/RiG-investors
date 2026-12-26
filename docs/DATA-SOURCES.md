@@ -4,15 +4,15 @@ Budget: zero. Only free APIs, official filings and calculations done by RiG are 
 
 ## Provider availability matrix
 
-| Provider | Free plan | API key | Limit | Coverage | Timing | Used for | Status |
+| Provider | Free plan | API key | Limit | Coverage | Public display on the website | Used for | Status |
 |---|---|---|---|---|---|---|---|
-| **SEC EDGAR** (data.sec.gov) | Yes | No (identifiable User-Agent) | 10 req/s | US-listed SEC filers | As filed | Financial statements, segments, filings, shares outstanding | Builder written (`source/data-scripts/build_fundamentals.py`); needs a runner, see below |
-| **Google Finance** via the RiG Google Sheet | Yes | No | Sheet limits | US, Sweden, India, indices, FX, crypto | Daily OHLCV; intraday ≤20 min delayed | Prices, history, technical indicators, beta | Live (existing) |
-| **Finnhub** | Yes (personal use) | Yes | 60/min | US stocks | Real-time US quote | Quote, profile, earnings surprises, recommendation trends | Adapter live at `/api/quote`, `/api/profile`, `/api/estimates`; activates with the `FINNHUB_KEY` secret |
-| **Twelve Data** (Basic) | Yes | Yes | 8/min, 800/day | US equities (many international venues are paid) | Depends on venue | Quote fallback | Adapter live; activates with `TWELVEDATA_KEY` |
-| **Financial Modeling Prep** | Yes (personal use) | Yes | 250/day | US symbols | Daily | Company description, CEO, employees (`/stable/profile`) | Adapter live; activates with `FMP_KEY` |
-| **filings.xbrl.org** (ESEF) | Yes | No | Fair use | European annual reports | As filed | Swedish and European statements | Not connected yet: proposed free route |
-| Stooq, Nasdaq Nordic, BSE/NSE | Terms or scraping restrictions | — | — | — | — | — | Not used |
+| **SEC EDGAR** (data.sec.gov) | Yes | No (identifiable User-Agent) | 10 req/s | US-listed SEC filers | Allowed: US government public data | Financial statements, segments, filings, shares outstanding, past report dates | Connected (`build_fundamentals.py`), run by `update_data.py` |
+| **filings.xbrl.org** (ESEF annual reports) | Yes | No | Fair use | EU/EEA listed companies, annual reports | Allowed: published company reports, open repository (terms to be confirmed on first run) | Swedish annual statements and ratios | Connected (`build_esef.py`), run by `update_data.py` |
+| **Google Finance** via the RiG Google Sheet | Yes | No | Sheet limits | US, Sweden, India, indices, FX, crypto | Shown with attribution, as on the site since launch; Google's terms say the data is for information only, not trading. To be confirmed | Prices, history, technicals, market cap, P/E, EPS, 52-week range | Connected; the sheet is read through its public CSV export |
+| **Finnhub** | Yes | Yes | 60/min | US stocks | **Personal use only on the free plan**, as far as known: check before enabling on the public site | Quote, profile, earnings surprises, recommendation trends | Adapter ready; switched on only with the `FINNHUB_KEY` secret |
+| **Twelve Data** (Basic) | Yes | Yes | 8/min, 800/day | US equities | Free plan for personal or non-commercial use, as far as known: check before enabling | Quote fallback | Adapter ready; `TWELVEDATA_KEY` |
+| **Financial Modeling Prep** | Yes | Yes | 250/day | US symbols | Free plan for personal use, as far as known: check before enabling | Company description, CEO, employees | Adapter ready; `FMP_KEY` |
+| Stooq, Nasdaq Nordic, BSE/NSE, Yahoo Finance, Screener.in, MarketScreener, Investing.com, Investtech, stockanalysis.com | — | — | — | — | Automated copying or redistribution not permitted, or terms unclear | — | Not used by the website |
 
 Not used, because they are paid-only:
 - Finnhub financial statements and consensus estimates
@@ -35,7 +35,11 @@ Not used, because they are paid-only:
 | Earnings surprises, recommendation trends | Finnhub free plan (when configured) | Analyst estimates (third-party) |
 | Forward P/E, PEG, consensus, price targets | — | Unavailable (needs paid data) |
 | CEO, employees, description | FMP free profile (when configured) | Third-party provider |
-| Swedish, Indian and Danish fundamentals | — | Unavailable: no verified free structured source connected yet |
+| Swedish annual statements and ratios | ESEF annual reports via filings.xbrl.org (exact legal-name match) | Official company-reported; ratios internally calculated |
+| Swedish quarterly figures, TTM | — | Unavailable: quarterly reports are not published as structured data |
+| Market cap, P/E, EPS for companies without official figures (India; Swedish companies not matched) | Google Finance (Live tab); market cap only when it agrees with price × shares within 5% | Third-party, labelled with snapshot date |
+| 52-week high and low | Google Finance (Live tab) | Third-party |
+| Indian financial statements | — | Unavailable: no free source permits automated use |
 
 **P/Q** is not shown. It has no single, verifiable definition.
 
@@ -98,33 +102,20 @@ Failed checks are flagged on the company page. Missing values are `null`, not ze
   - each visitor is limited to 60 calls a minute
 - All of this runs on free Cloudflare features: the Workers free plan, the edge cache and SQLite Durable Objects.
 
-## Setup still needed
+## How the data is updated
 
-1. **Run the SEC builder on a schedule.** I prepared a GitHub Action, but it is not added to the repository: the automated agent was not allowed to push a workflow that commits to `main` by itself.
-   - To enable it, add `.github/workflows/fundamentals.yml` with the content below, or ask Claude to add it after approving.
-   - Or run `python3 source/data-scripts/build_fundamentals.py` on any computer with internet access and commit `data/fundamentals/`.
-2. **Optional free keys.** Create free accounts at finnhub.io, twelvedata.com and financialmodelingprep.com. Add the keys in Cloudflare → Workers & Pages → rig-investors → Settings → Variables and Secrets, as type **Secret**, named `FINNHUB_KEY`, `TWELVEDATA_KEY` and `FMP_KEY`. Never commit keys.
+`python3 source/data-scripts/update_data.py` refreshes everything. The GitHub Action `.github/workflows/data-update.yml` runs it twice on weekdays, after the European and US market closes, and commits the new data files; Cloudflare then redeploys the site automatically. Stages:
+- `prices`: Google Sheet → `data/stocks.json`, `markets.json`
+- `quotes`: Live tab → `data/quotes.json`
+- `news`: News, Earnings and Macro tabs → `data/news.json`
+- `sec`: SEC EDGAR → `data/fundamentals/<SYM>.json` (US)
+- `esef`: filings.xbrl.org → `data/fundamentals/<SYM>.json` (Sweden)
 
-```yaml
-name: SEC fundamentals
-on:
-  schedule: [{ cron: '23 6 * * 1-6' }]
-  workflow_dispatch:
-permissions: { contents: write }
-concurrency: { group: fundamentals, cancel-in-progress: false }
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 source/data-scripts/build_fundamentals.py
-        env: { SEC_USER_AGENT: 'RiG Investors research (github.com/Money2053/RiG-investors) rig-investors@users.noreply.github.com' }
-      - run: |
-          git config user.name rig-data-bot; git config user.email rig-data-bot@users.noreply.github.com
-          git add data/fundamentals; git diff --cached --quiet && exit 0
-          git commit -m "Fundamentals update from SEC EDGAR"; git push
-```
+A failing stage keeps the previous files and is recorded in `data/pipeline-status.json`. Which companies get fundamentals is set in `data/pipeline-config.json` (`"pilot"` or `"all"`).
+
+Optional free keys (`FINNHUB_KEY`, `TWELVEDATA_KEY`, `FMP_KEY`) go in Cloudflare → Workers & Pages → rig-investors → Settings → Variables and Secrets, as type **Secret**. Check each provider's terms for public display first. Never commit keys.
+
+See `docs/DATA-AUDIT.md` for the audit, the problems found and the pilot verification steps.
 
 ## Verification plan for AAPL, MSFT and META
 

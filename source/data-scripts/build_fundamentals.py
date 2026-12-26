@@ -75,8 +75,8 @@ ITEMS = {
     'netIncome': (D, [('us-gaap', 'NetIncomeLoss'), ('ifrs-full', 'ProfitLossAttributableToOwnersOfParent'), ('us-gaap', 'ProfitLoss'), ('ifrs-full', 'ProfitLoss')]),
     'epsBasic': (D, [('us-gaap', 'EarningsPerShareBasic'), ('ifrs-full', 'BasicEarningsLossPerShare')]),
     'epsDiluted': (D, [('us-gaap', 'EarningsPerShareDiluted'), ('ifrs-full', 'DilutedEarningsLossPerShare')]),
-    'sharesBasic': (D, [('us-gaap', 'WeightedAverageNumberOfSharesOutstandingBasic')]),
-    'sharesDiluted': (D, [('us-gaap', 'WeightedAverageNumberOfDilutedSharesOutstanding')]),
+    'sharesBasic': (D, [('us-gaap', 'WeightedAverageNumberOfSharesOutstandingBasic'), ('ifrs-full', 'WeightedAverageShares')]),
+    'sharesDiluted': (D, [('us-gaap', 'WeightedAverageNumberOfDilutedSharesOutstanding'), ('ifrs-full', 'AdjustedWeightedAverageShares')]),
     # balance sheet
     'totalAssets': (I, [('us-gaap', 'Assets'), ('ifrs-full', 'Assets')]),
     'currentAssets': (I, [('us-gaap', 'AssetsCurrent'), ('ifrs-full', 'CurrentAssets')]),
@@ -90,11 +90,11 @@ ITEMS = {
     'totalLiabilities': (I, [('us-gaap', 'Liabilities'), ('ifrs-full', 'Liabilities')]),
     'currentLiabilities': (I, [('us-gaap', 'LiabilitiesCurrent'), ('ifrs-full', 'CurrentLiabilities')]),
     'payables': (I, [('us-gaap', 'AccountsPayableCurrent'), ('ifrs-full', 'TradeAndOtherCurrentPayables')]),
-    'debtCurrent': (I, [('us-gaap', 'DebtCurrent')]),
+    'debtCurrent': (I, [('us-gaap', 'DebtCurrent'), ('ifrs-full', 'CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings')]),
     'ltdCurrent': (I, [('us-gaap', 'LongTermDebtCurrent')]),
     'commercialPaper': (I, [('us-gaap', 'CommercialPaper')]),
     'shortBorrowings': (I, [('us-gaap', 'ShortTermBorrowings')]),
-    'longTermDebt': (I, [('us-gaap', 'LongTermDebtNoncurrent'), ('us-gaap', 'LongTermDebtAndCapitalLeaseObligations'), ('ifrs-full', 'NoncurrentPortionOfNoncurrentBondsIssued')]),
+    'longTermDebt': (I, [('us-gaap', 'LongTermDebtNoncurrent'), ('us-gaap', 'LongTermDebtAndCapitalLeaseObligations'), ('ifrs-full', 'NoncurrentPortionOfNoncurrentBorrowings'), ('ifrs-full', 'NoncurrentPortionOfNoncurrentBondsIssued')]),
     'operatingLeaseLiability': (I, [('us-gaap', 'OperatingLeaseLiability')]),
     'equity': (I, [('us-gaap', 'StockholdersEquity'), ('ifrs-full', 'EquityAttributableToOwnersOfParent'), ('us-gaap', 'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest'), ('ifrs-full', 'Equity')]),
     'liabilitiesAndEquity': (I, [('us-gaap', 'LiabilitiesAndStockholdersEquity'), ('ifrs-full', 'EquityAndLiabilities')]),
@@ -104,7 +104,7 @@ ITEMS = {
     'sharesOutstandingBS': (I, [('us-gaap', 'CommonStockSharesOutstanding')]),
     # cash flow
     'operatingCashFlow': (D, [('us-gaap', 'NetCashProvidedByUsedInOperatingActivities'), ('us-gaap', 'NetCashProvidedByUsedInOperatingActivitiesContinuingOperations'), ('ifrs-full', 'CashFlowsFromUsedInOperatingActivities')]),
-    'depreciationAmortization': (D, [('us-gaap', 'DepreciationDepletionAndAmortization'), ('us-gaap', 'DepreciationAmortizationAndAccretionNet'), ('us-gaap', 'DepreciationAndAmortization'), ('ifrs-full', 'DepreciationAndAmortisationExpense')]),
+    'depreciationAmortization': (D, [('us-gaap', 'DepreciationDepletionAndAmortization'), ('us-gaap', 'DepreciationAmortizationAndAccretionNet'), ('us-gaap', 'DepreciationAndAmortization'), ('ifrs-full', 'DepreciationAndAmortisationExpense'), ('ifrs-full', 'AdjustmentsForDepreciationAndAmortisationExpense')]),
     'changeWorkingCapital': (D, [('us-gaap', 'IncreaseDecreaseInOperatingCapital')]),
     'changeReceivables': (D, [('us-gaap', 'IncreaseDecreaseInAccountsReceivable')]),
     'changeInventory': (D, [('us-gaap', 'IncreaseDecreaseInInventories')]),
@@ -119,7 +119,7 @@ ITEMS = {
     'buybacks': (D, [('us-gaap', 'PaymentsForRepurchaseOfCommonStock')]),
     'dividendsPaid': (D, [('us-gaap', 'PaymentsOfDividends'), ('us-gaap', 'PaymentsOfDividendsCommonStock'), ('ifrs-full', 'DividendsPaidClassifiedAsFinancingActivities')]),
     'netChangeInCash': (D, [('us-gaap', 'CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect'), ('us-gaap', 'CashAndCashEquivalentsPeriodIncreaseDecrease'), ('ifrs-full', 'IncreaseDecreaseInCashAndCashEquivalents')]),
-    'dividendPerShare': (D, [('us-gaap', 'CommonStockDividendsPerShareDeclared'), ('us-gaap', 'CommonStockDividendsPerShareCashPaid')]),
+    'dividendPerShare': (D, [('us-gaap', 'CommonStockDividendsPerShareDeclared'), ('us-gaap', 'CommonStockDividendsPerShareCashPaid'), ('ifrs-full', 'DividendsRecognisedAsDistributionsToOwnersPerShare')]),
 }
 PER_SHARE = {'epsBasic', 'epsDiluted', 'dividendPerShare'}
 SHARE_ITEMS = {'sharesBasic', 'sharesDiluted', 'sharesOutstandingBS'}
