@@ -1,0 +1,36 @@
+# RiG Investors data update: refreshes prices, quotes, news and official financial statements
+# from free sources (Google Sheet / Google Finance, SEC EDGAR, filings.xbrl.org) and commits only
+# the data files. Cloudflare redeploys the site after each commit. See docs/DATA-SOURCES.md.
+name: Data update
+on:
+  schedule:
+    - cron: '37 16 * * 1-5'   # after the Stockholm close (17:30 CET)
+    - cron: '47 21 * * 1-5'   # after the New York close
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: data-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refresh data
+        env:
+          SEC_USER_AGENT: 'RiG Investors research (github.com/Money2053/RiG-investors) rig-investors@users.noreply.github.com'
+        run: python3 source/data-scripts/update_data.py
+      - name: Commit data files only
+        run: |
+          git config user.name 'rig-data-bot'
+          git config user.email 'rig-data-bot@users.noreply.github.com'
+          git add data markets.json
+          if git diff --cached --quiet; then echo 'No data changes'; exit 0; fi
+          git commit -m "Data update $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --autostash
+          git push
