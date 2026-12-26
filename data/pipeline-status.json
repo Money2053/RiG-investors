@@ -31,8 +31,14 @@
    "started": "2026-12-26T03:32:44+00:00",
    "finished": "2026-12-26T03:35:20+00:00",
    "lastSuccess": null
+  },
+  "diagnose": {
+   "ok": true,
+   "message": "ERR 403 HTTP Error 403: Forbidden https://www.sec.gov/files/company_tickers.json UA=RiG Investors research (github.com/Money | ERR 403 HTTP Error 403: Forbidden https://www.sec.gov/files/company_tickers.json UA=RiG Investors rig-investors@users.norepl | 200 https://www.sec.gov/fi",
+   "started": "2026-12-26T03:36:29+00:00",
+   "finished": "2026-12-26T03:37:35+00:00"
   }
  },
- "updated": "2026-12-26T03:35:20+00:00",
+ "updated": "2026-12-26T03:37:35+00:00",
  "fundamentalsStage": "pilot"
 }
