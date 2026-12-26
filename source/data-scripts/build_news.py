@@ -29,7 +29,7 @@ def main(news_p, earn_p, macro_p, out_p):
     # trim long feed summaries
     news = [[c[:400] for c in r] for r in news]
     out = {'asof': datetime.now(timezone.utc).isoformat(timespec='seconds'),
-           'source': 'Google Sheet "Top 20 S&P 500 Signals (live)": tabs News, Earnings, Macro',
+           'source': 'Google Sheet "RiG Investors – public website data": tabs News, Earnings, Macro',
            'raw': {'news': news, 'earnings': earnings, 'macro': macro}}
     with open(out_p, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))

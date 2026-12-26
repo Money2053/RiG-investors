@@ -356,3 +356,17 @@ sup.dv{font-size:9px;color:var(--accent-2);margin-left:2px;cursor:help}
 .ftable.stmt tr.srcrow td{font-size:12px;color:var(--mute)}
 .sub-h{font-size:17px;margin:18px 0 8px}
 .card.seg .ftable{font-size:13.5px}
+
+/* ---- Phone layout (default for screens up to 640px): readable text and finger-sized targets ---- */
+@media (max-width: 640px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .co-l .mono, .ccard .mono, .co-id .mono, td.r small, b.num small, .cc-d, .sc-co a, .sc-co span,
+  .mc-t, .kpi span, .vtag, .lc-src, .pv-url, .pv-cap, .pv-note, .rc-vis span, dl dt,
+  .ftable th, .ftable td, table th, table td, dt, .up, .down, .co-id span { font-size: 12px !important; }
+  nav.crumbs a { display: inline-block; padding: 7px 2px; min-height: 32px; line-height: 18px; }
+  .hbar .brand { min-height: 44px; display: inline-flex; align-items: center; }
+  label.chk { min-height: 44px; display: flex; align-items: center; gap: 10px; }
+  label.chk input[type=checkbox] { width: 22px; height: 22px; flex: none; }
+  .btn, button.btn, .pills button, [role=tablist] button { min-height: 40px; }
+  input, select, textarea { font-size: 16px; } /* stops iPhone zooming into form fields */
+}

@@ -82,7 +82,7 @@
   }).filter(Boolean)
   let stocks = [], loading = null
   const loadStocks = () => loading ??= Promise.all([
-    fetch('markets.json').then(r => r.json()).catch(() => ({ stocks: [] })),
+    rigJSON('markets.json').catch(() => ({ stocks: [] })),
     fetch('data/news.json').then(r => r.json()).catch(() => null),
   ]).then(([s, n]) => {
     const seen = new Set()

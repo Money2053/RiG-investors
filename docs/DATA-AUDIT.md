@@ -53,3 +53,12 @@ After the first automatic run:
 
 - **Earnings tab:** replace the stockanalysis.com scraping (recommended), or keep it for your own use only.
 - **Indian financial statements:** no free source permits automated use, so they stay "Not available".
+
+## 6. Follow-up changes (26 December, afternoon)
+
+- **Public data sheet.** The website, the Chartogram app and the pipeline now read **"RiG Investors – public website data"**, a copy of the old sheet holding only the 11 tabs the site needs. The Investtech and MarketScreener snapshots, the update log, the growth lists and the trading-model research in Settings are not in it. The old personal sheet can now be set to *Restricted* in Google Drive.
+- **Earnings tab.** The stockanalysis.com scraping is removed from the public sheet; `next_report` is filled by hand from company investor-relations calendars. The site no longer generates "estimated" dates (the +91-day rule is gone); a past date is shown as the last report.
+- **Loading.** Asset paths are absolute on Cloudflare, so deep links no longer request wrong files; `markets.json` is fetched once per page; company pages request financial files only when the index lists them; the live-price message names the real cause (offline, not shared, or connection blocked).
+- **Security.** The admin key is no longer accepted in the URL (open `/api/signups` for a password form); an existing sign-up cannot be overwritten by someone submitting the same email; CSV exports neutralise spreadsheet formulas; `.dev.vars` is excluded from uploads.
+- **Labels.** Gold (XAUUSD) is labelled as derived from the GLD ETF.
+- **Phones.** Small text is at least 12 px and tap targets at least 32–44 px on screens up to 640 px; no page scrolls sideways at 390 px. Desktop layout is unchanged.

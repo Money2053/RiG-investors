@@ -12,3 +12,6 @@ HOW-TO-GO-LIVE.md
 package.json
 worker
 .wrangler
+.dev.vars
+.env
+*.local

@@ -6,7 +6,7 @@
  * Viewers without that connector get no live feed and keep the daily data.
  */
 export const LIVE_SYMBOL = 'XAUUSD'
-const SHEET = '1qBuLK8sypYKXPhQ5HOQnHhxlTVLA5OZdkbBOhLMttoA'
+const SHEET = '1hjo5mjIxOV5JFsRx2A0Vgww3Pao6o_mOswtXhDwpaqg'
 const RANGE = 'Live!A1:K82'
 
 /** One row of the Live tab. day/time are the exchange's local trade date and time. */

@@ -2,7 +2,8 @@
 //
 //   POST /api/signup   save a sign-up (JSON: name, email, country, level, interests, heard, message, consent)
 //   GET  /api/signups  list sign-ups for the site owner; needs the ADMIN_KEY secret
-//                      (Authorization: Bearer <key>, or ?key=<key>; add &format=csv for a spreadsheet)
+//                      (open /api/signups in a browser for a password form, or send Authorization: Bearer <key>;
+//                       the key is never accepted in the URL, so it cannot leak into logs or browser history)
 //   GET  /api/providers, /api/quote/:sym, /api/profile/:sym, /api/estimates/:sym   free data-provider adapters (worker/providers.js)
 //   GET  /api/news     latest market headlines from free RSS feeds (Google News USA / Sweden / India,
 //                      Federal Reserve, Riksbank, Reserve Bank of India), cached for 10 minutes
@@ -101,7 +102,7 @@ export class SignupStore extends DurableObject {
   async fetch(request) {
     const url = new URL(request.url)
     if (url.pathname === '/api/signup' && request.method === 'POST') return this.add(request)
-    if (url.pathname === '/api/signups' && request.method === 'GET') return this.list(request, url)
+    if (url.pathname === '/api/signups' && (request.method === 'GET' || request.method === 'POST')) return this.list(request, url)
     return json({ error: 'Not found.' }, 404)
   }
 
@@ -125,15 +126,20 @@ export class SignupStore extends DurableObject {
     this.sql.exec(
       `INSERT INTO signups (email, name, country, level, interests, heard, message, consent, created, updated)
        VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
-       ON CONFLICT(email) DO UPDATE SET name = excluded.name, country = excluded.country, level = excluded.level,
-         interests = excluded.interests, heard = excluded.heard, message = excluded.message, updated = excluded.updated`,
+       ON CONFLICT(email) DO NOTHING`,  // an existing sign-up is never overwritten by someone else typing the same email
       email, name, clip(b.country, 60), clip(b.level, 40), interests, clip(b.heard, 120), clip(b.message, 1000), at, at)
     return json({ ok: true })
   }
 
   async list(request, url) {
     const key = this.env.ADMIN_KEY
-    const given = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '') || url.searchParams.get('key') || ''
+    if (url.searchParams.has('key')) return json({ error: 'For safety the key is not accepted in the address. Open /api/signups and type it in the form.' }, 400)
+    let given = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, ''), format = url.searchParams.get('format')
+    if (!given && request.method === 'POST') {
+      const form = await request.formData().catch(() => null)
+      given = String(form?.get('key') || ''); format = String(form?.get('format') || format || '')
+    }
+    if (!given && request.method === 'GET') return new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign-ups</title><body style="font:16px system-ui;max-width:420px;margin:40px auto;padding:0 16px"><h1 style="font-size:22px">Download sign-ups</h1><form method="post"><label>Admin key<br><input type="password" name="key" required autocomplete="current-password" style="width:100%;font-size:16px;padding:10px;margin:6px 0 14px"></label><label><input type="radio" name="format" value="csv" checked> Spreadsheet (CSV)</label> <label><input type="radio" name="format" value="json"> JSON</label><p><button style="font-size:16px;padding:10px 18px">Download</button></p></form>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } })
     if (!key) return json({ error: 'Set the ADMIN_KEY secret in Cloudflare to read sign-ups.' }, 403)
     // slow down key guessing: at most 10 wrong keys per connection per hour
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown', now = Date.now()
@@ -142,9 +148,10 @@ export class SignupStore extends DurableObject {
     if (this.sql.exec('SELECT COUNT(*) AS n FROM fails WHERE ip = ?', ip).one().n >= 10) return json({ error: 'Too many attempts. Try again in an hour.' }, 429)
     if (!sameKey(given, key)) { this.sql.exec('INSERT INTO fails (ip, at) VALUES (?, ?)', ip, now); return json({ error: 'Wrong key.' }, 401) }
     const rows = this.sql.exec('SELECT * FROM signups ORDER BY created DESC').toArray()
-    if (url.searchParams.get('format') === 'csv') {
+    if (format === 'csv') {
       const cols = ['created', 'updated', 'name', 'email', 'country', 'level', 'interests', 'heard', 'message']
-      const esc = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s }
+      // values starting with = + - @ would run as formulas in Excel or Sheets: prefix them with an apostrophe
+      const esc = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s }
       const csv = [cols.join(','), ...rows.map(r => cols.map(c => esc(r[c])).join(','))].join('\n')
       return new Response(csv, { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="rig-signups.csv"', 'cache-control': 'no-store' } })
     }

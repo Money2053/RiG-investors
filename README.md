@@ -64,11 +64,12 @@ Live prices: the sheet's `Live` tab holds the current Google Finance price of ev
 ### Sign-ups
 
 - On Cloudflare, the form posts to `/api/signup`. The worker checks the fields, limits each connection to 10 sign-ups an hour, and stores one row per email address in a SQLite Durable Object (no database to create by hand).
-- To read them, add a secret in Cloudflare: **Workers & Pages → rig-investors → Settings → Variables and Secrets → Add → Secret**, name `ADMIN_KEY`, any long password as the value. Then open `https://<your-site>/api/signups?key=<ADMIN_KEY>&format=csv` to download them as a spreadsheet (leave out `&format=csv` for JSON). Keep the key private.
+- To read them, add a secret in Cloudflare: **Workers & Pages → rig-investors → Settings → Variables and Secrets → Add → Secret**, name `ADMIN_KEY`, any long password as the value. Then open `https://<your-site>/api/signups`, type the key in the form and choose Spreadsheet (CSV) or JSON. The key is not accepted in the address, so it never ends up in logs or browser history. An existing sign-up is never overwritten when someone submits the same email again. Keep the key private.
 - On claude.ai, sign-ups are saved in the artifact's database under `signups/`, readable only by the owner, and listed at the bottom of the Sign up page for the owner.
 
 ## Notes
 
-- This repository is public, so everything in it, including the Google Sheet's ID in the code, can be seen by anyone.
+- This repository is public, so everything in it can be seen by anyone. The website reads only the public sheet **"RiG Investors – public website data"** (`1hjo5mjI…`), which holds just the tabs the site needs (Top 20, Settings, Data, Hist, Markets, HistOHLCV, GoldLive, Live, News, Earnings, Macro). Your personal sheet is not used by the website and can be set to Restricted.
+- Report dates: enter announced dates in the public sheet's Earnings tab, column `next_report`, from each company's investor-relations calendar. The site shows only announced dates; it never estimates them.
 - The Trading Journal keeps entries in the visitor's own claude.ai account storage when opened in claude.ai, and in the browser's local storage elsewhere. Nothing from anyone's journal is stored in this repository.
 - Education only, not financial advice.

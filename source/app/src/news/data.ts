@@ -12,7 +12,7 @@
  */
 import { useEffect, useState } from 'react'
 
-export const SHEET = '1qBuLK8sypYKXPhQ5HOQnHhxlTVLA5OZdkbBOhLMttoA'
+export const SHEET = '1hjo5mjIxOV5JFsRx2A0Vgww3Pao6o_mOswtXhDwpaqg'
 const RANGES = { news: 'News!A1:AV18', earnings: 'Earnings!A1:E140', macro: 'Macro!A1:F22' }
 const POLL_MS = 5 * 60_000
 
@@ -155,10 +155,9 @@ export function parseEarnings(values: string[][], today: string): { events: CalE
     names.push({ symbol, name })
     let date = parseDay(String(r[4] ?? ''))
     if (!date) { missing.push(symbol); continue }
-    let estimated = false
-    // a date in the past is the last report: the next one is about one quarter later
-    while (date < today) { const d = new Date(date + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 91); date = iso(+d); estimated = true }
-    events.push({ id: 'earn:' + symbol, date, kind: 'earnings', region: MARKET_REGION[market] ?? 'global', title: `${name} quarterly report`, symbol, name, estimated })
+    // only announced dates are shown; a past date is the last report, and no next date is estimated from it
+    if (date < today) { missing.push(symbol); continue }
+    events.push({ id: 'earn:' + symbol, date, kind: 'earnings', region: MARKET_REGION[market] ?? 'global', title: `${name} quarterly report`, symbol, name, estimated: false })
   }
   return { events, names, missing }
 }

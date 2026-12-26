@@ -125,7 +125,7 @@ def main(dp, tp, hp, out, mp=None, op=None, gp=None, lp=None):
     stocks += gold_spot(gp, stocks)
     if lp: live_merge(lp, stocks)
     asof = max(s['rows'][-1][0] for s in stocks if s['rows'] and s['m'] in ('US', 'Sweden', 'India'))
-    json.dump({'asof': asof, 'source': "Google Sheet 'Top 20 S&P 500 Signals (live)', Google Finance daily data", 'stocks': stocks}, open(out, 'w'), separators=(',', ':'))
+    json.dump({'asof': asof, 'source': "Google Sheet 'RiG Investors – public website data', Google Finance daily data", 'stocks': stocks}, open(out, 'w'), separators=(',', ':'))
     return stocks, asof
 
 GLD_OZ = 10.87   # spot gold / GLD share price, 2025-2026 average
@@ -149,7 +149,7 @@ def gold_spot(gp, stocks):
     day = ts[:10]
     if spot is not None and day > rows[-1][0]:                        # today's live bar, from the previous close to spot
         o = rows[-1][4]; rows.append([day, o, round(max(o, spot), 2), round(min(o, spot), 2), round(spot, 2), 0])
-    return [{'s': 'XAUUSD', 'n': 'Gold spot (USD per ounce)', 'm': 'Metals', 'cur': 'USD', 'kind': 'spot',
+    return [{'s': 'XAUUSD', 'n': 'Gold (USD per ounce; history derived from the GLD ETF)', 'm': 'Metals', 'cur': 'USD', 'kind': 'spot',
              'ratio': round(k, 4), 'spot': round(spot, 2) if spot else None, 'spotAt': ts, 'rows': rows}]
 
 def prev_weekday(d):
