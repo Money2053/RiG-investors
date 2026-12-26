@@ -1,5 +1,7 @@
 // Cloudflare Workers: serve the website as static files from the repository root,
 // and run worker/index.js for /api/* (sign-ups, stored in a SQLite Durable Object).
+// Any path that is not a file (/research, /research/company/NVDA, /markets ...) serves index.html,
+// and the page router shows the right page.
 {
   "name": "rig-investors",
   "main": "worker/index.js",
@@ -7,7 +9,7 @@
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
-    "not_found_handling": "404-page",
+    "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
   },
   "durable_objects": {

@@ -9,8 +9,6 @@
   const paintThemeBtn = () => {
     const dark = root.dataset.theme === 'dark'
     themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode')
-    themeBtn.querySelector('.i-moon').style.display = dark ? 'none' : ''
-    themeBtn.querySelector('.i-sun').style.display = dark ? '' : 'none'
   }
   themeBtn.addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
@@ -35,36 +33,52 @@
   document.addEventListener('click', e => { if (!e.target.closest('header.rig .it')) closeAll() })
   const burger = document.querySelector('header.rig .burger')
   burger.addEventListener('click', () => { const o = document.body.classList.toggle('menu-open'); burger.setAttribute('aria-expanded', String(o)); burger.setAttribute('aria-label', o ? 'Close menu' : 'Open menu') })
-  addEventListener('hashchange', () => { closeAll(); document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', 'false') })
+  const onNav = () => { closeAll(); document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', 'false') }
+  document.addEventListener('rig:route', onNav)
 
   // ---------- global search ----------
   const bg = $('gs'), q = $('gs-q'), res = $('gs-res')
   const PAGES = [
-    ['Research', 'Research home: search, featured research, sectors, discovery', '#research', 'research home analysis'],
-    ['Company research', 'Open a company page with verified data', '#rs-company', 'company research analysis stock page'],
-    ['Sectors & industries', 'AI, semiconductors, healthcare, energy, financials, defence, industrials, consumer', '#rs-sectors', 'sector industry ai semiconductors healthcare biotech energy financial defence aerospace technology industrial automation consumer'],
-    ['Stock discovery', 'Filter companies by sector, market, performance, trend and RSI', '#rs-discover', 'stock discovery screener screen filter'],
-    ['Market overview', 'Indices, sector performance, economic calendar, developments', '#rs-intel', 'market overview intelligence indices'],
-    ['Research methodology', 'How we evaluate companies, data sources and limitations', '#rs-method', 'methodology transparency data sources'],
-    ['RSI heatmap', 'Daily vs weekly RSI for every market', '#markets', 'markets heatmap rsi'],
-    ['Market news', 'Headlines for the USA, Sweden and India with tone and themes', '#nw-news', 'news headlines sentiment commentary'],
-    ['Earnings & central-bank calendar', 'Quarterly report dates, Fed and Riksbank decisions', '#nw-calendar', 'earnings calendar quarterly report dates fomc fed riksbank rbi'],
-    ['Education: the Academy', 'Seven courses in order, with quizzes and certificates', '#education', 'academy education courses learn program'],
-    ['Chartogram', 'Charts, indicators, drawing tools, scanner and live gold', '#chartogram', 'chart charting technical analysis tools scanner'],
-    ['Position size & risk calculator', 'Size a trade from its stop and see risk:reward', '#tools', 'tools calculator position size risk reward'],
-    ['Glossary, formulas & books', 'Trading terms, formulas and reading list', '#glossary', 'glossary terms formulas books definitions'],
-    ['My trading journal', 'Private trade log, daily pages, weekly reviews and stats', '#journal', 'journal trades log diary portfolio'],
-    ['Membership: free and premium', 'What is free today and what is planned', '#membership', 'membership premium free pricing plans subscription'],
-    ['About RiG Investors', 'Who we are and how we work', '#about', 'about company mission'],
-    ['Get started', 'Register for updates and early access', '#signup', 'register sign up get started account'],
-    ['Log in', 'About member accounts', '#login', 'log in login sign in account'],
+    ['Research Centre', 'Search, featured research and categories', '/research', 'research home centre analysis'],
+    ['Company research', 'Research pages for every covered company', '/research/companies', 'company research analysis stock page list'],
+    ['Stock screener', 'Filter companies by sector, market, performance, trend and RSI', '/research/screener', 'stock screener screen filter discovery'],
+    ['Sector analysis', 'AI, semiconductors, healthcare, energy, financials, defence, industrials, consumer', '/research/sectors', 'sector industry ai semiconductors healthcare biotech energy financial defence aerospace technology industrial automation consumer'],
+    ['Research reports', 'Searchable library of research reports', '/research/reports', 'reports library research'],
+    ['Financial analysis', 'Returns, volatility and drawdowns', '/research/financial-analysis', 'financial analysis volatility drawdown risk return'],
+    ['Valuation', 'Our valuation approach and coverage', '/research/valuation', 'valuation pe ratio dcf multiples'],
+    ['Market overview', 'Indices, regions, sectors, economic calendar', '/markets', 'markets overview intelligence indices dashboard'],
+    ['US markets', 'S&P 500, Nasdaq 100 and US companies', '/markets/us', 'us united states america s&p nasdaq'],
+    ['European markets', 'Europe (Sweden today)', '/markets/europe', 'europe european euro'],
+    ['Swedish markets', 'OMXS30, krona and Swedish companies', '/markets/sweden', 'sweden swedish omx stockholm krona'],
+    ['Asian markets', 'Asia (India today)', '/markets/asia', 'asia india nifty sensex'],
+    ['Global indices', 'Indices, currencies, metals and crypto', '/markets/global', 'global indices fx currency gold bitcoin crypto'],
+    ['Economic indicators', 'Central-bank calendar', '/markets/indicators', 'economic indicators fed fomc riksbank rates inflation'],
+    ['RSI heatmap', 'Daily vs weekly RSI for every market', '/markets/heatmap', 'heatmap rsi momentum'],
+    ['Market news', 'Headlines for the USA, Sweden and India', '/markets/news', 'news headlines'],
+    ['Earnings & central-bank calendar', 'Quarterly report dates, Fed and Riksbank', '/markets/calendar', 'earnings calendar quarterly report dates'],
+    ['Learning Centre', 'Learning paths, featured courses and progress', '/education', 'education learning centre academy'],
+    ['Courses', 'The seven-course programme', '/education/courses', 'courses academy lessons'],
+    ['Glossary', 'Trading terms, formulas and reading list', '/education/glossary', 'glossary terms formulas books definitions'],
+    ['Tools', 'All analytical and trading tools', '/tools', 'tools directory'],
+    ['Chartogram', 'Charts, indicators, drawing tools, scanner', '/tools/chartogram', 'chart charting technical analysis'],
+    ['Calculators', 'Position size, risk:reward and compound growth', '/tools/calculators', 'calculator position size risk reward compound interest'],
+    ['Stock comparison', 'Compare up to four companies', '/tools/compare', 'compare comparison versus'],
+    ['Trading journal', 'Private trade log, reviews and statistics', '/tools/trading-journal', 'trading journal trades log diary'],
+    ['Journal', 'Market commentary and educational articles', '/journal', 'journal articles insights commentary'],
+    ['Research methodology', 'How companies are evaluated', '/about/methodology', 'methodology transparency'],
+    ['Data sources', 'Sources, update frequency and delays', '/about/data-sources', 'data sources'],
+    ['About RiG Investors', 'Who we are', '/about', 'about'],
+    ['Contact', 'Questions and corrections', '/about/contact', 'contact email'],
+    ['Membership', 'Free and planned premium', '/#membership', 'membership premium free pricing'],
+    ['Get started', 'Create a free account and get updates', '/get-started', 'register sign up get started account'],
+    ['Log in', 'About member accounts', '/login', 'log in login sign in'],
   ].map(([t, d, h, k]) => ({ g: 'Pages', t, d, h, k, ic: '→' }))
   const COURSES = [['mk', 'How Markets Work', 'Exchanges, orders, costs, instruments'], ['iv', 'Investing Fundamentals', 'Compounding, fees, diversification, valuation'], ['mc', 'Macro and the Economy', 'Rates, inflation, bonds, currencies'], ['ta', 'Technical Analysis', 'Trend, levels, patterns, indicators'], ['pa', 'Price Action Trading', 'Bars, 30 patterns, strategy'], ['rtt', 'Read, Test, Trade', 'The core method: read, test, risk, go live'], ['tri', 'Triangle Theory', 'A-B-C-D-E triangles and reversal zones']]
-    .map(([id, t, d], i) => ({ g: 'Academy', t: `Course ${i + 1}: ${t}`, d, h: '#edu-course/' + id, k: t + ' ' + d, ic: String(i + 1) }))
+    .map(([id, t, d], i) => ({ g: 'Academy', t: `Course ${i + 1}: ${t}`, d, h: '/education/courses/course/' + id, k: t + ' ' + d, ic: String(i + 1) }))
   const terms = () => [...document.querySelectorAll('#glossary tbody tr')].map((tr, i) => {
     const c = tr.cells; if (!c.length) return null
     if (!tr.id) tr.id = 'gl-' + i
-    return { g: 'Glossary', t: c[0].textContent.trim(), d: (c[1]?.textContent || '').trim().slice(0, 110), h: '#glossary', row: tr.id, k: tr.textContent, ic: 'Aa' }
+    return { g: 'Glossary', t: c[0].textContent.trim(), d: (c[1]?.textContent || '').trim().slice(0, 110), h: '/education/glossary', row: tr.id, k: tr.textContent, ic: 'Aa' }
   }).filter(Boolean)
   let stocks = [], loading = null
   const loadStocks = () => loading ??= Promise.all([
@@ -72,9 +86,9 @@
     fetch('data/news.json').then(r => r.json()).catch(() => null),
   ]).then(([s, n]) => {
     const seen = new Set()
-    for (const x0 of s.stocks || []) { const x = { s: x0.t, n: x0.n, m: x0.m }; seen.add(x.s); const co = ['US', 'Sweden', 'India'].includes(x.m); stocks.push({ g: co ? 'Companies' : 'Markets', t: x.n || x.s, d: co ? `${x.s} · ${x.m} · company research` : `${x.s} · ${x.m || ''} · open in Chartogram`, h: co ? '#co-' + encodeURIComponent(x.s) : '#chart-' + encodeURIComponent(x.s), k: x.s + ' ' + (x.n || '') + ' ' + (x.m || ''), sym: x.s, ic: x.s.replace(/[.\-].*/, '').slice(0, 4) }) }
+    for (const x0 of s.stocks || []) { const x = { s: x0.t, n: x0.n, m: x0.m }; seen.add(x.s); const co = ['US', 'Sweden', 'India'].includes(x.m); stocks.push({ g: co ? 'Companies' : 'Markets', t: x.n || x.s, d: co ? `${x.s} · ${x.m} · company research` : `${x.s} · ${x.m || ''} · open in Chartogram`, h: co ? '/research/company/' + encodeURIComponent(x.s.replace(/\./g, '_')) : '/tools/chartogram/' + encodeURIComponent(x.s.replace(/\./g, '_')), k: x.s + ' ' + (x.n || '') + ' ' + (x.m || ''), sym: x.s, ic: x.s.replace(/[.\-].*/, '').slice(0, 4) }) }
     const rows = n?.raw?.earnings || []
-    for (const r of rows.slice(1)) { if (!r[0] || seen.has(r[0])) continue; stocks.push({ g: 'Companies', t: r[1] || r[0], d: `${r[0]} · ${r[2] || ''} · report date in the Calendar`, h: '#nw-calendar', k: r.slice(0, 3).join(' '), sym: r[0], ic: r[0].replace(/[.\-].*/, '').slice(0, 4) }) }
+    for (const r of rows.slice(1)) { if (!r[0] || seen.has(r[0])) continue; stocks.push({ g: 'Companies', t: r[1] || r[0], d: `${r[0]} · ${r[2] || ''} · report date in the Calendar`, h: '/markets/calendar', k: r.slice(0, 3).join(' '), sym: r[0], ic: r[0].replace(/[.\-].*/, '').slice(0, 4) }) }
     if (bg.classList.contains('open')) render()
   })
 
@@ -92,7 +106,7 @@
   }
   function render() {
     const s = q.value.trim().toLowerCase()
-    const pool = s ? [...PAGES, ...COURSES, ...stocks, ...terms()] : [...PAGES.slice(0, 8), ...COURSES.slice(0, 1)]
+    const pool = s ? [...PAGES, ...COURSES, ...stocks, ...terms()] : [PAGES[0], PAGES[2], PAGES[3], PAGES[7], PAGES[17], PAGES[21], PAGES[23], COURSES[0]]
     const scored = pool.map(it => [score(it, s), it]).filter(([n]) => n > 0).sort((a, b) => b[0] - a[0])
     const per = {}; hits = []
     for (const [, it] of scored) { per[it.g] = (per[it.g] || 0) + 1; if (per[it.g] <= (s ? 6 : 8)) hits.push(it) }
@@ -103,7 +117,7 @@
     let g = '', html = ''
     hits.forEach((it, i) => {
       if (it.g !== g) { g = it.g; html += `<li class="grp" role="presentation">${esc(g)}</li>` }
-      html += `<li role="presentation"><a id="gs-${i}" role="option" href="${esc(it.h)}" data-i="${i}" aria-selected="${i === sel}"><i aria-hidden="true">${esc(it.ic)}</i><span style="min-width:0"><b>${esc(it.t)}</b><span>${esc(it.d)}</span></span></a></li>`
+      html += `<li role="presentation"><a id="gs-${i}" role="option" href="${esc(window.RIG.href(it.h))}" data-i="${i}" aria-selected="${i === sel}"><i aria-hidden="true">${esc(it.ic)}</i><span style="min-width:0"><b>${esc(it.t)}</b><span>${esc(it.d)}</span></span></a></li>`
     })
     res.innerHTML = html
     q.setAttribute('aria-activedescendant', 'gs-' + sel)
@@ -111,7 +125,7 @@
   const move = d => { if (!hits.length) return; sel = (sel + d + hits.length) % hits.length; res.querySelectorAll('a[role=option]').forEach(a => a.setAttribute('aria-selected', String(+a.dataset.i === sel))); const a = $('gs-' + sel); a?.scrollIntoView({ block: 'nearest' }); q.setAttribute('aria-activedescendant', 'gs-' + sel) }
   const go = it => {
     close(false)
-    if (location.hash === it.h) dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = it.h
+    window.RIG.go(it.h)
     if (it.row) setTimeout(() => { const r = $(it.row); if (r) { r.scrollIntoView({ block: 'center' }); r.classList.add('hl'); setTimeout(() => r.classList.remove('hl'), 2200) } }, 60)
   }
   function open() { lastFocus = document.activeElement; bg.classList.add('open'); bg.setAttribute('aria-hidden', 'false'); q.value = ''; sel = 0; render(); loadStocks(); setTimeout(() => q.focus(), 0) }
@@ -131,5 +145,5 @@
     if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)) { e.preventDefault(); bg.classList.contains('open') ? close() : open() }
     else if (e.key === '/' && !typing && !bg.classList.contains('open')) { e.preventDefault(); open() }
   })
-  if (/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelectorAll('#gs-open kbd').forEach(k => k.textContent = '⌘K')
+  
 })()

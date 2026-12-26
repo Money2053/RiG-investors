@@ -78,3 +78,29 @@ The site shows them in iframes. They are driven by the site address (`#edu-…`,
 - The course, journal and news apps now use the same palette and type.
 - The worker throttles wrong ADMIN_KEY attempts.
 - Code: `ds/research.js`, `ds/sectors.js` (sector and industry classification) and `ds/phase2.css`.
+
+## Update: master brief (research-first platform)
+
+- **Real routes.** On Cloudflare (single-page-application mode) the site has these addresses:
+  - Research: `/research`, `/research/company/NVDA`, `/research/screener`, `/research/sectors/<id>`, `/research/reports`
+  - Markets: `/markets` and `/markets/<us|europe|sweden|asia|global|indicators>`
+  - Education: `/education`, `/education/courses`
+  - Tools: `/tools`, `/tools/compare`, `/tools/calculators`
+  - Journal: `/journal`, `/journal/article/<slug>`
+  - About and legal: `/about/*`, `/legal/*`
+  
+  Inside claude.ai the same addresses live in the hash, and old hash links still work. Tickers with a dot use `_` in URLs, for example `/research/company/VOLV-B_ST`.
+- **Code.**
+  - `ds/router.js`: routes, breadcrumbs, nav state and embedded apps.
+  - `ds/core.js`: data, calculations, the four data states, search, charts and cards.
+  - `ds/pages.js`: all native pages.
+  - `ds/phase3.css`: brand tokens (#0B1220 / #36B58A / #4C8DFF) and components.
+  - `source/site/shell.py`: rebuilds `index.html`.
+- **New tools:** stock comparison, a compound growth calculator and a financial-analysis table.
+- **Not available yet, and labelled as such on the site:**
+  - financial statements, valuation multiples, market cap, EPS and dividends
+  - analyst research
+  - macro releases
+  - European indices other than Sweden, and Asian markets other than India
+  - company websites and logos (monograms are used instead)
+  - user accounts

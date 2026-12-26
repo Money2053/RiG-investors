@@ -370,7 +370,7 @@ export default function JournalApp() {
     <div className="min-h-full bg-[#F6F7F9] text-[#111827]">
       <header className="sticky top-0 z-20 border-b border-[#E2E8F0] bg-[#F6F7F9]/95 backdrop-blur print:hidden">
         <div className="mx-auto flex max-w-[1180px] flex-wrap items-center gap-3 px-4 pt-3 sm:px-6">
-          <BackToSite section="journal" />
+          <BackToSite section="jr-overview" />
           <div className="text-[22px] font-bold tracking-tight">Trading Journal</div>
           <span className={cls('rounded-full px-3 py-0.5 text-[12px] font-semibold', info.mode === 'account' ? 'bg-emerald-100 text-emerald-800' : info.mode === 'browser' ? 'bg-amber-100 text-amber-900' : 'bg-white text-[#64748B]')} title={info.note}>{info.mode === 'account' ? 'Saved to your account · private' : info.mode === 'browser' ? 'Saved in this browser only' : 'Opening your journal…'}</span>
         </div>

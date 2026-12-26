@@ -1,7 +1,7 @@
 /** Points students from a lesson to the site's Trading Journal tab. */
 export default function JournalLink({ children }: { children?: string }) {
   const open = () => {
-    try { const p = window.parent; if (p !== window && p.document.getElementById('journal')) { p.location.hash = 'journal'; return } } catch { /* not embedded */ }
+    try { const p = window.parent; if (p !== window && p.document.getElementById('journal')) { p.location.hash = '/tools/trading-journal'; return } } catch { /* not embedded */ }
     location.href = 'journal.html'
   }
   return (

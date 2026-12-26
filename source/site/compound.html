@@ -1,0 +1,13 @@
+
+<h2 id="compound-h" style="margin-top:56px">Compound growth calculator</h2>
+<p>See how a starting amount and regular monthly saving could grow at a fixed annual return. An illustration of compounding, not a forecast: real returns vary year to year.</p>
+<div class="tool">
+<form class="fields" id="cg" onsubmit="return false">
+<label>Starting amount<input id="cg-p" type="number" inputmode="decimal" value="10000" step="any" min="0"></label>
+<label>Monthly saving<input id="cg-m" type="number" inputmode="decimal" value="1000" step="any" min="0"></label>
+<label>Annual return (%)<input id="cg-r" type="number" inputmode="decimal" value="6" step="0.1"></label>
+<label>Years<input id="cg-y" type="number" inputmode="numeric" value="20" step="1" min="1" max="60"></label>
+<label>Annual fee (%)<input id="cg-f" type="number" inputmode="decimal" value="0.3" step="0.05" min="0"></label>
+</form>
+<div class="out"><dl><div><dt>Final value</dt><dd id="cg-v">–</dd></div><div><dt>Total paid in</dt><dd id="cg-in">–</dd></div><div><dt>Growth</dt><dd id="cg-g">–</dd></div><div><dt>Lost to fees</dt><dd id="cg-fee">–</dd></div></dl><div id="cg-chart" class="cg-chart" aria-hidden="true"></div></div>
+</div>

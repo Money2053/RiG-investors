@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>window.RIG_PATHS=!/claude|anthropic/.test(location.hostname)&&location.protocol!=="file:"&&!/[?&]hashmode/.test(location.search);if(window.RIG_PATHS)document.write('<base href="/">')</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RiG Investors · Research smarter. Invest with confidence.</title>
 <meta name="claude:search" content="RiG Investors is a research-first investment platform: research home with company and ticker search, company research pages with verified price data, performance, technical position, earnings dates and news, sector research (AI, semiconductors, healthcare, energy, financials, defence, industrials, consumer), stock discovery screener, market intelligence with indices and sector performance, methodology, free and premium membership, a seven-course education academy, Chartogram charting, RSI heatmap, news and earnings calendar, risk calculator, glossary and a private trading journal. Navy and emerald professional design with light and dark mode.">
@@ -245,219 +247,143 @@ header .wrap{position:relative}
 </style>
 <link rel="stylesheet" href="ds/phase1.css">
 <link rel="stylesheet" href="ds/phase2.css">
-<script>(()=>{let t=null;try{t=localStorage.getItem("rig-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
+<link rel="stylesheet" href="ds/phase3.css">
+<script>(()=>{let t=null;try{t=localStorage.getItem("rig-theme")}catch(e){}document.documentElement.dataset.theme=t||"dark"})()</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
 <header class="rig"><div class="hbar">
-<a class="brand" href="#home" aria-label="RiG Investors home">
-<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1E293B"/><path d="M8 22l6-6 4 4 7-9" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 11h4v4" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<span><b>RiG Investors</b><small>Research · Intelligence · Growth</small></span>
-</a>
+<a class="brand" href="/" aria-label="RiG Investors home">
+<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1C2B43"/><path d="M8 22l6-6 4 4 7-9" fill="none" stroke="#36B58A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 11h4v4" fill="none" stroke="#36B58A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span><b>RiG Investors</b><small>Research · Intelligence · Growth</small></span></a>
 <nav class="mainnav" id="sitenav" aria-label="Main">
-<div class="it lead-it" data-secs="research company"><button type="button" aria-expanded="false" aria-haspopup="true">Research<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<div class="it lead-it" data-group="research"><button type="button" aria-expanded="false" aria-haspopup="true">Research<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
  <div class="dd" role="menu">
- <a href="#research" role="menuitem"><i>◎</i><b>Research home</b><span>Search, featured research and methodology</span></a>
- <a href="#rs-company" role="menuitem"><i>▣</i><b>Company research</b><span>Company pages with verified data</span></a>
- <a href="#rs-sectors" role="menuitem"><i>◧</i><b>Sectors &amp; industries</b><span>AI, semiconductors, healthcare, energy and more</span></a>
- <a href="#rs-discover" role="menuitem"><i>⊞</i><b>Stock discovery</b><span>Filter by sector, market, performance and trend</span></a>
- <a href="#rs-method" role="menuitem"><i>i</i><b>Methodology</b><span>How we evaluate, data sources, limitations</span></a>
+ <a href="/research" role="menuitem"><i>◎</i><b>Research Home</b><span>Search, featured research and categories</span></a>
+ <a href="/research/companies" role="menuitem"><i>▣</i><b>Company Research</b><span>Research pages for every covered company</span></a>
+ <a href="/research/screener" role="menuitem"><i>⊞</i><b>Stock Screener</b><span>Filter by sector, market, performance and trend</span></a>
+ <a href="/research/sectors" role="menuitem"><i>◧</i><b>Sector Analysis</b><span>Ten sectors and themes with constituents</span></a>
+ <a href="/research/reports" role="menuitem"><i>▤</i><b>Research Reports</b><span>Searchable library with filters</span></a>
+ <a href="/journal" role="menuitem"><i>✎</i><b>Investment Insights</b><span>Market commentary and articles</span></a>
  </div></div>
-<div class="it" data-secs="markets news"><button type="button" aria-expanded="false" aria-haspopup="true">Markets<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<div class="it" data-group="markets"><button type="button" aria-expanded="false" aria-haspopup="true">Markets<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+ <div class="dd two" role="menu">
+ <a href="/markets" role="menuitem"><i>◎</i><b>Market Overview</b><span>Indices, regions, sectors, calendar</span></a>
+ <a href="/markets/us" role="menuitem"><i>US</i><b>US Markets</b><span>S&amp;P 500, Nasdaq 100, US companies</span></a>
+ <a href="/markets/europe" role="menuitem"><i>EU</i><b>European Markets</b><span>Covered through Sweden today</span></a>
+ <a href="/markets/sweden" role="menuitem"><i>SE</i><b>Swedish Markets</b><span>OMXS30, krona, Swedish companies</span></a>
+ <a href="/markets/asia" role="menuitem"><i>AS</i><b>Asian Markets</b><span>Covered through India today</span></a>
+ <a href="/markets/global" role="menuitem"><i>◍</i><b>Global Indices</b><span>Indices, FX, metals, crypto</span></a>
+ <a href="/markets/indicators" role="menuitem"><i>%</i><b>Economic Indicators</b><span>Central-bank calendar</span></a>
+ <a href="/markets/news" role="menuitem"><i>N</i><b>News &amp; Calendar</b><span>Headlines and earnings dates</span></a>
+ </div></div>
+<div class="it" data-group="education"><button type="button" aria-expanded="false" aria-haspopup="true">Education<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
  <div class="dd" role="menu">
- <a href="#rs-intel" role="menuitem"><i>▤</i><b>Market overview</b><span>Indices, sectors, economic calendar</span></a>
- <a href="#markets" role="menuitem"><i>▦</i><b>RSI heatmap</b><span>Daily vs weekly RSI for every market</span></a>
- <a href="#nw-news" role="menuitem"><i>N</i><b>Market news</b><span>USA, Sweden and India headlines with tone</span></a>
- <a href="#nw-calendar" role="menuitem"><i>C</i><b>Earnings &amp; central-bank calendar</b><span>Quarterly reports, Fed and Riksbank</span></a>
+ <a href="/education" role="menuitem"><i>★</i><b>Learning Centre</b><span>Paths, featured courses and progress</span></a>
+ <a href="/education/courses" role="menuitem"><i>▶</i><b>Courses</b><span>The seven-course programme</span></a>
+ <a href="/education/topic/strategies" role="menuitem"><i>⇅</i><b>Trading Strategies</b><span>Price action, Read Test Trade, Triangle Theory</span></a>
+ <a href="/education/topic/fundamentals" role="menuitem"><i>◔</i><b>Investing Fundamentals</b><span>Markets, compounding, valuation</span></a>
+ <a href="/education/topic/technical" role="menuitem"><i>∿</i><b>Technical Analysis</b><span>Trend, levels, indicators, patterns</span></a>
+ <a href="/education/glossary" role="menuitem"><i>Aa</i><b>Glossary</b><span>Terms, formulas and books</span></a>
  </div></div>
-<div class="it" data-secs="education"><button type="button" aria-expanded="false" aria-haspopup="true">Education<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<div class="it" data-group="tools"><button type="button" aria-expanded="false" aria-haspopup="true">Tools<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
  <div class="dd" role="menu">
- <a href="#education" role="menuitem"><i>★</i><b>The Academy</b><span>Seven courses in order, quizzes and certificates</span></a>
- <hr>
- <a href="#edu-course/mk" role="menuitem"><i>1</i><b>How Markets Work</b><span>Start here</span></a>
- <a href="#edu-course/iv" role="menuitem"><i>2</i><b>Investing Fundamentals</b><span>Compounding, diversification, valuation</span></a>
- <a href="#edu-course/mc" role="menuitem"><i>3</i><b>Macro and the Economy</b><span>Rates, inflation, the cycle</span></a>
- <a href="#edu-course/ta" role="menuitem"><i>4</i><b>Technical Analysis</b><span>Trend, levels, indicators</span></a>
- <a href="#edu-course/pa" role="menuitem"><i>5</i><b>Price Action Trading</b><span>Bars, patterns, strategy</span></a>
- <a href="#edu-course/rtt" role="menuitem"><i>6</i><b>Read, Test, Trade</b><span>The core method</span></a>
- <a href="#edu-course/tri" role="menuitem"><i>7</i><b>Triangle Theory</b><span>Specialist course</span></a>
+ <a href="/tools" role="menuitem"><i>⌘</i><b>All tools</b><span>The tools directory</span></a>
+ <a href="/tools/chartogram" role="menuitem"><i>◰</i><b>Chartogram</b><span>Charts, indicators, drawing tools, scanner</span></a>
+ <a href="/tools/calculators" role="menuitem"><i>%</i><b>Calculators</b><span>Position size, risk:reward, compound growth</span></a>
+ <a href="/tools/compare" role="menuitem"><i>⇄</i><b>Stock Comparison</b><span>Compare up to four companies</span></a>
+ <a href="/tools/trading-journal" role="menuitem"><i>▤</i><b>Trading Journal</b><span>Your private trade log and reviews</span></a>
+ <a href="/markets/heatmap" role="menuitem"><i>▦</i><b>RSI Heatmap</b><span>Momentum across all markets</span></a>
  </div></div>
-<div class="it" data-secs="tools glossary chartogram"><button type="button" aria-expanded="false" aria-haspopup="true">Tools<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<div class="it" data-group="journal"><button type="button" aria-expanded="false" aria-haspopup="true">Journal<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
  <div class="dd" role="menu">
- <a href="#chartogram" role="menuitem"><i>◰</i><b>Chartogram</b><span>Charts, indicators, drawing tools, scanner, live gold</span></a>
- <a href="#rs-discover" role="menuitem"><i>⊞</i><b>Stock discovery</b><span>Screen companies by sector and performance</span></a>
- <a href="#tools" role="menuitem"><i>%</i><b>Position size &amp; risk calculator</b><span>Size every trade from its stop</span></a>
- <a href="#glossary" role="menuitem"><i>Aa</i><b>Glossary, formulas &amp; books</b><span>Terms and the reading list</span></a>
+ <a href="/journal" role="menuitem"><i>▤</i><b>Latest Articles</b><span>Everything new</span></a>
+ <a href="/journal/commentary" role="menuitem"><i>✎</i><b>Market Commentary</b><span>Weekly recap, earnings ahead, sectors</span></a>
+ <a href="/journal/education" role="menuitem"><i>★</i><b>Educational Articles</b><span>Lessons from the Academy</span></a>
  </div></div>
-<div class="it" data-secs="journal"><button type="button" aria-expanded="false" aria-haspopup="true">Journal<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<div class="it" data-group="about"><button type="button" aria-expanded="false" aria-haspopup="true">About<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
  <div class="dd" role="menu">
- <a href="#journal" role="menuitem"><i>▤</i><b>My trading journal</b><span>Private trade log, daily pages, reviews, stats</span></a>
- <a href="#nw-brief" role="menuitem"><i>✎</i><b>Market commentary</b><span>Automated news brief: tone and themes by country</span></a>
+ <a href="/about" role="menuitem"><i>i</i><b>About RiG Investors</b><span>Who we are and how we work</span></a>
+ <a href="/about/methodology" role="menuitem"><i>≡</i><b>Research Methodology</b><span>How companies are evaluated</span></a>
+ <a href="/about/data-sources" role="menuitem"><i>⛁</i><b>Data Sources</b><span>Sources, update frequency, delays</span></a>
+ <a href="/about/contact" role="menuitem"><i>@</i><b>Contact</b><span>Questions and corrections</span></a>
  </div></div>
-<div class="it" data-secs="about login signup"><a href="#about">About</a></div>
 </nav>
 <div class="hdr-right">
-<button class="gsearch" type="button" id="gs-open" aria-label="Search the site (Ctrl+K)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search companies…</span><kbd>Ctrl K</kbd></button>
-<button class="icbtn" type="button" id="theme-btn" aria-label="Switch to dark mode" title="Light / dark mode"><svg viewBox="0 0 20 20" aria-hidden="true" class="i-moon"><path d="M16.5 12.3A7 7 0 017.7 3.5a7 7 0 108.8 8.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="i-sun" hidden><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
-<a class="hdr-login" href="#login">Log in</a>
-<a class="btn primary hdr-cta" href="#signup">Get started</a>
+<button class="icbtn" type="button" id="gs-open" aria-label="Search companies and pages (Ctrl+K)" title="Search (Ctrl+K)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+<button class="icbtn" type="button" id="theme-btn" aria-label="Switch to light mode" title="Light / dark mode"><svg viewBox="0 0 20 20" aria-hidden="true" class="i-moon"><path d="M16.5 12.3A7 7 0 017.7 3.5a7 7 0 108.8 8.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="i-sun"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+<a class="hdr-login" href="/login">Log in</a>
+<a class="btn primary hdr-cta" href="/get-started">Get started</a>
 <button class="icbtn burger" type="button" aria-expanded="false" aria-controls="sitenav" aria-label="Open menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-</div>
-</div></header>
+</div></div></header>
 
 <div class="modal-bg" id="gs" aria-hidden="true">
 <div class="modal" role="dialog" aria-modal="true" aria-label="Search RiG Investors">
 <div class="q"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-<input id="gs-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search companies, tickers, courses, tools or terms…" aria-label="Search" aria-controls="gs-res" role="combobox" aria-expanded="true"><kbd>Esc</kbd></div>
+<input id="gs-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search companies, tickers, pages, courses or terms…" aria-label="Search" aria-controls="gs-res" role="combobox" aria-expanded="true"><kbd>Esc</kbd></div>
 <ul class="sres" id="gs-res" role="listbox"></ul>
 <div class="foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div>
 </div></div>
 
+<main id="main">
+<div class="notfound wrap" id="notfound" hidden><b>Page not found:</b> <code></code>. Here is the home page instead.</div>
+
 <section class="band" id="home">
-<div class="hero2"><div class="wrap">
-<p class="eyebrow" style="max-width:none">Independent research · Markets · Education · Tools</p>
+<div class="hero3"><div class="wrap h3grid">
+<div class="h3-copy">
+<p class="eyebrow">Investment research &amp; market intelligence</p>
 <h1>Research smarter.<br>Invest with confidence.</h1>
-<p class="lead">Independent market research, investment insights and analytical tools to help investors understand businesses, evaluate opportunities and make informed investment decisions.</p>
-<div class="searchwrap hero-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="home-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search a company or ticker, for example Nvidia, VOLV-B or HDFC Bank" aria-label="Search companies and tickers"></div>
-<div class="qchips"><span>Try:</span><button type="button" data-qs="home-q" data-v="NVDA">NVDA</button><button type="button" data-qs="home-q" data-v="Saab">Saab</button><button type="button" data-qs="home-q" data-v="HDFC">HDFC Bank</button><button type="button" data-qs="home-q" data-v="Volvo">Volvo</button></div>
-<div class="cta2"><a class="btn primary" href="#research">Explore research</a><a class="btn" href="#signup">Get started free</a></div>
+<p class="lead">Explore companies, analyse financial performance, understand industries and discover investment opportunities through structured research, market intelligence and analytical tools.</p>
+<div class="cta2"><a class="btn primary lg" href="/research">Explore Research</a><a class="btn lg" href="/markets">Explore Markets</a></div>
+<a class="textlink" href="/education">Start learning →</a>
+</div>
+<div class="h3-prev" id="hero-preview" aria-label="Preview of a company research page"></div>
 </div></div>
 
 <div class="wrap">
-<div class="pillars">
-<a href="#research"><i>01</i><b>Research</b><span>Company pages, sectors and stock discovery for <span data-count="companies">69</span> companies in the US, Sweden and India.</span></a>
-<a href="#markets"><i>02</i><b>Markets</b><span>Indices, sectors, RSI heatmap, news and the earnings calendar.</span></a>
-<a href="#education"><i>03</i><b>Education</b><span>A seven-course programme from how markets work to valuation and method.</span></a>
-<a href="#tools"><i>04</i><b>Tools</b><span>Chartogram charting, risk calculator and glossary.</span></a>
+<section class="hblock hs-search" aria-labelledby="h-find"><h2 id="h-find">Find and research companies</h2><p class="sub">Search companies, stock tickers and industries to explore investment opportunities.</p>
+<div class="searchwrap big"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="home-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search company name, ticker or sector..." aria-label="Search company name, ticker or sector"><button class="btn primary search-go" type="button">Search</button></div>
+<p class="qhint">Examples: <a href="/research/company/NVDA">NVDA</a> · <a href="/research/company/VOLV-B_ST">VOLV-B</a> · <a href="/research/company/HDFCBANK_NS">HDFC Bank</a> · <a href="/research/sectors/defence">Defence</a></p></section>
+
+<div id="home-dyn">
+<section class="hblock" aria-labelledby="h-snap"><div class="sec-h"><h2 id="h-snap">Market snapshot</h2><a href="/markets">View all markets →</a></div><div class="mgrid six" id="home-snap"></div><p class="src" id="home-snap-src"></p></section>
+<section class="hblock" aria-labelledby="h-feat"><div class="sec-h"><div><h2 id="h-feat">Explore investment research</h2><p class="sub">Discover company analysis, sector insights and research-driven investment perspectives.</p></div></div><div class="rgrid4" id="home-feat"></div><div class="row-act"><a class="btn" href="/research">Explore all research</a></div></section>
+<section class="hblock" aria-labelledby="h-disc"><div class="sec-h"><h2 id="h-disc">Discover companies worth researching</h2><a href="/research/companies">All companies →</a></div><div class="tabs pills" role="tablist" id="home-disc-tabs" aria-label="Company categories"></div><div class="cgrid" id="home-disc" role="tabpanel"></div></section>
+<section class="hblock" aria-labelledby="h-sect"><div class="sec-h"><h2 id="h-sect">Understand the industries shaping tomorrow</h2><a href="/research/sectors">All sectors →</a></div><div class="sgrid four" id="home-sect"></div></section>
 </div>
 
-<div class="hsec"><div class="hsec-h"><h2>Featured research</h2><a href="#research">All research →</a></div>
-<div class="rgrid3" id="home-featured"><div class="loading"><span class="spin"></span>Loading research…</div></div></div>
+<section class="hblock" aria-labelledby="h-tools"><div class="sec-h"><h2 id="h-tools">Tools to support better investment decisions</h2><a href="/tools">All tools →</a></div>
+<div class="tgrid">
+<div class="tcard"><i>◰</i><h3>Chartogram</h3><p class="tp">Charting and technical analysis</p><p>Candlestick charts with indicators, drawing tools, a scanner and live gold, for every covered market.</p><a class="btn sm" href="/tools/chartogram">Open tool</a></div>
+<div class="tcard"><i>⇄</i><h3>Stock Comparison</h3><p class="tp">Side-by-side company analysis</p><p>Compare up to four companies on rebased performance, volatility, drawdown and trend.</p><a class="btn sm" href="/tools/compare">Open tool</a></div>
+<div class="tcard"><i>%</i><h3>Financial Calculators</h3><p class="tp">Position sizing and compounding</p><p>Size a trade from its stop and risk:reward, or project long-term compound growth.</p><a class="btn sm" href="/tools/calculators">Open tool</a></div>
+<div class="tcard"><i>▤</i><h3>Trading Journal</h3><p class="tp">Record and review your decisions</p><p>A private log of trades, emotions, daily pages and weekly reviews, with statistics.</p><a class="btn sm" href="/tools/trading-journal">Open tool</a></div>
+</div></section>
 
-<div class="hsec"><div class="hsec-h"><h2>Market intelligence</h2><a href="#rs-intel">Full market overview →</a></div>
-<div class="itiles" id="home-intel"><div class="loading"><span class="spin"></span>Loading markets…</div></div>
-<p class="note src" id="home-src"></p></div>
+<section class="hblock" aria-labelledby="h-edu"><div class="sec-h"><h2 id="h-edu">Build your investment knowledge</h2><a href="/education">Education Centre →</a></div><div class="edu-home" id="home-edu"></div></section>
 
-<div class="hsec two">
-<div><div class="hsec-h"><h2>Investment tools</h2><a href="#tools">All tools →</a></div>
-<div class="toollist">
-<a href="#chartogram"><i>◰</i><span><b>Chartogram</b><span>Candlestick charts, indicators, drawing tools and a scanner</span></span><em>Free</em></a>
-<a href="#rs-discover"><i>⊞</i><span><b>Stock discovery</b><span>Filter companies by sector, market, performance and trend</span></span><em>Free</em></a>
-<a href="#tools"><i>%</i><span><b>Position size &amp; risk calculator</b><span>Size a trade from its stop and see risk:reward</span></span><em>Free</em></a>
-<a href="#glossary"><i>Aa</i><span><b>Glossary &amp; formulas</b><span>Terms and the reading list behind the courses</span></span><em>Free</em></a>
-</div></div>
-<div><div class="hsec-h"><h2>Education and learning</h2><a href="#education">The Academy →</a></div>
-<ol class="courselist">
-<li><a href="#edu-course/mk"><b>How Markets Work</b><span>Start here</span></a></li>
-<li><a href="#edu-course/iv"><b>Investing Fundamentals</b><span>Compounding, valuation</span></a></li>
-<li><a href="#edu-course/mc"><b>Macro and the Economy</b><span>Rates, inflation</span></a></li>
-<li><a href="#edu-course/ta"><b>Technical Analysis</b><span>Trend, levels</span></a></li>
-<li><a href="#edu-course/pa"><b>Price Action Trading</b><span>Patterns, strategy</span></a></li>
-<li><a href="#edu-course/rtt"><b>Read, Test, Trade</b><span>Core method</span></a></li>
-<li><a href="#edu-course/tri"><b>Triangle Theory</b><span>Specialist</span></a></li>
-</ol><p class="note">Educational material, separate from investment research. 68 lessons and 65 graded quizzes with certificates.</p></div>
-</div>
+<section class="hblock" aria-labelledby="h-ins"><div class="sec-h"><h2 id="h-ins">Latest market insights</h2><a href="/journal">All articles →</a></div><div class="agrid" id="home-ins"></div></section>
 
-<div class="hsec two">
-<div><div class="hsec-h"><h2>Latest insights</h2><a href="#rs-latest">More →</a></div><ul class="ltlist" id="home-latest"><li class="loading"><span class="spin"></span>Loading…</li></ul></div>
-<div><div class="hsec-h"><h2>Your journal</h2><a href="#journal">Open →</a></div>
-<a class="jcard" href="#journal"><b>Trading Journal</b><span>A private notebook for every trade: entries, exits, risk in R, emotions, daily pages, weekly reviews and statistics. Saved in your browser, or in your Claude account when you open RiG Investors in Claude.</span><em>Free · private to you</em></a></div>
-</div>
-
-<div class="hsec" id="membership"><div class="hsec-h"><h2>Membership</h2></div>
+<section class="hblock" id="membership" aria-labelledby="h-mem"><div class="sec-h"><h2 id="h-mem">Choose how you want to explore RiG Investors</h2></div>
 <div class="plans">
 <div class="plan-c"><div class="pl-h"><b>Free</b><span class="badge up">Available now</span></div><ul>
-<li>Company pages with verified price data, performance and technical position</li><li>Sector research and stock discovery</li><li>Market overview, news and earnings calendar</li><li>The full seven-course Academy with certificates</li><li>Chartogram, risk calculator, glossary and trading journal</li></ul>
-<a class="btn primary" href="#signup">Get started free</a></div>
-<div class="plan-c prem"><div class="pl-h"><b>Premium</b><span class="badge prem">Planned</span></div><ul>
-<li>Advanced company research: financial statements, profitability, cash flow</li><li>Detailed valuation analysis with stated assumptions</li><li>Premium research reports written by analysts</li><li>Advanced screening on fundamentals and valuation</li><li>Enhanced analytical tools</li></ul>
-<a class="btn" href="#signup">Join the waiting list</a><p class="note">Not on sale yet. Nothing is charged; everything on the site today is free.</p></div>
-</div></div>
-
-<div class="hsec about-s"><div><h2>About RiG Investors</h2><p>RiG stands for Research, Intelligence, Growth. We build independent, transparent research and education for beginners and experienced investors alike: verified data kept separate from opinion, methods explained, limits stated.</p><a href="#about">More about us →</a> · <a href="#rs-method">Our methodology →</a></div></div>
-</div>
-</section>
-
-<section class="band" id="research">
-<div class="rs-hero"><div class="wrap">
-<h1>Discover. Analyse. Invest.</h1>
-<p class="lead">Explore companies, understand industries and discover investment opportunities through structured financial research and analytical insights.</p>
-<div class="searchwrap hero-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="rs-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search companies, tickers or industries…" aria-label="Search companies, tickers or industries"></div>
-<p class="rs-cover note" id="rs-cover">&nbsp;</p>
-<nav class="rs-cats" aria-label="Research categories"><a href="#rs-featured-h">Featured</a><a href="#rs-company">Company research</a><a href="#rs-sectors">Sectors</a><a href="#rs-intel">Market intelligence</a><a href="#rs-discover">Stock discovery</a><a href="#rs-latest">Latest</a><a href="#rs-method">Methodology</a></nav>
-</div></div>
-<div class="wrap">
-<div class="rsec"><div class="hsec-h"><h2 id="rs-featured-h">Featured research</h2><span class="note">Data reports generated from verified prices. Analyst research: none published yet.</span></div><div class="rfeat" id="rs-featured"><div class="loading"><span class="spin"></span>Loading research…</div></div></div>
-
-<div class="rsec" id="rs-company"><div class="hsec-h"><h2>Company analysis</h2><span class="note">Pick a company to open its research page</span></div>
-<div class="ptiles" id="rs-popular"></div>
-<details class="coverage"><summary>What a company page covers today, and what is planned</summary>
-<ul class="cover"><li><span class="vtag v">Verified market data</span><b>Overview, price performance, earnings dates, news</b><span>From Google Finance prices, company report dates and public news feeds</span></li><li><span class="vtag c">Calculated from verified data</span><b>Technical position and market-based risk indicators</b><span>Trend, RSI, volatility, drawdown</span></li><li><span class="vtag n">Not available yet</span><b>Business model, revenue and earnings, profitability, balance sheet, cash flow, growth, valuation, competitive position, investment thesis</b><span>Needs audited financial data and analyst research; planned for premium</span></li></ul></details></div>
-
-<div class="rsec" id="rs-sectors"><div class="hsec-h"><h2>Sector and industry research</h2><span class="note">Equal-weighted performance of the companies we cover in each sector</span></div><div class="sgrid" id="rs-sector-grid"><div class="loading"><span class="spin"></span>Loading sectors…</div></div></div>
-
-<div class="rsec" id="rs-intel"><div class="hsec-h"><h2>Market intelligence</h2></div>
-<div class="itiles" id="rs-idx"></div>
-<div class="intel3">
-<div class="card"><div class="ch"><h3>Sector performance</h3><label class="mini">Period <select id="rs-sper"><option value="d1">1 day</option><option value="m1" selected>1 month</option><option value="m3">3 months</option><option value="y1">1 year</option></select></label></div><div id="rs-sbars"></div></div>
-<div class="card"><div class="ch"><h3>Economic calendar</h3></div><div id="rs-econ"></div></div>
-<div class="card"><div class="ch"><h3>Market developments</h3></div><ul class="nlist" id="rs-dev"></ul><p><a href="#nw-news">All market news →</a></p></div>
-</div>
-<p class="note src" id="rs-src"></p></div>
-
-<div class="rsec" id="rs-discover"><div class="hsec-h"><h2>Stock discovery</h2><span class="note" id="rs-disc-count"></span></div>
-<form class="dfilters" id="rs-disc-form" onsubmit="return false">
-<label class="dq">Company<input id="dq" type="search" placeholder="Name, ticker or industry"></label>
-<label>Sector<select id="dsec"><option value="">All sectors</option></select></label>
-<label>Market<select id="dmkt"><option value="">All markets</option><option value="US">United States</option><option value="Sweden">Sweden</option><option value="India">India</option></select></label>
-<label>Performance<span class="pair"><select id="dper" aria-label="Period"><option value="d1">1 day</option><option value="m1" selected>1 month</option><option value="m3">3 months</option><option value="y1">1 year</option></select><select id="dcond" aria-label="Condition"><option value="">Any</option><option value="up">Rising</option><option value="dn">Falling</option><option value="up10">Up more than 10%</option><option value="dn10">Down more than 10%</option></select></span></label>
-<label>Trend<select id="dtrend"><option value="">Any</option><option value="Above">Above 200-day average</option><option value="Below">Below 200-day average</option></select></label>
-<label>RSI<select id="drsi"><option value="">Any</option><option value="lo">Below 30</option><option value="mid">30 to 70</option><option value="hi">Above 70</option></select></label>
-<label class="dis" title="Needs fundamentals data">Company size<select disabled><option>Needs market-cap data · planned</option></select></label>
-<label class="dis" title="Needs fundamentals data">Valuation<select disabled><option>P/E, EV/EBIT · premium, planned</option></select></label>
-<button class="btn sm ghost" type="button" id="rs-disc-reset">Reset</button>
-</form>
-<div id="rs-disc-body"><div class="loading"><span class="spin"></span>Loading companies…</div></div></div>
-
-<div class="rsec" id="rs-latest"><div class="hsec-h"><h2>Latest research and insights</h2></div>
-<div class="tabs" role="tablist" id="rs-latest-tabs"><button type="button" role="tab" data-f="all" aria-selected="true">All</button><button type="button" role="tab" data-f="company" aria-selected="false">Company research</button><button type="button" role="tab" data-f="sector" aria-selected="false">Sector research</button><button type="button" role="tab" data-f="commentary" aria-selected="false">Market commentary</button><button type="button" role="tab" data-f="education" aria-selected="false">Educational</button></div>
-<ul class="ltlist" id="rs-latest-list"></ul></div>
-
-<div class="rsec" id="rs-method"><div class="hsec-h"><h2>Methodology and transparency</h2></div>
-<div class="method">
-<div><h3>How companies are evaluated</h3><p>Today every company page shows verified market data (prices, returns, 52-week range, report dates, headlines) and indicators calculated from it (trend against the 200-day average, 14-day RSI, annualised volatility, largest fall). Each figure is labelled as verified, calculated or estimated.</p></div>
-<div><h3>Financial metrics</h3><p>Planned company research will use revenue and earnings growth, gross, operating and net margins, return on equity and invested capital, net debt, operating and free cash flow. These appear only once they come from audited filings through a verified data source.</p></div>
-<div><h3>Valuation approach</h3><p>Planned: multiples (P/E, EV/EBIT, EV/sales, free-cash-flow yield) compared with sector peers and the company's own history, plus discounted-cash-flow models with every assumption stated. No valuation is shown until then.</p></div>
-<div><h3>How risks are assessed</h3><p>Market-based risks are measured from prices: volatility, drawdowns, trend and event risk around report dates. Business, balance-sheet and competitive risks need written analysis and will be marked as opinion.</p></div>
-<div><h3>Data sources and updates</h3><p>Prices: daily closes from Google Finance, collected in the RiG Google Sheet and refreshed every weekday morning (Stockholm time); intraday prices can be up to 20 minutes delayed. Report dates: stockanalysis.com. Central-bank dates: federalreserve.gov and riksbank.se. Headlines: Google News, Fed, Riksbank and RBI feeds.</p></div>
-<div><h3>Limitations</h3><p>Coverage is <span data-count="companies">69</span> companies. No fundamentals or analyst ratings yet. Data can be delayed or contain errors. Research describes the past and does not predict or guarantee future returns. Nothing here is personal investment advice.</p></div>
-</div></div>
-</div>
-</section>
-
-<section class="band" id="company"><div class="wrap">
-<div id="co-body"><div class="loading"><span class="spin"></span>Loading company research…</div></div>
+<li>Selected research: company and sector data reports</li><li>Basic market information: indices, regions, sectors, news, calendar</li><li>Educational content: all seven courses with certificates</li><li>Basic analytical tools: Chartogram, screener, comparison, calculators, journal</li></ul>
+<a class="btn primary" href="/get-started">Create free account</a></div>
+<div class="plan-c prem"><div class="pl-h"><b>Premium</b><span class="badge prem">Planned · not available yet</span></div><ul>
+<li>Extended research access and premium reports</li><li>Advanced company analysis: financial statements, margins, cash flow</li><li>Enhanced valuation tools</li><li>Advanced market intelligence</li></ul>
+<a class="btn" href="/get-started">Join the waiting list</a><p class="note">Not on sale. Nothing is charged today, and these features do not exist yet.</p></div>
 </div></section>
 
-<section class="band alt" id="login"><div class="wrap narrow">
-<h2>Log in</h2>
-<p class="lead">Member accounts are on the way.</p>
-<div class="card"><p>RiG Investors does not have its own log-in yet, and you don't need one: everything on the site is free and open today.</p>
-<ul class="plist"><li><b>Your journal and course progress</b> are saved automatically: in this browser, or in your Claude account when you open RiG Investors in Claude.</li><li><b>Want updates and early access to premium research?</b> Register with your email and we'll tell you when member accounts open.</li></ul>
-<p><a class="btn primary" href="#signup">Get started</a> <a class="btn" href="#journal">Open my journal</a></p></div>
-</div></section>
-
-<section class="band black frame" id="chartogram">
-<div class="sechead">
-<h2>Chartogram</h2>
-<p class="note" style="margin:0">Trading dashboard with real daily prices for stocks, forex, gold, indices and crypto. <a href="chartogram/index.html">Open it on its own page</a> for the most room.</p>
+<section class="hblock finalcta"><h2>Make better-informed investment decisions.</h2><p>Explore companies, understand markets and build your investment knowledge with RiG Investors.</p><div class="cta2"><a class="btn primary lg" href="/research">Explore Research</a><a class="btn lg" href="/get-started">Create Free Account</a></div></section>
 </div>
-<iframe data-src="chartogram/index.html" title="Chartogram trading dashboard" style="display:block;width:100%;height:calc(100vh - 150px);min-height:640px;border:1px solid #232a36;border-radius:14px;background:#0b0e14"></iframe>
 </section>
 
-<section class="band alt" id="markets"><div class="wrap">
-<h2>Where <span id="mk-n">all</span> markets stand: daily vs weekly RSI</h2>
+<section class="band" id="research"><div class="wrap"><div class="crumbs-slot"></div><div id="research-view"></div></div></section>
+<section class="band" id="company"><div class="wrap"><div class="crumbs-slot"></div><div id="company-view"></div></div></section>
+<section class="band" id="markets"><div class="wrap"><div class="crumbs-slot"></div><div id="markets-view"></div></div></section>
+<section class="band" id="heatmap"><div class="wrap">
+<div class="crumbs-slot"></div><h1 class="ptitle">RSI heatmap: where <span id="mk-n">all</span> markets stand</h1>
 <p class="lead" id="mk-lead">Loading market data…</p>
 <p class="note" id="mk-live" style="margin-top:-8px">Connecting live prices…</p>
 <div class="kpis" id="mk-kpis"></div>
@@ -480,30 +406,114 @@ header .wrap{position:relative}
 </div>
 <p class="note" style="margin-top:18px" id="mk-src">Source: the "Top 20 S&amp;P 500 Signals (live)" Google Sheet (Data, HistOHLCV and Markets tabs), daily prices from Google Finance. Forex, crypto and indices have daily closes only. Google Finance has no spot gold or silver, so the gold and silver ETFs GLD and SLV stand in for them. RSI is 14-period (Wilder). Weekly RSI uses each week's last close, so the current week is still forming. SMA 200 is the 200-day simple average of closes. Volume ratio is the last session's volume over the average of the 20 before it, and is available for all stocks and the metal ETFs; forex, crypto and indices have no volume data. A technical screen, not financial advice.</p>
 </div></section>
-
-<section class="band black frame" id="education">
-<div class="sechead">
-<h2>Education: the Academy</h2>
-<p class="note" style="margin:0">Seven courses in order, from how markets work to a tested trading method. <a href="chartogram/edu.html">Open on its own page</a></p>
+<section class="band frame" id="news"><div class="crumbs-slot fwrap"></div><div class="sechead"><h1>Market news &amp; calendar</h1><p class="note">Headlines for the USA, Sweden and India, quarterly report dates and central-bank decisions. <a href="chartogram/news.html" target="_blank">Open on its own page</a></p></div><iframe id="newsfr" data-src="chartogram/news.html" title="RiG Investors market news and calendar" style="display:block;width:100%;height:calc(100vh - 90px);min-height:640px;border:0;border-radius:14px;background:#F6F7F9"></iframe></section>
+<section class="band" id="education"><div class="wrap"><div class="crumbs-slot"></div><div id="education-view"></div></div></section>
+<section class="band frame" id="academy"><div class="crumbs-slot fwrap"></div><div class="sechead"><h1>Courses</h1><p class="note">Seven courses in order, with quizzes, grades and certificates. <a href="chartogram/edu.html" target="_blank">Open on its own page</a></p></div><iframe id="edufr" data-src="chartogram/edu.html" title="RiG Education: Trading and Investing Program" style="display:block;width:100%;height:calc(100vh - 90px);min-height:640px;border:0;border-radius:14px;background:#fff"></iframe></section>
+<section class="band" id="glossary"><div class="wrap"><div class="crumbs-slot"></div>
+<h1 class="ptitle">Glossary and formulas</h1>
+<div class="gl">
+<div class="scroll"><table>
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>R</td><td>The amount risked on one trade. Results are measured in multiples of R.</td></tr>
+<tr><td>BOS</td><td>Break of structure: a close beyond the last swing in the trend's direction.</td></tr>
+<tr><td>CHoCH</td><td>Change of character: the first close beyond the last swing against the trend.</td></tr>
+<tr><td>IS / OOS</td><td>In-sample (data used to build) and out-of-sample (unseen data used to test).</td></tr>
+<tr><td>Walk-forward</td><td>Repeated tune-then-test on rolling windows.</td></tr>
+<tr><td>Drawdown</td><td>Fall from an equity peak to a later low.</td></tr>
+<tr><td>Monte Carlo</td><td>Shuffling trade order many times to see the range of possible drawdowns.</td></tr>
+<tr><td>Slippage</td><td>Difference between the expected price and the price you got.</td></tr>
+<tr><td>Kill switch</td><td>A pre-set loss level at which you stop a strategy and review it.</td></tr>
+</tbody></table></div>
+<div>
+<div class="formula"><h4>Expectancy</h4><p><code>E = W × avg win − (1 − W) × avg loss</code></p><p>Example: 0.40 × 2.5 − 0.60 × 1 = +0.40R per trade.</p></div>
+<div class="formula"><h4>Position size</h4><p><code>Size = (Account × Risk %) ÷ (|Entry − Stop| × Value per point)</code></p></div>
+<div class="formula"><h4>Profit factor</h4><p><code>PF = Gross profit ÷ Gross loss</code></p></div>
 </div>
-<iframe id="edufr" data-src="chartogram/edu.html" title="RiG Education: Trading and Investing Program" style="display:block;width:100%;height:calc(100vh - 90px);min-height:640px;border:0;border-radius:14px;background:#fff"></iframe>
-</section>
-
-<section class="band black frame" id="news">
-<div class="sechead">
-<h2>Markets: news &amp; calendar</h2>
-<p class="note" style="margin:0">Market headlines with a plain-language reading, quarterly report dates and central-bank decisions. <a href="chartogram/news.html">Open on its own page</a></p>
 </div>
-<iframe id="newsfr" data-src="chartogram/news.html" title="RiG Investors market news and calendar" style="display:block;width:100%;height:calc(100vh - 90px);min-height:640px;border:0;border-radius:14px;background:#F6F7F9"></iframe>
-</section>
-
-<section class="band black frame" id="journal">
-<div class="sechead">
-<h2>Journal: my trading journal</h2>
-<p class="note" style="margin:0">Your private trading notebook: every trade, daily pages, weekly reviews and statistics. <a href="chartogram/journal.html">Open on its own page</a></p>
+<h3>Reading list from the people in this course</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Book</th><th>Author</th><th>Year</th><th>Read with</th></tr></thead>
+<tbody>
+<tr><td><em>Reminiscences of a Stock Operator</em></td><td>Edwin Lefèvre (about Jesse Livermore)</td><td>1923</td><td>Chapters 1 and 4</td></tr>
+<tr><td><em>The Stock Market Barometer</em></td><td>William Hamilton (Dow Theory)</td><td>1922</td><td>Lesson 1.2</td></tr>
+<tr><td><em>The Intelligent Investor</em></td><td>Benjamin Graham</td><td>1949</td><td>Lesson 2.6</td></tr>
+<tr><td><em>Japanese Candlestick Charting Techniques</em></td><td>Steve Nison</td><td>1991</td><td>Lesson 1.4</td></tr>
+<tr><td><em>Market Wizards</em></td><td>Jack Schwager</td><td>1989</td><td>Chapters 3 and 4</td></tr>
+<tr><td><em>The Complete TurtleTrader</em></td><td>Michael Covel</td><td>2007</td><td>Lesson 3.5</td></tr>
+<tr><td><em>Design, Testing and Optimization of Trading Systems</em></td><td>Robert Pardo</td><td>1992</td><td>Lesson 3.3</td></tr>
+<tr><td><em>Trade Your Way to Financial Freedom</em></td><td>Van K. Tharp</td><td>Late 1990s</td><td>Lesson 3.2</td></tr>
+<tr><td><em>Thinking, Fast and Slow</em></td><td>Daniel Kahneman</td><td>2011</td><td>Lesson 4.2</td></tr>
+<tr><td><em>Trading in the Zone</em></td><td>Mark Douglas</td><td>2000</td><td>Lesson 4.2</td></tr>
+</tbody></table></div>
+<p class="note">Quotes and dates are reproduced from widely published sources. Check them against the original books before sharing this site publicly.</p>
 </div>
-<iframe id="journalfr" data-src="chartogram/journal.html" title="RiG Investors Trading Journal" style="display:block;width:100%;height:calc(100vh - 90px);min-height:640px;border:0;border-radius:14px;background:#F6F7F9"></iframe>
-</section>
+</div></section>
+
+<section class="band" id="tools"><div class="wrap"><div class="crumbs-slot"></div>
+<header class="phead"><h1>Tools</h1><p class="lead">Analytical and trading tools that work with the same market data as our research.</p></header>
+<h2 class="grp-h">Market analysis</h2><div class="tgrid">
+<div class="tcard"><i>◰</i><h3>Chartogram</h3><p class="tp">Charting and technical analysis</p><p>Candlestick, bar and line charts with indicators, drawing tools, volume and VWAP, a scanner and a live gold price.</p><a class="btn sm" href="/tools/chartogram">Open Chartogram</a></div>
+<div class="tcard"><i>◎</i><h3>Market dashboard</h3><p class="tp">Indices, regions and sectors</p><p>The market overview: global indices, regional markets, sector performance and the economic calendar.</p><a class="btn sm" href="/markets">Open dashboard</a></div>
+<div class="tcard"><i>⇄</i><h3>Stock comparison</h3><p class="tp">Compare companies</p><p>Up to four companies on one rebased chart, with a side-by-side table of returns and risk.</p><a class="btn sm" href="/tools/compare">Compare stocks</a></div>
+</div>
+<h2 class="grp-h">Investment analysis</h2><div class="tgrid">
+<div class="tcard"><i>⊞</i><h3>Stock screener</h3><p class="tp">Find companies</p><p>Filter covered companies by sector, market, performance, trend and RSI.</p><a class="btn sm" href="/research/screener">Open screener</a></div>
+<div class="tcard"><i>%</i><h3>Financial calculators</h3><p class="tp">Position size and compound growth</p><p>Size a trade from its stop and risk:reward; project how regular saving compounds over time.</p><a class="btn sm" href="/tools/calculators">Open calculators</a></div>
+<div class="tcard"><i>∿</i><h3>Financial analysis</h3><p class="tp">Return and risk table</p><p>Returns, volatility and drawdowns for every covered company, sortable by sector.</p><a class="btn sm" href="/research/financial-analysis">Open analysis</a></div>
+<div class="tcard off"><i>≈</i><h3>Valuation tools</h3><p class="tp">Not available yet</p><p>Multiples and DCF need audited financial data, which is not connected. <a href="/research/valuation">Read about the plan</a>.</p><span class="badge">Planned</span></div>
+</div>
+<h2 class="grp-h">Trading</h2><div class="tgrid">
+<div class="tcard"><i>▤</i><h3>Trading journal</h3><p class="tp">Record and review trades</p><p>A private notebook: trades in R, checklists, emotions, daily pages, weekly reviews and statistics.</p><a class="btn sm" href="/tools/trading-journal">Open journal</a></div>
+<div class="tcard"><i>▦</i><h3>RSI heatmap</h3><p class="tp">Momentum across markets</p><p>Daily vs weekly RSI for every instrument, with trend and volume filters.</p><a class="btn sm" href="/markets/heatmap">Open heatmap</a></div>
+<div class="tcard"><i>⌁</i><h3>Technical analysis tools</h3><p class="tp">Indicators and drawing</p><p>Moving averages, RSI, structure tools and the scanner live inside Chartogram.</p><a class="btn sm" href="/tools/chartogram">Open in Chartogram</a></div>
+</div></div></section>
+
+<section class="band frame" id="chartogram"><div class="crumbs-slot fwrap"></div><div class="sechead"><h1>Chartogram</h1><p class="note">Charts, indicators, drawing tools, a scanner and live gold. <a href="chartogram/index.html" target="_blank">Open on its own page</a> for the most room.</p></div><iframe data-src="chartogram/index.html" title="Chartogram trading dashboard" style="display:block;width:100%;height:calc(100vh - 150px);min-height:640px;border:1px solid #232a36;border-radius:14px;background:#0b0e14"></iframe></section>
+<section class="band" id="calculator"><div class="wrap"><div class="crumbs-slot"></div>
+<h1 class="ptitle">Calculators</h1><h2>Position size and risk-reward calculator</h2>
+<p>Size every trade from your stop, then copy a summary to send with your chart for review.</p>
+<div class="tool">
+<form class="fields" id="calc" onsubmit="return false">
+<label>Account balance<input id="acct" type="number" inputmode="decimal" value="10000" step="any"></label>
+<label>Risk per trade (%)<input id="risk" type="number" inputmode="decimal" value="1" step="0.05"></label>
+<label>Entry price<input id="entry" type="number" inputmode="decimal" value="2915" step="any"></label>
+<label>Stop loss<input id="stop" type="number" inputmode="decimal" value="2905" step="any"></label>
+<label>Target<input id="target" type="number" inputmode="decimal" value="2935" step="any"></label>
+<label>Contract size (oz per lot)<input id="size" type="number" inputmode="decimal" value="100" step="any"></label>
+<label class="wide">Strategy and reasoning<textarea id="why">SMA 21 pullback. D1 and H4 uptrend, price held the previous day low and the H4 higher low.</textarea></label>
+</form>
+<div>
+<div class="out" aria-live="polite">
+<dl>
+<div><dt>Money at risk</dt><dd id="o-risk"></dd></div>
+<div><dt>Position size</dt><dd id="o-lots"></dd></div>
+<div><dt>Stop distance</dt><dd id="o-dist"></dd></div>
+<div><dt>Risk : reward</dt><dd id="o-rr"></dd></div>
+</dl>
+<button class="btn" id="copy" type="button">Copy review summary</button>
+<p id="msg"></p>
+</div>
+<p style="font-size:14px;color:var(--mute)">Pre-filled values are an example. Check your broker's contract size and minimum lot step before trading.</p>
+</div>
+</div>
+
+<h2 id="compound-h" style="margin-top:56px">Compound growth calculator</h2>
+<p>See how a starting amount and regular monthly saving could grow at a fixed annual return. An illustration of compounding, not a forecast: real returns vary year to year.</p>
+<div class="tool">
+<form class="fields" id="cg" onsubmit="return false">
+<label>Starting amount<input id="cg-p" type="number" inputmode="decimal" value="10000" step="any" min="0"></label>
+<label>Monthly saving<input id="cg-m" type="number" inputmode="decimal" value="1000" step="any" min="0"></label>
+<label>Annual return (%)<input id="cg-r" type="number" inputmode="decimal" value="6" step="0.1"></label>
+<label>Years<input id="cg-y" type="number" inputmode="numeric" value="20" step="1" min="1" max="60"></label>
+<label>Annual fee (%)<input id="cg-f" type="number" inputmode="decimal" value="0.3" step="0.05" min="0"></label>
+</form>
+<div class="out"><dl><div><dt>Final value</dt><dd id="cg-v">–</dd></div><div><dt>Total paid in</dt><dd id="cg-in">–</dd></div><div><dt>Growth</dt><dd id="cg-g">–</dd></div><div><dt>Lost to fees</dt><dd id="cg-fee">–</dd></div></dl><div id="cg-chart" class="cg-chart" aria-hidden="true"></div></div>
+</div>
+</div></section>
+<section class="band" id="compare"><div class="wrap"><div class="crumbs-slot"></div><div id="compare-view"></div></div></section>
+<section class="band frame" id="tradingjournal"><div class="crumbs-slot fwrap"></div><div class="sechead"><h1>Trading journal</h1><p class="note">Your private trading notebook: trades, daily pages, weekly reviews and statistics. <a href="chartogram/journal.html" target="_blank">Open on its own page</a></p></div><iframe id="journalfr" data-src="chartogram/journal.html" title="RiG Investors Trading Journal" style="display:block;width:100%;height:calc(100vh - 90px);min-height:640px;border:0;border-radius:14px;background:#F6F7F9"></iframe></section>
+<section class="band" id="journal"><div class="wrap"><div class="crumbs-slot"></div><div id="journal-view"></div></div></section>
 <section class="band" id="about"><div class="wrap">
 <h2>About RiG Investors</h2>
 <p class="lead">RiG Investors (Research, Intelligence, Growth) is an independent research and investment platform for beginners and experienced investors: company and sector research built on verified data, market intelligence, a full education programme and practical tools. We keep verified data, calculations and opinion clearly apart, explain our methods and state our limits.</p>
@@ -526,8 +536,9 @@ header .wrap{position:relative}
 <div class="warn"><b>Important.</b> RiG Investors is education, not financial advice. Trading and investing carry a real risk of loss, and past results don't guarantee future ones. Practise on a demo account first and never risk money you can't afford to lose.</div>
 <div class="cta" style="justify-content:flex-start"><a class="btn main" href="#signup">Sign up</a><a class="btn" href="#edu-course/mk">Start Course 1</a></div>
 </div></section>
-
-<section class="band alt" id="signup"><div class="wrap">
+<section class="band" id="aboutx"><div class="wrap"><div class="crumbs-slot"></div><div id="aboutx-view"></div></div></section>
+<section class="band" id="legal"><div class="wrap narrow2"><div class="crumbs-slot"></div><div id="legal-view"></div></div></section>
+<section class="band" id="signup"><div class="wrap"><div class="crumbs-slot"></div>
 <h2>Get started</h2>
 <p class="lead">Join RiG Investors to hear about new courses, classes and updates. It's free.</p>
 <div class="signup">
@@ -568,85 +579,32 @@ header .wrap{position:relative}
 <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Country</th><th>Experience</th><th>Interests</th><th>Heard</th><th>Message</th></tr></thead><tbody id="su-rows"></tbody></table></div>
 </div>
 </div></section>
-<section class="band black" id="tools"><div class="wrap">
-<h2>Position size and risk-reward calculator</h2>
-<p>Size every trade from your stop, then copy a summary to send with your chart for review.</p>
-<div class="tool">
-<form class="fields" id="calc" onsubmit="return false">
-<label>Account balance<input id="acct" type="number" inputmode="decimal" value="10000" step="any"></label>
-<label>Risk per trade (%)<input id="risk" type="number" inputmode="decimal" value="1" step="0.05"></label>
-<label>Entry price<input id="entry" type="number" inputmode="decimal" value="2915" step="any"></label>
-<label>Stop loss<input id="stop" type="number" inputmode="decimal" value="2905" step="any"></label>
-<label>Target<input id="target" type="number" inputmode="decimal" value="2935" step="any"></label>
-<label>Contract size (oz per lot)<input id="size" type="number" inputmode="decimal" value="100" step="any"></label>
-<label class="wide">Strategy and reasoning<textarea id="why">SMA 21 pullback. D1 and H4 uptrend, price held the previous day low and the H4 higher low.</textarea></label>
-</form>
-<div>
-<div class="out" aria-live="polite">
-<dl>
-<div><dt>Money at risk</dt><dd id="o-risk"></dd></div>
-<div><dt>Position size</dt><dd id="o-lots"></dd></div>
-<div><dt>Stop distance</dt><dd id="o-dist"></dd></div>
-<div><dt>Risk : reward</dt><dd id="o-rr"></dd></div>
-</dl>
-<button class="btn" id="copy" type="button">Copy review summary</button>
-<p id="msg"></p>
-</div>
-<p style="font-size:14px;color:var(--mute)">Pre-filled values are an example. Check your broker's contract size and minimum lot step before trading.</p>
-</div>
-</div>
+<section class="band" id="login"><div class="wrap narrow"><div class="crumbs-slot"></div>
+<h2>Log in</h2>
+<p class="lead">Member accounts are on the way.</p>
+<div class="card"><p>RiG Investors does not have its own log-in yet, and you don't need one: everything on the site is free and open today.</p>
+<ul class="plist"><li><b>Your journal and course progress</b> are saved automatically: in this browser, or in your Claude account when you open RiG Investors in Claude.</li><li><b>Want updates and early access to premium research?</b> Register with your email and we'll tell you when member accounts open.</li></ul>
+<p><a class="btn primary" href="#signup">Get started</a> <a class="btn" href="#journal">Open my journal</a></p></div>
 </div></section>
+<template id="tpl-method"><div class="method">
+<div><h3>How companies are evaluated</h3><p>Today every company page shows verified market data (prices, returns, 52-week range, report dates, headlines) and indicators calculated from it (trend against the 200-day average, 14-day RSI, annualised volatility, largest fall). Each figure is labelled as verified, calculated or estimated.</p></div>
+<div><h3>Financial metrics</h3><p>Planned company research will use revenue and earnings growth, gross, operating and net margins, return on equity and invested capital, net debt, operating and free cash flow. These appear only once they come from audited filings through a verified data source.</p></div>
+<div><h3>Valuation approach</h3><p>Planned: multiples (P/E, EV/EBIT, EV/sales, free-cash-flow yield) compared with sector peers and the company's own history, plus discounted-cash-flow models with every assumption stated. No valuation is shown until then.</p></div>
+<div><h3>How risks are assessed</h3><p>Market-based risks are measured from prices: volatility, drawdowns, trend and event risk around report dates. Business, balance-sheet and competitive risks need written analysis and will be marked as opinion.</p></div>
+<div><h3>Data sources and updates</h3><p>Prices: daily closes from Google Finance, collected in the RiG Google Sheet and refreshed every weekday morning (Stockholm time); intraday prices can be up to 20 minutes delayed. Report dates: stockanalysis.com. Central-bank dates: federalreserve.gov and riksbank.se. Headlines: Google News, Fed, Riksbank and RBI feeds.</p></div>
+<div><h3>Limitations</h3><p>Coverage is <span data-count="companies">69</span> companies. No fundamentals or analyst ratings yet. Data can be delayed or contain errors. Research describes the past and does not predict or guarantee future returns. Nothing here is personal investment advice.</p></div>
+</template>
+</main>
 
-<section class="band alt" id="glossary"><div class="wrap">
-<h2>Glossary and formulas</h2>
-<div class="gl">
-<div class="scroll"><table>
-<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
-<tbody>
-<tr><td>R</td><td>The amount risked on one trade. Results are measured in multiples of R.</td></tr>
-<tr><td>BOS</td><td>Break of structure: a close beyond the last swing in the trend's direction.</td></tr>
-<tr><td>CHoCH</td><td>Change of character: the first close beyond the last swing against the trend.</td></tr>
-<tr><td>IS / OOS</td><td>In-sample (data used to build) and out-of-sample (unseen data used to test).</td></tr>
-<tr><td>Walk-forward</td><td>Repeated tune-then-test on rolling windows.</td></tr>
-<tr><td>Drawdown</td><td>Fall from an equity peak to a later low.</td></tr>
-<tr><td>Monte Carlo</td><td>Shuffling trade order many times to see the range of possible drawdowns.</td></tr>
-<tr><td>Slippage</td><td>Difference between the expected price and the price you got.</td></tr>
-<tr><td>Kill switch</td><td>A pre-set loss level at which you stop a strategy and review it.</td></tr>
-</tbody></table></div>
-<div>
-<div class="formula"><h4>Expectancy</h4><p><code>E = W × avg win − (1 − W) × avg loss</code></p><p>Example: 0.40 × 2.5 − 0.60 × 1 = +0.40R per trade.</p></div>
-<div class="formula"><h4>Position size</h4><p><code>Size = (Account × Risk %) ÷ (|Entry − Stop| × Value per point)</code></p></div>
-<div class="formula"><h4>Profit factor</h4><p><code>PF = Gross profit ÷ Gross loss</code></p></div>
+<footer class="rigfoot"><div class="wrap">
+<div class="fcols4">
+<div><a class="brand foot" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1C2B43"/><path d="M8 22l6-6 4 4 7-9" fill="none" stroke="#36B58A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 11h4v4" fill="none" stroke="#36B58A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>RiG Investors</b></a><p>Independent investment research, market intelligence and education for beginners and experienced investors. Research · Intelligence · Growth.</p></div>
+<div><h4>Research</h4><a href="/research/companies">Company Research</a><a href="/research/sectors">Sector Analysis</a><a href="/research/reports">Research Reports</a><a href="/markets">Market Intelligence</a></div>
+<div><h4>Learn</h4><a href="/education">Education</a><a href="/education/courses">Courses</a><a href="/education/glossary">Glossary</a><a href="/journal">Journal</a></div>
+<div><h4>Platform</h4><a href="/markets">Markets</a><a href="/tools">Tools</a><a href="/about">About</a><a href="/about/contact">Contact</a></div>
 </div>
-</div>
-<h3>Reading list from the people in this course</h3>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Book</th><th>Author</th><th>Year</th><th>Read with</th></tr></thead>
-<tbody>
-<tr><td><em>Reminiscences of a Stock Operator</em></td><td>Edwin Lefèvre (about Jesse Livermore)</td><td>1923</td><td>Chapters 1 and 4</td></tr>
-<tr><td><em>The Stock Market Barometer</em></td><td>William Hamilton (Dow Theory)</td><td>1922</td><td>Lesson 1.2</td></tr>
-<tr><td><em>The Intelligent Investor</em></td><td>Benjamin Graham</td><td>1949</td><td>Lesson 2.6</td></tr>
-<tr><td><em>Japanese Candlestick Charting Techniques</em></td><td>Steve Nison</td><td>1991</td><td>Lesson 1.4</td></tr>
-<tr><td><em>Market Wizards</em></td><td>Jack Schwager</td><td>1989</td><td>Chapters 3 and 4</td></tr>
-<tr><td><em>The Complete TurtleTrader</em></td><td>Michael Covel</td><td>2007</td><td>Lesson 3.5</td></tr>
-<tr><td><em>Design, Testing and Optimization of Trading Systems</em></td><td>Robert Pardo</td><td>1992</td><td>Lesson 3.3</td></tr>
-<tr><td><em>Trade Your Way to Financial Freedom</em></td><td>Van K. Tharp</td><td>Late 1990s</td><td>Lesson 3.2</td></tr>
-<tr><td><em>Thinking, Fast and Slow</em></td><td>Daniel Kahneman</td><td>2011</td><td>Lesson 4.2</td></tr>
-<tr><td><em>Trading in the Zone</em></td><td>Mark Douglas</td><td>2000</td><td>Lesson 4.2</td></tr>
-</tbody></table></div>
-<p class="note">Quotes and dates are reproduced from widely published sources. Check them against the original books before sharing this site publicly.</p>
-</div>
-</div></section>
-
-<footer class="band rigfoot"><div class="wrap">
-<div class="fcols">
-<div><a class="logo" href="#home">RiG Investors</a><p>Research · Intelligence · Growth. Independent investment research, financial education and market analytics.</p></div>
-<div><h4>Research</h4><a href="#nw-news">Market news</a><a href="#nw-calendar">Earnings calendar</a><a href="#nw-banks">Central banks</a><a href="#markets">Markets</a></div>
-<div><h4>Learn</h4><a href="#education">Academy</a><a href="#edu-course/mk">Start with Course 1</a><a href="#glossary">Glossary</a></div>
-<div><h4>Tools</h4><a href="#chartogram">Chartogram</a><a href="#tools">Risk calculator</a><a href="#journal">Trading Journal</a></div>
-<div><h4>Company</h4><a href="#about">About</a><a href="#signup">Register</a></div>
-</div>
-<p class="fine">Education and research only, not financial advice. Investing and trading carry a risk of loss. Past or backtested results do not guarantee future results. Market data can be delayed; check prices with your broker before you trade.</p>
+<div class="flegal"><span>© 2026 RiG Investors</span><a href="/legal/privacy">Privacy Policy</a><a href="/legal/terms">Terms and Conditions</a><a href="/legal/risk">Risk Disclaimer</a></div>
+<p class="fine">Education and research only, not investment advice. Investing involves risk of loss. Past performance and calculated indicators do not guarantee future results. Market data is end-of-day or delayed.</p>
 </div></footer>
 
 <script>
@@ -789,41 +747,7 @@ for(const [id,k] of [['f-mkt','mkt'],['f-tf','tf'],['f-trend','trend'],['f-zone'
 $('f-vol').addEventListener('change',e=>{st.vol=e.target.checked;all()});
 for(const id of ['hm','sc'])$(id).addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(!t)return;st.sel=t.dataset.t;all()});
 const ro=new ResizeObserver(()=>{if(D){scatter();detail()}});ro.observe($('sc'));ro.observe($('pc'));
-fetch('markets.json').then(r=>r.json()).then(j=>{D=j;$('mk-n').textContent=j.stocks.length;all()}).catch(()=>{$('mk-lead').textContent='Market data could not be loaded. Refresh the page to try again.'});
-}
-</script>
-<script>
-{
-const order=['home','research','company','login','markets','news','education','chartogram','tools','glossary','journal','about','signup'];
-const pagerOrder=['home','research','markets','news','education','chartogram','tools','glossary','journal','about','signup'];
-const names={home:'Home',research:'Research',chartogram:'Chartogram',markets:'RSI heatmap',news:'News & calendar',education:'Education',journal:'Journal',tools:'Risk calculator',glossary:'Glossary',about:'About',signup:'Get started'};
-const crumbs={markets:[['Markets'],['RSI heatmap']],news:[['Markets'],['News & calendar']],chartogram:[['Tools'],['Chartogram']],education:[['Education'],['The Academy']],journal:[['Journal'],['My trading journal']],tools:[['Tools'],['Risk calculator']],glossary:[['Tools'],['Glossary and books']],about:[['About']],signup:[['Get started']],login:[['Log in']],company:[['Research','#research'],['Company research','#rs-company'],['<span id="co-crumb">Company</span>']]};
-for(const [id,c] of Object.entries(crumbs)){const s=document.getElementById(id);if(!s)continue;const n=document.createElement('nav');n.className='crumbs';n.setAttribute('aria-label','Breadcrumb');n.innerHTML='<a href="#home">Home</a>'+c.map((x,i)=>'<i aria-hidden="true">/</i>'+(i===c.length-1?'<span aria-current="page">'+x[0]+'</span>':x[1]?'<a href="'+x[1]+'">'+x[0]+'</a>':'<span>'+x[0]+'</span>')).join('');const host=s.querySelector(':scope > .wrap')||s;const first=host===s?s.querySelector(':scope > .sechead'):host.firstElementChild;host.insertBefore(n,first);if(host===s)n.style.margin='0 4px 8px'}
-const secs=order.map(id=>document.getElementById(id));
-for(const id of pagerOrder.slice(1)){const s=document.getElementById(id);const i=pagerOrder.indexOf(id),p=pagerOrder[i-1],n=pagerOrder[i+1];const d=document.createElement('div');d.className='wrap';d.innerHTML=`<div class="pager"><a href="#${p}">← ${names[p]}</a>${n?`<a href="#${n}">${names[n]} →</a>`:''}</div>`;s.appendChild(d)}
-const eduHash=id=>{let m;
- if(m=id.match(/^edu-(.+)$/))return m[1];
- if(id==='course')return 'course/rtt';if(id==='triangle')return 'course/tri';if(id==='learn')return '';
- if(m=id.match(/^course-(intro|ch[1-5])(-l\d+)?$/))return m[1]==='intro'?'intro':m[1]+(m[2]||'-l1');
- if(m=id.match(/^triangle-(t\d-\d)$/))return m[1];
- if(m=id.match(/^learn-(mk|mc|ta|pa|iv)$/))return 'course/'+m[1];
- if(m=id.match(/^learn-((mk|mc|ta|pa|iv)-\d+)$/))return m[1];
- return null};
-const show=()=>{const id=decodeURIComponent(location.hash.slice(1))||'home';const eh=eduHash(id);const jm=id.match(/^jr-(.+)$/);const nm=id.match(/^nw-(.+)$/);const cm=id.match(/^chart-(.+)$/);const com=id.match(/^co-(.+)$/);const rsm=/^rs-/.test(id);
- const jh=jm?jm[1]:nm?nm[1]:cm?'s='+encodeURIComponent(cm[1]):null;
- const t=eh!==null?document.getElementById('education'):jm?document.getElementById('journal'):nm?document.getElementById('news'):cm?document.getElementById('chartogram'):com?document.getElementById('company'):(rsm&&!document.getElementById(id))?document.getElementById('research'):document.getElementById(id);const sec=(t&&t.closest('section.band[id]'))||secs[0];
- for(const s of secs)s.hidden=s!==sec;
- for(const it of document.querySelectorAll('.mainnav > .it')){const on=(it.dataset.secs||'').split(' ').includes(sec.id);it.classList.toggle('cur',on);const a=it.querySelector(':scope > a, :scope > button');if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
- const fr=sec.querySelector('iframe[data-src]');const inner=eh!==null?eh:jh;
- if(fr){
-  // Pages inside the frame are driven by the site's address (#edu-..., #jr-...), so Back and Forward work.
-  // Change the frame with replace() so it adds no history entries of its own.
-  let w=null;try{w=fr.contentWindow&&fr.contentWindow.location.href!=='about:blank'?fr.contentWindow:null}catch(e){}
-  if(!fr.src||!w)fr.src=fr.dataset.src+(inner?'#'+inner:'');
-  else if(inner!==null){const cur=w.location.hash.replace(/^#\/?/,'');if(cur!==inner)w.location.replace(w.location.href.split('#')[0]+'#'+inner)}
- }
- if(t&&t!==sec)t.scrollIntoView();else window.scrollTo(0,0)};
-addEventListener('hashchange',show);show();
+const loadMk=()=>{$('mk-lead').textContent='Loading market data…';$('mk-kpis').innerHTML='<div class="skel"><i></i><i></i></div>';fetch('markets.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;$('mk-n').textContent=j.stocks.length;all()}).catch(()=>{$('mk-lead').textContent='';$('mk-kpis').innerHTML='<div class="err-st" role="alert" style="grid-column:1/-1"><b>Market data could not be loaded.</b><p>Check your connection and try again.</p><button class="btn sm" type="button" id="mk-retry">Retry</button></div>';$('mk-retry').onclick=loadMk})};loadMk();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#calc input,#calc textarea').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
@@ -883,7 +807,10 @@ addEventListener('hashchange',show);show();
 })();
 </script>
 <script src="ds/sectors.js"></script>
+<script src="ds/core.js"></script>
+<script src="ds/pages.js"></script>
 <script src="ds/site.js"></script>
-<script src="ds/research.js"></script>
+<script src="ds/calc2.js"></script>
+<script src="ds/router.js"></script>
 </body>
 </html>
