@@ -263,6 +263,7 @@
       $('co-watch').onclick = ev => { const on = watch.toggle(x.t); ev.target.setAttribute('aria-pressed', on); ev.target.textContent = on ? '★ On watchlist' : '☆ Add to watchlist' }
       $('co-cmp').addEventListener('click', () => sessionStorage.setItem('rig-cmp-add', x.t))
       $('co-share').onclick = async ev => { const url = location.href; try { if (navigator.share) await navigator.share({ title: x.n + ' · RiG Investors', url }); else { await navigator.clipboard.writeText(url); ev.target.textContent = 'Link copied' } } catch { ev.target.textContent = 'Copy the address bar' } }
+      window.RIGF?.enhance(x, D, host)
     }, 'Company data')
   }
 

@@ -3,6 +3,7 @@
 //   POST /api/signup   save a sign-up (JSON: name, email, country, level, interests, heard, message, consent)
 //   GET  /api/signups  list sign-ups for the site owner; needs the ADMIN_KEY secret
 //                      (Authorization: Bearer <key>, or ?key=<key>; add &format=csv for a spreadsheet)
+//   GET  /api/providers, /api/quote/:sym, /api/profile/:sym, /api/estimates/:sym   free data-provider adapters (worker/providers.js)
 //   GET  /api/news     latest market headlines from free RSS feeds (Google News USA / Sweden / India,
 //                      Federal Reserve, Riksbank, Reserve Bank of India), cached for 10 minutes
 //
@@ -10,15 +11,18 @@
 // Set the ADMIN_KEY secret in the Cloudflare dashboard: Workers & Pages → rig-investors →
 // Settings → Variables and Secrets → Add → type Secret, name ADMIN_KEY.
 import { DurableObject } from 'cloudflare:workers'
+import { providers } from './providers.js'
+export { UsageStore } from './providers.js'
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
 })
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url)
     if (url.pathname === '/api/news') return news(request)
+    if (/^\/api\/(providers|quote|profile|estimates)(\/|$)/.test(url.pathname)) return providers(request, env, ctx)
     if (url.pathname.startsWith('/api/')) {
       const stub = env.SIGNUPS.get(env.SIGNUPS.idFromName('all'))
       return stub.fetch(request)

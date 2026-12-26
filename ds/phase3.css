@@ -347,3 +347,12 @@ header.co-head,header.phead,.article header{position:static;background:none;-web
 .pv-ins{flex-wrap:wrap}.pv-ins .vtag{flex:none}
 .btn{white-space:nowrap}
 @media(max-width:600px){.rc-vis{aspect-ratio:16/5}#home-feat .rcard:nth-child(n+3),#home-disc .ccard:nth-child(n+5),#home-sect .scard:nth-child(n+5),#home-ins .acard:nth-child(n+3){display:none}}
+
+/* fundamentals (SEC data) */
+.na{color:var(--mute)}
+sup.dv{font-size:9px;color:var(--accent-2);margin-left:2px;cursor:help}
+.ftable.stmt td:first-child{white-space:nowrap}
+.ftable.stmt tr.grp th{background:var(--raise);color:var(--ink);text-transform:none;font-size:12.5px;letter-spacing:0;position:static;padding:8px 12px}
+.ftable.stmt tr.srcrow td{font-size:12px;color:var(--mute)}
+.sub-h{font-size:17px;margin:18px 0 8px}
+.card.seg .ftable{font-size:13.5px}

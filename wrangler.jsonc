@@ -13,7 +13,7 @@
     "run_worker_first": ["/api/*"]
   },
   "durable_objects": {
-    "bindings": [{ "name": "SIGNUPS", "class_name": "SignupStore" }]
+    "bindings": [{ "name": "SIGNUPS", "class_name": "SignupStore" }, { "name": "USAGE", "class_name": "UsageStore" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SignupStore"] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SignupStore"] }, { "tag": "v2", "new_sqlite_classes": ["UsageStore"] }]
 }

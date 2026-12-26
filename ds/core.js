@@ -155,10 +155,11 @@
         const mn = Math.min(...all), mx = Math.max(...all), pad = (mx - mn) * .06 || 1, n = cfg.series[0].rows.length
         const X = i => m.l + i / Math.max(1, n - 1) * (W - m.l - m.r), Y = v => m.t + (mx + pad - v) / (mx - mn + 2 * pad) * (Hh - m.t - m.b)
         const ticks = [0, 1, 2, 3, 4].map(i => mn - pad + (mx - mn + 2 * pad) * i / 4)
-        const xt = [0, .25, .5, .75, 1].map(f => Math.round(f * (n - 1)))
+        const xt = [...new Set([0, .25, .5, .75, 1].map(f => Math.round(f * (n - 1))))]
+        const cf = v => Math.abs(v) >= 1e9 ? (v / 1e9).toFixed(Math.abs(v) >= 1e11 ? 0 : 1) + ' bn' : Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(0) + ' m' : num(v, Math.abs(v) < 10 ? 2 : Math.abs(v) < 1000 ? 1 : 0)
         const rows = cfg.series[0].rows
-        let g = ticks.map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" class="grid"/><text x="${W - m.r + 6}" y="${Y(v) + 4}" class="axis">${num(v, v < 10 ? 2 : v < 1000 ? 1 : 0)}</text>`).join('')
-        g += xt.map((i, j) => `<text x="${X(i)}" y="${Hh - 10}" class="axis" text-anchor="${j === 0 ? 'start' : j === 4 ? 'end' : 'middle'}">${fdate(rows[i][0], n > 300 ? { month: 'short', year: '2-digit' } : { day: 'numeric', month: 'short' })}</text>`).join('')
+        let g = ticks.map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" class="grid"/><text x="${W - m.r + 6}" y="${Y(v) + 4}" class="axis">${cf(v)}</text>`).join('')
+        g += xt.map((i, j) => `<text x="${X(i)}" y="${Hh - 10}" class="axis" text-anchor="${j === 0 ? 'start' : j === xt.length - 1 ? 'end' : 'middle'}">${fdate(rows[i][0], n < 20 ? { month: 'short', year: 'numeric' } : n > 300 ? { month: 'short', year: '2-digit' } : { day: 'numeric', month: 'short' })}</text>`).join('')
         for (const s of cfg.series) { let p = ''; s.rows.forEach((r, i) => { if (r[1] != null) p += (p ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(r[1]).toFixed(1) }); g += `<path d="${p}" fill="none" stroke="${s.color}" stroke-width="${s.dash ? 1.3 : 1.9}" ${s.dash ? 'stroke-dasharray="4 3"' : ''}/>` }
         g += `<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${Hh - m.b}" hidden/>` + cfg.series.map((s, k) => `<circle class="dot" data-k="${k}" r="3.5" fill="${s.color}" hidden/>`).join('')
         plot.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" width="100%" height="${Hh}" role="img" aria-label="${esc(fig.querySelector('figcaption b').textContent)}">${g}<rect class="hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${Hh - m.t - m.b}" fill="transparent"/></svg>`
@@ -169,7 +170,7 @@
           xh.removeAttribute('hidden'); xh.setAttribute('x1', X(i)); xh.setAttribute('x2', X(i))
           svg.querySelectorAll('.dot').forEach(d => { const v = cfg.series[+d.dataset.k].rows[i]?.[1]; if (v == null) { d.setAttribute('hidden', ''); return } d.removeAttribute('hidden'); d.setAttribute('cx', X(i)); d.setAttribute('cy', Y(v)) })
           tip.hidden = false
-          tip.innerHTML = `<b>${fdate(rows[i][0])}</b>` + cfg.series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}: <b>${s.rows[i]?.[1] == null ? '–' : num(s.rows[i][1])}${cfg.unit && cfg.unit.startsWith('Index') ? '' : ''}</b></span>`).join('')
+          tip.innerHTML = `<b>${fdate(rows[i][0])}</b>` + cfg.series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}: <b>${s.rows[i]?.[1] == null ? '–' : cf(s.rows[i][1])}${cfg.unit && cfg.unit.startsWith('Index') ? '' : ''}</b></span>`).join('')
           const left = X(i) / W * r.width; tip.style.left = Math.min(r.width - 170, Math.max(0, left + 12)) + 'px'
         }
         svg.addEventListener('mousemove', move); svg.addEventListener('touchmove', move, { passive: true })
