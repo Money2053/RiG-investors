@@ -16,7 +16,7 @@ export interface MarketDataProvider {
   /** Timeframes this provider can serve for a symbol. */
   timeframes(symbol: string): Timeframe[]
   /** Short description of where a symbol's data comes from, shown in the UI. */
-  sourceOf(symbol: string): string
+  sourceOf(symbol: string, tf?: Timeframe): string
   getHistory(symbol: string, tf: Timeframe): Promise<Candle[]>
   /** Streams updates to the newest bar (same time = update, new time = new bar). */
   subscribeBars(symbol: string, tf: Timeframe, onBar: (c: Candle) => void): () => void
@@ -92,18 +92,64 @@ export class SheetProvider implements MarketDataProvider {
   subscribeQuotes() { return () => {} }
 }
 
+// ---------- intraday: recorded snapshots (all instruments) and Binance (crypto), served by the site's worker ----------
+const CRYPTO = new Set(['BTCUSD', 'ETHUSD'])
+const ALL_INTRA: Timeframe[] = ['1m', '2m', '5m', '15m', '30m', '1H', '2H', '4H']
+const REC_INTRA: Timeframe[] = ['5m', '15m', '30m', '1H', '2H', '4H']
+const isIntra = (tf: Timeframe) => tf !== '1D' && tf !== '1W'
+interface IntraMeta { source: string; since?: string | null; recorded?: number; error?: string }
+
 /** The app's data source: real daily history from the RiG Investors Google Sheet. */
 export class RealProvider implements MarketDataProvider {
   readonly name = 'Google Sheet (Google Finance)'
   readonly live = true
   constructor(public sheet: SheetProvider) {}
-  init() { startLive(); return this.sheet.init() }
+  /** true when the site's worker serves intraday data (on Cloudflare; not inside claude.ai) */
+  api = false
+  since: string | null = null
+  meta = new Map<string, IntraMeta>()
+  async init() {
+    startLive()
+    const probe = fetch('/api/intraday?status=1').then(r => r.ok ? r.json() : null).then(j => { if (j && typeof j.prices === 'number') { this.api = true; this.since = j.since } }).catch(() => {})
+    await Promise.all([this.sheet.init(), Promise.race([probe, new Promise(r => setTimeout(r, 4000))])])
+  }
+  private async intraHistory(symbol: string, tf: Timeframe): Promise<Candle[]> {
+    const crypto = CRYPTO.has(symbol.toUpperCase()), key = symbol + '|' + tf
+    try {
+      const r = await fetch(`/api/${crypto ? 'crypto' : 'intraday'}?sym=${encodeURIComponent(symbol)}&tf=${tf}`)
+      const j = await r.json().catch(() => ({}))
+      if (!r.ok) { this.meta.set(key, { source: '', error: j.error || 'HTTP ' + r.status }); return [] }
+      this.meta.set(key, { source: j.source, since: j.since, recorded: j.recorded })
+      return (j.candles || []) as Candle[]
+    } catch { this.meta.set(key, { source: '', error: 'Intraday data could not be loaded' }); return [] }
+  }
+  /** Explains an empty intraday chart (shown instead of a blank chart). */
+  emptyNote(symbol: string, tf: Timeframe) {
+    const m = this.meta.get(symbol + '|' + tf)
+    if (m?.error) return `${m.error}. Try again in a minute, or switch to 1D.`
+    if (CRYPTO.has(symbol.toUpperCase())) return 'No candles returned for this timeframe yet.'
+    return `No ${tf} candles recorded for ${symbol} yet. Intraday prices are recorded every 5 minutes while the market trades${this.since ? ` (recording since ${new Date(this.since).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })})` : ''}; candles appear as recordings build up. Daily (1D) history is available now.`
+  }
   isReal(symbol: string) { return this.sheet.has(symbol) }
   /** Gold has its own intraday tick feed; every other instrument gets a live daily bar. */
   isLive(symbol: string) { return symbol.toUpperCase() === LIVE_SYMBOL && this.sheet.has(symbol) }
   hasLive(symbol: string) { return this.sheet.has(symbol) && !!liveRow(symbol) }
-  timeframes(symbol?: string): Timeframe[] { return symbol && this.isLive(symbol) ? ['1m', '5m', '15m', '1H', '1D', '1W'] : ['1D', '1W'] }
-  sourceOf(symbol: string) { return this.sheet.has(symbol) ? this.sheet.sourceOf(symbol) : 'No data for this symbol' }
+  timeframes(symbol?: string): Timeframe[] {
+    if (!symbol) return ['1D', '1W']
+    if (this.isLive(symbol)) return [...ALL_INTRA, '1D', '1W']                             // gold: live 30-second feed while the page is open
+    if (this.api && CRYPTO.has(symbol.toUpperCase())) return [...ALL_INTRA, '1D', '1W']    // Binance exchange candles
+    if (this.api && this.sheet.has(symbol)) return [...REC_INTRA, '1D', '1W']              // recorded every 5 minutes: 1m/2m would be flat
+    return ['1D', '1W']
+  }
+  sourceOf(symbol: string, tf?: Timeframe) {
+    if (!this.sheet.has(symbol)) return 'No data for this symbol'
+    if (tf && isIntra(tf) && !this.isLive(symbol)) {
+      const m = this.meta.get(symbol + '|' + tf)
+      if (m?.source) return CRYPTO.has(symbol.toUpperCase()) ? m.source : `${m.source}${m.since ? ` Recording since ${new Date(m.since).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}.` : ''} Built from delayed snapshots.`
+      return CRYPTO.has(symbol.toUpperCase()) ? 'Binance exchange candles (BTC/USDT, ETH/USDT)' : 'Intraday candles built from Google Finance prices recorded every 5 minutes (delayed snapshots)'
+    }
+    return this.sheet.sourceOf(symbol)
+  }
   private async daily(symbol: string) {
     let d = await this.sheet.getHistory(symbol, '1D')
     if (this.isLive(symbol)) { for (const k of liveTicks()) d = mergeDay(d, k.t, k.p); return d }
@@ -112,6 +158,7 @@ export class RealProvider implements MarketDataProvider {
   }
   async getHistory(symbol: string, tf: Timeframe) {
     if (this.isLive(symbol) && tf !== '1D' && tf !== '1W') return tickCandles(TF_SECONDS[tf])
+    if (isIntra(tf) && this.sheet.has(symbol)) return this.intraHistory(symbol, tf)
     if (!this.sheet.has(symbol)) return this.sheet.getHistory(symbol, tf)
     const d = await this.daily(symbol)
     return tf === '1W' ? toWeekly(d) : d
@@ -119,6 +166,10 @@ export class RealProvider implements MarketDataProvider {
   subscribeBars(symbol: string, tf: Timeframe, cb: (c: Candle) => void) {
     if (!this.sheet.has(symbol)) return () => {}
     if (this.isLive(symbol) && tf !== '1D' && tf !== '1W') return onTick(() => { const c = tickCandles(TF_SECONDS[tf]); if (c.length) cb({ ...c[c.length - 1] }) })
+    if (isIntra(tf)) {  // refresh the newest candle: crypto every 20 s, recorded snapshots every minute
+      const id = setInterval(() => { if (document.hidden) return; this.intraHistory(symbol, tf).then(c => { if (c.length) cb({ ...c[c.length - 1] }) }) }, CRYPTO.has(symbol.toUpperCase()) ? 20000 : 60000)
+      return () => clearInterval(id)
+    }
     const emit = () => this.daily(symbol).then(d => { const src = tf === '1W' ? toWeekly(d) : d; if (src.length) cb({ ...src[src.length - 1] }) })
     return onLiveRows(() => { emit() })
   }

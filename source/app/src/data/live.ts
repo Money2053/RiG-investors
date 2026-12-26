@@ -142,8 +142,9 @@ function publicFeed() {
     try {
       const r = await fetch(url()); if (!r.ok) throw new Error('HTTP ' + r.status)
       accept(parse({ payload: { values: csvRows(await r.text()) } }))
-    } catch {
-      setStatus('unavailable', 'share the Google Sheet as "Anyone with the link: Viewer" to turn them on here.')
+    } catch (e) {
+      const m = String((e as Error)?.message || '')
+      setStatus('unavailable', !navigator.onLine ? 'you are offline; showing the latest close.' : /HTTP (401|403|404)/.test(m) ? 'the price sheet is not shared publicly.' : 'live prices could not be reached right now (connection blocked or failed); showing the latest close.')
     }
   }
   poll(); setInterval(poll, POLL_MS)

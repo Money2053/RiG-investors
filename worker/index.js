@@ -5,6 +5,8 @@
 //                      (open /api/signups in a browser for a password form, or send Authorization: Bearer <key>;
 //                       the key is never accepted in the URL, so it cannot leak into logs or browser history)
 //   GET  /api/providers, /api/quote/:sym, /api/profile/:sym, /api/estimates/:sym   free data-provider adapters (worker/providers.js)
+//   GET  /api/intraday?sym=&tf=, /api/crypto?sym=&tf=   intraday candles for Chartogram (worker/intraday.js;
+//                      recorded every 5 minutes by the scheduled handler below)
 //   GET  /api/news     latest market headlines from free RSS feeds (Google News USA / Sweden / India,
 //                      Federal Reserve, Riksbank, Reserve Bank of India), cached for 10 minutes
 //
@@ -13,7 +15,9 @@
 // Settings → Variables and Secrets → Add → type Secret, name ADMIN_KEY.
 import { DurableObject } from 'cloudflare:workers'
 import { providers } from './providers.js'
+import { intraday, recordLive } from './intraday.js'
 export { UsageStore } from './providers.js'
+export { IntradayStore } from './intraday.js'
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
@@ -24,11 +28,16 @@ export default {
     const url = new URL(request.url)
     if (url.pathname === '/api/news') return news(request)
     if (/^\/api\/(providers|quote|profile|estimates)(\/|$)/.test(url.pathname)) return providers(request, env, ctx)
+    if (/^\/api\/(intraday|crypto)(\/|$)/.test(url.pathname)) return intraday(request, env, ctx)
     if (url.pathname.startsWith('/api/')) {
       const stub = env.SIGNUPS.get(env.SIGNUPS.idFromName('all'))
       return stub.fetch(request)
     }
     return env.ASSETS.fetch(request)
+  },
+  // every 5 minutes: record the Live tab's prices for intraday candles (worker/intraday.js)
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(recordLive(env).catch(e => console.log('intraday recorder:', e.message)))
   }
 }
 

@@ -273,6 +273,23 @@ export default function Chart(p: Props) {
       if (dr.type === 'trend') { g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke(); for (const [x, y] of [[ax, ay], [bx, by]]) { g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill() } }
       if (dr.type === 'rect') { g.strokeRect(Math.min(ax, bx), Math.min(ay, by), Math.abs(bx - ax), Math.abs(by - ay)); g.fillStyle = '#2962ff14'; g.fillRect(Math.min(ax, bx), Math.min(ay, by), Math.abs(bx - ax), Math.abs(by - ay)) }
       if (dr.type === 'zone') { const top = Math.min(ay, by), h = Math.abs(by - ay); g.fillStyle = '#f5a62326'; g.fillRect(Math.min(ax, bx), top, pw - Math.min(ax, bx), h); g.strokeStyle = '#f5a623aa'; g.strokeRect(Math.min(ax, bx), top, pw - Math.min(ax, bx), h); g.fillStyle = '#f5a623'; g.fillText(dr.a.price > dr.b!.price ? 'Zone' : 'Zone', Math.min(ax, bx) + 4, top + 12) }
+      if (dr.type === 'long' || dr.type === 'short') {
+        // position tool: first point = entry, second point sets the stop distance and the box width; target = 2R
+        const long = dr.type === 'long', e = dr.a.price, risk = Math.abs(dr.a.price - dr.b!.price) || e * 0.01
+        const stop = long ? e - risk : e + risk, target = long ? e + 2 * risk : e - 2 * risk
+        const x1 = Math.min(ax, bx), x2 = Math.max(ax, bx) - x1 < 24 ? pw : Math.max(ax, bx), ys = Y(stop), yt = Y(target)
+        if (ys == null || yt == null) return
+        g.fillStyle = '#ef535030'; g.fillRect(x1, Math.min(ay, ys), x2 - x1, Math.abs(ys - ay))
+        g.fillStyle = '#26a69a30'; g.fillRect(x1, Math.min(ay, yt), x2 - x1, Math.abs(yt - ay))
+        g.strokeStyle = preview ? '#2962ffaa' : '#2962ff'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x1, ay); g.lineTo(x2, ay); g.stroke()
+        const d = P.info.decimals, pc = (v: number) => `${((v / e - 1) * 100).toFixed(2)}%`
+        g.font = '600 11px Inter, system-ui, sans-serif'
+        g.fillStyle = '#26a69a'; g.fillText(`Target ${target.toFixed(d)} (${pc(target)})`, x1 + 4, long ? yt + 13 : yt - 5)
+        g.fillStyle = '#ef5350'; g.fillText(`Stop ${stop.toFixed(d)} (${pc(stop)})`, x1 + 4, long ? ys - 5 : ys + 13)
+        g.fillStyle = '#d1d4dc'; g.fillText(`${long ? 'Long' : 'Short'} · entry ${e.toFixed(d)} · R:R 1:2`, x1 + 4, long ? ay - 5 : ay + 13)
+        g.font = '11px Inter, system-ui, sans-serif'
+        return
+      }
       if (dr.type === 'fib') {
         const p0 = dr.a.price, p1 = dr.b!.price
         for (const f of FIB) {
@@ -312,6 +329,12 @@ export default function Chart(p: Props) {
     const ax = XT(dr.a.time) ?? -1e9, ay = Y(dr.a.price) ?? -1e9
     if (dr.type === 'hline') return Math.abs(y - ay)
     const bx = XT(dr.b!.time) ?? -1e9, by = Y(dr.b!.price) ?? -1e9
+    if (dr.type === 'long' || dr.type === 'short') {
+      const e = dr.a.price, risk = Math.abs(e - dr.b!.price) || e * 0.01, long = dr.type === 'long'
+      const ys = Y(long ? e - risk : e + risk) ?? ay, yt = Y(long ? e + 2 * risk : e - 2 * risk) ?? ay
+      const x1 = Math.min(ax, bx), x2 = Math.max(ax, bx) - x1 < 24 ? 1e9 : Math.max(ax, bx)
+      return x >= x1 && x <= x2 && y >= Math.min(ys, yt) - 4 && y <= Math.max(ys, yt) + 4 ? 0 : 1e9
+    }
     if (dr.type === 'trend') { const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy || 1; const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / L)); return Math.hypot(x - (ax + t * dx), y - (ay + t * dy)) }
     const x1 = Math.min(ax, bx), x2 = dr.type === 'rect' ? Math.max(ax, bx) : 1e9, y1 = Math.min(ay, by), y2 = Math.max(ay, by)
     return x >= x1 && x <= x2 && y >= y1 - 4 && y <= y2 + 4 ? 0 : 1e9
@@ -386,6 +409,7 @@ export default function Chart(p: Props) {
 function hint(t: DrawTool, second: boolean) {
   if (t === 'erase') return 'Click a drawing to delete it'
   if (t === 'hline') return 'Click to place a horizontal line'
+  if (t === 'long' || t === 'short') return second ? `Click the stop level (target is set at 2× the risk)` : `Click the entry price of the ${t} position`
   const n = { trend: 'trendline', fib: 'Fibonacci', rect: 'rectangle', zone: 'support/resistance zone' }[t as 'trend']
   return second ? `Click the second point of the ${n}` : `Click the first point of the ${n}`
 }

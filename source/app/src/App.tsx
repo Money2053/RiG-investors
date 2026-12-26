@@ -17,7 +17,7 @@ const IND: IndicatorState = { ema9: false, ema20: true, ema50: true, ema100: fal
 const ST: StructureState = { swings: true, bos: true, sr: false, sd: true, fvg: false, sweeps: true, sessions: false, pivotLen: 5 }
 const SET: ChartSettings = { grid: true, log: false, magnet: false, autoScroll: true }
 const LAY: Layout = { left: true, right: true, bottom: true, bottomH: 250 }
-const PLAN: RiskPlan = { show: true, side: 'long', entry: 0, stop: 0, target: 0, account: 100000, riskPct: 1 }
+const PLAN: RiskPlan = { show: false, side: 'long', entry: 0, stop: 0, target: 0, account: 100000, riskPct: 1 }
 
 export default function App() {
   const [symbol, setSymbol] = usePersisted<string>('symbol', 'NVDA', false)
@@ -32,12 +32,15 @@ export default function App() {
   const [watch, setWatch] = usePersisted<Record<string, string[]>>('watch', DEFAULT_WATCHLIST, false)
   const [trades, setTrades] = usePersisted<Trade[]>('trades', [], false)
   const [plan, setPlan] = usePersisted('plan', PLAN)
+  // Dec 2026: the plan no longer sits on the chart by default (use the Long / Short tools); hide it once for saved settings
+  useEffect(() => { try { if (!localStorage.getItem('chartogram-v2:plan-hidden')) { localStorage.setItem('chartogram-v2:plan-hidden', '1'); setPlan(p => ({ ...p, show: false })) } } catch { /* storage blocked */ } }, []) // eslint-disable-line react-hooks/exhaustive-deps
   const [drawMap, setDrawMap] = usePersisted<Record<string, Drawing[]>>('drawings', {}, false)
   const [tool, setTool] = useState<DrawTool>('none')
   const [candles, setCandles] = useState<Candle[]>([])
+  const [histDone, setHistDone] = useState(false)
   const [quotes, setQuotes] = useState<Record<string, Quote>>({})
   const info = findSymbol(symbol)
-  const pick = (s: string) => { setSymbol(s); setTool('none'); setCandles([]) }
+  const pick = (s: string) => { setSymbol(s); setTool('none'); setCandles([]); setHistDone(false) }
 
   // history + streaming bars for the selected symbol and timeframe
   const allowedTf = ready ? provider.timeframes(symbol) : (['1D'] as Timeframe[])
@@ -45,9 +48,10 @@ export default function App() {
   useEffect(() => {
     if (!ready || !provider.timeframes(symbol).includes(tf)) return
     let off = () => {}; let alive = true
+    setHistDone(false)
     provider.getHistory(symbol, tf).then(h => {
       if (!alive) return
-      setCandles(h)
+      setCandles(h); setHistDone(true)
       off = provider.subscribeBars(symbol, tf, bar => setCandles(prev => {
         if (!prev.length) return [bar]
         const last = prev[prev.length - 1]
@@ -131,7 +135,7 @@ export default function App() {
   return (
     <div className="flex h-full flex-col bg-bg">
       <TopBar symbol={symbol} onSymbol={pick} tf={tf} setTf={setTf} chartType={chartType} setChartType={setChartType}
-        layout={layout} setLayout={setLayout} real={ready && provider.isReal(symbol)} source={ready ? provider.sourceOf(symbol) : 'Loading data…'} allowedTf={allowedTf} />
+        layout={layout} setLayout={setLayout} real={ready && provider.isReal(symbol)} source={ready ? provider.sourceOf(symbol, tf) : 'Loading data…'} allowedTf={allowedTf} />
       {narrow ? (
         <div className="min-h-0 flex-1 overflow-y-auto">
           <div className="relative h-[56vh] min-h-[300px] border-b border-line">
@@ -139,7 +143,7 @@ export default function App() {
               <Chart candles={candles} info={info} tf={tf} chartType={chartType} ind={ind} st={st} settings={settings} structure={structure}
                 drawings={drawings} tool={tool} onAddDrawing={d => setDrawings(l => [...l, d])} onErase={id => setDrawings(l => l.filter(x => x.id !== id))}
                 onToolDone={() => setTool('none')} plan={plan} />
-            ) : <div className="p-4 text-mute">{ready ? 'Loading chart…' : 'Loading real price data…'}</div>}
+            ) : <div className="p-4 text-mute">{!ready ? 'Loading real price data…' : histDone && !candles.length ? provider.emptyNote(symbol, tf) : 'Loading chart…'}</div>}
           </div>
           <div className="sticky top-0 z-10 flex border-b border-line bg-panel" role="tablist" aria-label="Panels">
             {([['watch', 'Watchlist & tools'], ['info', 'Market info'], ['trade', 'Trade & scanner']] as const).map(([k, l]) => (
@@ -149,7 +153,7 @@ export default function App() {
           {mtab === 'watch' && <div className="h-[70vh]"><LeftSidebar watch={watch} setWatch={setWatch} quotes={quotes} symbol={symbol} onPick={s => { pick(s); scrollTo(0, 0) }}
             tool={tool} setTool={setTool} nDrawings={drawings.length} onUndo={() => setDrawings(d => d.slice(0, -1))} onClear={() => setDrawings(() => [])}
             ind={ind} setInd={setInd} st={st} setSt={setSt} settings={settings} setSettings={setSettings} /></div>}
-          {mtab === 'info' && <div className="h-[70vh]"><RightSidebar info={info} quote={quotes[symbol]} candles={candles} tf={tf} a={market} s={structure} source={ready ? provider.sourceOf(symbol) : ''} real={ready && provider.isReal(symbol)} /></div>}
+          {mtab === 'info' && <div className="h-[70vh]"><RightSidebar info={info} quote={quotes[symbol]} candles={candles} tf={tf} a={market} s={structure} source={ready ? provider.sourceOf(symbol, tf) : ''} real={ready && provider.isReal(symbol)} /></div>}
           {mtab === 'trade' && <div className="h-[75vh]"><BottomPanel info={info} price={price} atr={lastAtr} trades={trades} setTrades={setTrades} plan={plan} setPlan={setPlan} onPick={pick} ready={ready} /></div>}
         </div>
       ) : (
@@ -165,7 +169,7 @@ export default function App() {
               <Chart candles={candles} info={info} tf={tf} chartType={chartType} ind={ind} st={st} settings={settings} structure={structure}
                 drawings={drawings} tool={tool} onAddDrawing={d => setDrawings(l => [...l, d])} onErase={id => setDrawings(l => l.filter(x => x.id !== id))}
                 onToolDone={() => setTool('none')} plan={plan} />
-            ) : <div className="p-4 text-mute">{ready ? 'Loading chart…' : 'Loading real price data…'}</div>}
+            ) : <div className="p-4 text-mute">{!ready ? 'Loading real price data…' : histDone && !candles.length ? provider.emptyNote(symbol, tf) : 'Loading chart…'}</div>}
           </div>
           {layout.bottom && (
             <div style={{ height: layout.bottomH }} className="relative shrink-0">
@@ -175,7 +179,7 @@ export default function App() {
             </div>
           )}
         </main>
-        {layout.right && <RightSidebar info={info} quote={quotes[symbol]} candles={candles} tf={tf} a={market} s={structure} source={ready ? provider.sourceOf(symbol) : ''} real={ready && provider.isReal(symbol)} />}
+        {layout.right && <RightSidebar info={info} quote={quotes[symbol]} candles={candles} tf={tf} a={market} s={structure} source={ready ? provider.sourceOf(symbol, tf) : ''} real={ready && provider.isReal(symbol)} />}
       </div>
       )}
     </div>

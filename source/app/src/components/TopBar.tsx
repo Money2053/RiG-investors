@@ -53,7 +53,7 @@ export default function TopBar(p: Props) {
         )}
       </div>
       <div className="flex flex-wrap gap-0.5" role="group" aria-label="Timeframe">
-        {TIMEFRAMES.map(t => { const ok = p.allowedTf.includes(t); return <Btn key={t} active={p.tf === t} onClick={() => ok && p.setTf(t)} title={ok ? t : 'Only daily and weekly history is available'} className={ok ? '' : 'cursor-not-allowed opacity-30 max-md:hidden'}>{t}</Btn> })}
+        {TIMEFRAMES.map(t => { const ok = p.allowedTf.includes(t); return <Btn key={t} active={p.tf === t} onClick={() => ok && p.setTf(t)} title={ok ? t : (t === '1m' || t === '2m') && p.allowedTf.includes('5m') ? '1- and 2-minute candles are available for Bitcoin, Ethereum and gold; stock prices are recorded every 5 minutes' : 'Not available for this market here'} className={ok ? '' : 'cursor-not-allowed opacity-30 max-md:hidden'}>{t}</Btn> })}
       </div>
       <div className="flex gap-0.5 border-l border-line pl-3" role="group" aria-label="Chart type">
         <Btn active={p.chartType === 'candles'} onClick={() => p.setChartType('candles')} title="Candlesticks">Candles</Btn>

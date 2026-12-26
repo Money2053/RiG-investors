@@ -12,6 +12,8 @@ Budget: zero. Only free APIs, official filings and calculations done by RiG are 
 | **Finnhub** | Yes | Yes | 60/min | US stocks | **Personal use only on the free plan**, as far as known: check before enabling on the public site | Quote, profile, earnings surprises, recommendation trends | Adapter ready; switched on only with the `FINNHUB_KEY` secret |
 | **Twelve Data** (Basic) | Yes | Yes | 8/min, 800/day | US equities | Free plan for personal or non-commercial use, as far as known: check before enabling | Quote fallback | Adapter ready; `TWELVEDATA_KEY` |
 | **Financial Modeling Prep** | Yes | Yes | 250/day | US symbols | Free plan for personal use, as far as known: check before enabling | Company description, CEO, employees | Adapter ready; `FMP_KEY` |
+| **Binance public market data** (data-api.binance.vision) | Yes | No | Generous public limits | BTC/USDT, ETH/USDT | Exchange candles with history; public market data (terms to be confirmed on first run) | Chartogram 1m–1W candles for Bitcoin and Ethereum | Connected through `/api/crypto` (worker/intraday.js), cached 20 s |
+| **Intraday recorder** (own data) | Yes | No | Cloudflare cron every 5 min, SQLite Durable Object, 120 days kept | All 81 instruments in the Live tab | Same Google Finance prices as the Live tab, recorded by RiG | Chartogram 5m–4H candles for stocks, indices, forex, metals | Connected through `/api/intraday`; history starts on the day of deployment |
 | Stooq, Nasdaq Nordic, BSE/NSE, Yahoo Finance, Screener.in, MarketScreener, Investing.com, Investtech, stockanalysis.com | — | — | — | — | Automated copying or redistribution not permitted, or terms unclear | — | Not used by the website |
 
 Not used, because they are paid-only:
@@ -101,6 +103,13 @@ Failed checks are flagged on the company page. Missing values are `null`, not ze
   - safety budgets below the free limits (Finnhub 40/min, Twelve Data 6/min and 600/day, FMP 200/day), counted in the `UsageStore` Durable Object
   - each visitor is limited to 60 calls a minute
 - All of this runs on free Cloudflare features: the Workers free plan, the edge cache and SQLite Durable Objects.
+
+## Intraday candles (Chartogram)
+
+- **Stocks, indices, forex, metals:** a Cloudflare scheduled job (`worker/intraday.js`, every 5 minutes) stores the Live tab's price, cumulative volume and trade time for each instrument. Trade times are converted from each exchange's time zone (New York, Stockholm, India), including daylight-saving changes. Nothing is stored while a market is closed (the trade time does not change). Chartogram builds 5m, 15m, 30m, 1H, 2H and 4H candles from these recordings. A candle contains only the recorded prices (up to ~20 minutes delayed), not every trade, so the app labels them "built from delayed snapshots". 1- and 2-minute candles are not offered for these markets because Google Finance often updates only every few minutes.
+- **Bitcoin and Ethereum:** real Binance exchange candles for 1m to 1W (2m is aggregated from 1m). Prices are in USDT, a dollar stablecoin, not exactly USD.
+- **Gold (XAUUSD):** the existing live 30-second feed while the page is open.
+- Inside claude.ai there is no worker, so only daily and weekly candles (and live gold) are available there.
 
 ## How the data is updated
 

@@ -16,7 +16,8 @@ interface Props {
 const TOOLS: { t: DrawTool; label: string; icon: string }[] = [
   { t: 'trend', label: 'Trendline', icon: '╱' }, { t: 'hline', label: 'Horizontal line', icon: '─' },
   { t: 'fib', label: 'Fibonacci', icon: 'ƒ' }, { t: 'rect', label: 'Rectangle', icon: '▭' },
-  { t: 'zone', label: 'S/R zone', icon: '▬' }, { t: 'erase', label: 'Eraser', icon: '⌫' }
+  { t: 'zone', label: 'S/R zone', icon: '▬' }, { t: 'long', label: 'Long position', icon: '▲' },
+  { t: 'short', label: 'Short position', icon: '▼' }, { t: 'erase', label: 'Eraser', icon: '⌫' }
 ]
 
 export default function LeftSidebar(p: Props) {
