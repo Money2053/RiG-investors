@@ -159,6 +159,7 @@ export default function LeftSidebar(p: Props) {
         <Toggle label="Support and resistance" checked={S.sr} onChange={v => setS('sr', v)} />
         <Toggle label="Supply and demand zones" checked={S.sd} onChange={v => setS('sd', v)} />
         <Toggle label="Fair value gaps" checked={S.fvg} onChange={v => setS('fvg', v)} />
+        {S.fvg && <p className="px-1 text-[11px] text-mute">Open gaps only, on the chosen timeframe: <span className="text-[#4ade80]">green = bullish</span>, <span className="text-[#f87171]">red = bearish</span>. A gap shrinks as price fills it and disappears when filled; the faint dotted outline is the part already filled.</p>}
         <Toggle label="Liquidity sweeps" checked={S.sweeps} onChange={v => setS('sweeps', v)} />
         <Toggle label="Sessions (intraday)" checked={S.sessions} onChange={v => setS('sessions', v)} />
         <label className="mt-1 flex items-center justify-between gap-2 px-1 text-mute">Swing length

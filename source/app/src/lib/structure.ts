@@ -1,9 +1,10 @@
 import type { Candle } from '../types'
 import { atr } from './indicators'
+import { findFVGs, openFVGs } from './fvg'
 
 export interface Swing { i: number; price: number; high: boolean; label: 'HH' | 'HL' | 'LH' | 'LL' }
 export interface StructEvent { from: number; to: number; price: number; kind: 'BOS' | 'CHoCH'; bull: boolean }
-export interface Zone { from: number; to: number | null; top: number; bottom: number; kind: 'supply' | 'demand' | 'fvg-bull' | 'fvg-bear' }
+export interface Zone { from: number; to: number | null; top: number; bottom: number; kind: 'supply' | 'demand' | 'fvg-bull' | 'fvg-bear'; origTop?: number; origBottom?: number }
 export interface Sweep { i: number; price: number; bull: boolean }
 export interface Level { price: number; touches: number }
 
@@ -79,25 +80,18 @@ export function analyse(d: Candle[], len = 5): Structure {
       if (body < 0 && b.close > b.open) { sd.push({ from: j, to: null, top: b.high, bottom: b.low, kind: 'supply' }); break }
     }
   }
-  // fair value gaps
-  const fvg: Zone[] = []
-  for (let i = 2; i < d.length; i++) {
-    const minGap = ((a[i] as number) || 0) * 0.25
-    if (d[i].low - d[i - 2].high > minGap) fvg.push({ from: i - 1, to: null, top: d[i].low, bottom: d[i - 2].high, kind: 'fvg-bull' })
-    if (d[i - 2].low - d[i].high > minGap) fvg.push({ from: i - 1, to: null, top: d[i - 2].low, bottom: d[i].high, kind: 'fvg-bear' })
-  }
+  // fair value gaps (see fvg.ts)
+  const gaps = openFVGs(findFVGs(d, a), d.length - 1)
   // mitigation: a zone ends when price closes through it (S/D) or fills it (FVG)
-  for (const z of [...sd, ...fvg]) {
+  for (const z of sd) {
     for (let k = z.from + 2; k < d.length; k++) {
       const c = d[k]
       if (z.kind === 'demand' && c.close < z.bottom) { z.to = k; break }
       if (z.kind === 'supply' && c.close > z.top) { z.to = k; break }
-      if (z.kind === 'fvg-bull' && c.low <= z.bottom) { z.to = k; break }
-      if (z.kind === 'fvg-bear' && c.high >= z.top) { z.to = k; break }
     }
   }
   const live = (zs: Zone[], kind: Zone['kind'], n: number) => zs.filter(z => z.kind === kind && z.to == null).slice(-n)
-  res.zones = [...live(sd, 'demand', 3), ...live(sd, 'supply', 3), ...live(fvg, 'fvg-bull', 3), ...live(fvg, 'fvg-bear', 3)]
+  res.zones = [...live(sd, 'demand', 3), ...live(sd, 'supply', 3), ...gaps.map(g => ({ from: g.from, to: null, top: g.top, bottom: g.bottom, kind: g.kind, origTop: g.origTop, origBottom: g.origBottom }))]
 
   // support and resistance: cluster swing prices that were touched at least twice
   const lastAtr = (a[a.length - 1] as number) || (d[d.length - 1].close * 0.01)

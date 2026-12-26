@@ -242,17 +242,34 @@ export default function Chart(p: Props) {
         g.fillStyle = '#7d8596'; g.fillText('Session strips (top): Asia · London · New York', 8, ph - 8)
       }
     }
-    // zones
-    const zc: Record<string, [string, string, string]> = { demand: ['#26a69a22', '#26a69a', 'Demand'], supply: ['#ef535022', '#ef5350', 'Supply'], 'fvg-bull': ['#2962ff1f', '#2962ff', 'FVG'], 'fvg-bear': ['#f5a6231f', '#f5a623', 'FVG'] }
+    // zones: supply / demand (solid boxes) and fair value gaps (dashed: green = bullish, red = bearish)
+    const zc: Record<string, [string, string, string]> = { demand: ['#26a69a22', '#26a69a', 'Demand'], supply: ['#ef535022', '#ef5350', 'Supply'], 'fvg-bull': ['#22c55e26', '#4ade80', 'Bullish FVG ▲'], 'fvg-bear': ['#ef44441f', '#f87171', 'Bearish FVG ▼'] }
+    const usedLabels: { x: number; y: number }[] = []
+    const label = (txt: string, x: number, y: number, col: string) => {
+      while (usedLabels.some(u => Math.abs(u.x - x) < 110 && Math.abs(u.y - y) < 12)) y += 12
+      usedLabels.push({ x, y }); const w = g.measureText(txt).width
+      g.fillStyle = '#0b0e14b0'; g.fillRect(x - 2, y - 10, w + 4, 13); g.fillStyle = col; g.fillText(txt, x, y)
+    }
     for (const z of S.zones) {
-      if ((z.kind === 'demand' || z.kind === 'supply') && !P.st.sd) continue
-      if (z.kind.startsWith('fvg') && !P.st.fvg) continue
+      const isF = z.kind.startsWith('fvg')
+      if (!isF && !P.st.sd) continue
+      if (isF && !P.st.fvg) continue
       const x1 = X(z.from), x2 = z.to != null ? X(z.to) : pw, y1 = Y(z.top), y2 = Y(z.bottom)
       if (x1 == null || x2 == null || y1 == null || y2 == null) continue
       const [fill, stroke, lab] = zc[z.kind]
-      g.fillStyle = fill; g.fillRect(x1, y1, x2 - x1, y2 - y1)
-      g.strokeStyle = stroke + '66'; g.lineWidth = 1; g.strokeRect(x1, y1, x2 - x1, y2 - y1)
-      g.fillStyle = stroke; g.fillText(lab, Math.min(pw - 50, Math.max(x1 + 4, pw - 60)), y1 + 12)
+      const bx = Math.max(0, x1), h = Math.max(1, y2 - y1)
+      if (isF && z.origTop != null && z.origBottom != null && (z.origTop !== z.top || z.origBottom !== z.bottom)) {
+        // the part already filled: faint outline only
+        const oy1 = Y(z.origTop), oy2 = Y(z.origBottom)
+        if (oy1 != null && oy2 != null) { g.strokeStyle = stroke + '40'; g.setLineDash([2, 3]); g.lineWidth = 1; g.strokeRect(bx, oy1, x2 - bx, oy2 - oy1); g.setLineDash([]) }
+      }
+      g.fillStyle = fill; g.fillRect(bx, y1, x2 - bx, h)
+      g.strokeStyle = stroke + (isF ? 'aa' : '66'); g.lineWidth = 1; if (isF) g.setLineDash([5, 3])
+      g.strokeRect(bx, y1, x2 - bx, h); g.setLineDash([])
+      const dec = P.info.decimals
+      const txt = isF ? `${lab} ${z.bottom.toFixed(dec)}–${z.top.toFixed(dec)}` : lab
+      const lx = Math.min(pw - g.measureText(txt).width - 8, bx + 4)
+      label(txt, lx, h >= 14 ? y1 + 11 : (z.kind === 'fvg-bear' || z.kind === 'supply' ? y1 - 3 : y2 + 11), stroke)
     }
     // support / resistance
     if (P.st.sr) for (const l of S.levels) {
