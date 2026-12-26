@@ -140,8 +140,25 @@ def stage_news(tmp):
     load_module('build_news').main(paths['news'], paths['earnings'], paths['macro'], out)
     if not os.path.exists(out):
         raise RuntimeError('news builder wrote nothing')
-    shutil.copyfile(out, os.path.join(DATA, 'news.json'))
-    return 'news snapshot updated'
+    # Central-bank dates come from official pages (IMPORTXML). If this read found fewer complete dates than the
+    # current snapshot (a page that has not loaded yet), keep the previous dates instead of losing them.
+    def complete_dates(macro):
+        return sum(1 for r in macro for i in (1, 4) if len(r) > i + 1 and r[i] and r[i + 1])
+    new, old = read_json(out), read_json(os.path.join(DATA, 'news.json'), {}) or {}
+    note = ''
+    old_macro = (old.get('raw') or {}).get('macro') or []
+    items = lambda g: sum(1 for r in (g or [])[2:] for c in r if c)
+    old_news = (old.get('raw') or {}).get('news') or []
+    if items(new['raw']['news']) < 0.5 * items(old_news):  # feeds not loaded (e.g. external data not allowed yet)
+        new['raw']['news'] = old_news
+        new['newsFrom'] = old.get('newsFrom') or old.get('asof')
+        note += '; headlines kept from ' + str(new['newsFrom'])
+    if complete_dates(new['raw']['macro']) < complete_dates(old_macro):
+        new['raw']['macro'] = old_macro
+        new['macroFrom'] = old.get('macroFrom') or old.get('asof')
+        note += '; central-bank dates kept from ' + str(new['macroFrom'])
+    write_json(os.path.join(DATA, 'news.json'), new)
+    return 'news snapshot updated' + note
 
 
 def stage_sec(tmp):
