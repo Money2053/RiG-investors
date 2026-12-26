@@ -7,6 +7,11 @@ on:
     - cron: '37 16 * * 1-5'   # after the Stockholm close (17:30 CET)
     - cron: '47 21 * * 1-5'   # after the New York close
   workflow_dispatch:
+    inputs:
+      stages:
+        description: 'Stages to run (empty = all): prices quotes news sec esef diagnose'
+        required: false
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -24,7 +29,7 @@ jobs:
       - name: Refresh data
         env:
           SEC_USER_AGENT: 'RiG Investors research (github.com/Money2053/RiG-investors) rig-investors@users.noreply.github.com'
-        run: python3 source/data-scripts/update_data.py
+        run: python3 source/data-scripts/update_data.py ${{ github.event.inputs.stages }}
       - name: Commit data files only
         run: |
           git config user.name 'rig-data-bot'

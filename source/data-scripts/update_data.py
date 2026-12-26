@@ -159,11 +159,35 @@ def stage_esef(tmp):
     return load_module('build_esef').main(lim)
 
 
-STAGES = {'prices': stage_prices, 'quotes': stage_quotes, 'news': stage_news, 'sec': stage_sec, 'esef': stage_esef}
+def stage_diagnose(tmp):
+    """Try each official source with a few request styles and print what answers (writes no data)."""
+    import urllib.request, ssl, subprocess
+    tests = [('https://www.sec.gov/files/company_tickers.json', ['RiG Investors research (github.com/Money2053/RiG-investors) rig-investors@users.noreply.github.com', 'RiG Investors rig-investors@users.noreply.github.com', 'RiGInvestors admin@riginvestors.com']),
+             ('https://data.sec.gov/submissions/CIK0000320193.json', ['RiG Investors rig-investors@users.noreply.github.com']),
+             ('https://filings.xbrl.org/api/filings?filter%5Bcountry%5D=SE&page%5Bsize%5D=2', ['RiG Investors rig-investors@users.noreply.github.com', 'Mozilla/5.0 (compatible; RiG Investors data pipeline)'])]
+    out = []
+    for url, uas in tests:
+        for ua in uas:
+            try:
+                req = urllib.request.Request(url, headers={'User-Agent': ua, 'Accept': '*/*', 'Accept-Encoding': 'gzip'})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    out.append(f'{r.status} {url[:60]} UA={ua[:40]}')
+            except Exception as e:
+                out.append(f'ERR {getattr(e, "code", "")} {str(e)[:120]} {url[:60]} UA={ua[:40]}')
+        try:
+            c = subprocess.run(['curl', '-sS', '-o', '/dev/null', '-w', '%{http_code}', '-A', uas[-1], url], capture_output=True, text=True, timeout=40)
+            out.append(f'curl {c.stdout} {c.stderr[:120]} {url[:60]}')
+        except Exception as e:
+            out.append(f'curl ERR {e}')
+    print('\n'.join(out))
+    return ' | '.join(out)[:280]
+
+
+STAGES = {'prices': stage_prices, 'quotes': stage_quotes, 'news': stage_news, 'sec': stage_sec, 'esef': stage_esef, 'diagnose': stage_diagnose}
 
 
 def main(names):
-    names = names or list(STAGES)
+    names = names or [n for n in STAGES if n != 'diagnose']
     os.makedirs(os.path.join(DATA, 'fundamentals'), exist_ok=True)
     status_path = os.path.join(DATA, 'pipeline-status.json')
     status = read_json(status_path, {}) or {}
